@@ -38,8 +38,8 @@ A.forEach(a=>{const d=a.dataset,id=a.id,M=MANGA[id],nodes=[...a.childNodes],part
  if(USE[id])T['ワーク'].insertAdjacentHTML('afterbegin',`<p class="use"><b>この演習で使う章</b>${USE[id].map(u=>`<a href="#${u}">${title(u)}</a>`).join('')}</p>`);
  if(M)T['マンガ'].innerHTML=`<div class="say" ${V[id+'-pt']?'':'hidden'}><button class="b" data-play type="button">声で読む</button><span class="note">コマを押すと、そのセリフだけ聞けます。</span><label>速さ <select class="rate" id="rt-${id}"><option value="0.8">0.8倍</option><option value="1" selected>1倍</option><option value="1.25">1.25倍</option></select></label></div><div class="manga">${M.p.map((p,i)=>cellHtml(id,i+1+'',p).replace(/data-v="[^"]*"/,`data-v="${p[2].map((_,j)=>`${id}-${i+1}-${j+1}`).join(' ')}"`)).join('')}${M.c?`<div class="turn"><h2>${M.q}</h2><div class="ch">${M.c.map((c,i)=>`<button type="button" data-c="${i}">${c[0]}</button>`).join('')}</div><p role="status" hidden></p></div>`:''}</div><div class="pt" tabindex="-1"><b>ここがポイント</b>${M.pt}</div>`;
  const N=Object.keys(T);a.tabNames=N;
- a.innerHTML=`<div class="les">${d.m?'<nav class="ulist"></nav><p class="pos"></p>':''}<h1 tabindex="-1">${d.t}</h1><p class="aim">${d.m?`目安${d.m}分。ねらい:`:''}${d.g}</p>${N.length>1?`<div class="tabs" role="tablist" aria-label="学ぶ順番">${N.map((n,i)=>`<button type="button" role="tab" id="tb-${id}-${i}" aria-controls="pn-${id}-${i}"><b>${i+1}</b>${n}</button>`).join('')}</div>`:''}</div>`;
- N.forEach((n,i)=>{const s=T[n];s.className='pane';s.id=`pn-${id}-${i}`;s.setAttribute('role','tabpanel');$('.les',a).append(s)})});
+ a.innerHTML=`<div class="les">${d.m?'<nav class="ulist"></nav><p class="pos"></p>':''}<h1 tabindex="-1">${d.t}</h1>${N.length>1?'':`<p class="aim">${d.m?'目安'+d.m+'分。ねらい:':''}${d.g}</p>`}${N.length>1?`<div class="tabs" role="tablist" aria-label="学ぶ順番">${N.map((n,i)=>`<button type="button" role="tab" id="tb-${id}-${i}" aria-controls="pn-${id}-${i}"><b>${i+1}</b>${n}</button>`).join('')}</div>`:''}</div>`;
+ N.forEach((n,i)=>{const s=T[n];s.className='pane';s.id=`pn-${id}-${i}`;s.setAttribute('role','tabpanel');$('.les',a).append(s)});if(N.length>1)$('.pane',a).insertAdjacentHTML('afterbegin',`<p class="aim">目安${d.m}分。ねらい:${d.g}</p>`)});
 
 /* ---- 読み上げ ---- */
 const au=new Audio();au.preservesPitch=true;let q=[],onEnd=null,mk=null,rate=S.rate||1,after=null;
@@ -57,14 +57,15 @@ $$('.rate').forEach(s=>{s.value=rate;s.onchange=()=>{rate=S.rate=+s.value;au.pla
 if(Object.keys(V).length)$('#vcred').hidden=false;
 
 /* ---- 画面の切り替え ---- */
-// 上から順に 編、まとまり、講座全体の進み具合。章の中に、そのまとまりの章番号を出す(minicarbattle と同じ並び)
-const BK=[];L.forEach((a,i)=>{if(a.dataset.s)BK.push({t:a.dataset.s,p:a.dataset.p,l:[]});BK.at(-1).l.push(a);a.no=i+1;a.bk=BK.at(-1)});
+// 上から順に 編、まとまり、進み具合。章の中に、そのまとまりの章番号を出す(minicarbattle と同じ並び)。
+// 番号は通しにせず、編 › まとまり › 章 の階層で示す
+const BK=[];L.forEach(a=>{if(a.dataset.s)BK.push({t:a.dataset.s,p:a.dataset.p,l:[]});const b=BK.at(-1);b.l.push(a);a.bk=b;a.no=b.t.split(' ')[0]+'-'+b.l.length});
 const ok=a=>S.done[a.id],cur=c=>c?' aria-current="true"':'',bar0=$('.bar0');
-const where=()=>{const a=now&&now.no?now:null,ref=a||L.find(x=>x.id===S.last)||L[0],p=ref.dataset.p,n=L.filter(ok).length;
- $('#ed').innerHTML=P.map(x=>`<a href="#${L.find(y=>y.dataset.p===x).id}"${cur(a&&x===p)}>${x}</a>`).join('');
- $('#toc').innerHTML=`<a href="#home"${cur(!now)}>目次</a>`+BK.filter(b=>b.p===p).map(b=>`<a href="#${(b.l.find(x=>!ok(x))||b.l[0]).id}"${cur(a&&a.bk===b)}>${b.t}${b.l.every(ok)?' <i>✓</i>':''}</a>`).join('')+`<a href="#glossary"${cur(now&&now.id==='glossary')}>用語集</a>`;
- const g=$('#prog');g.innerHTML=P.map(x=>{const l=L.filter(y=>y.dataset.p===x);return `<span style="flex:${l.length}">${l.map(y=>`<i class="${y===a?'now':ok(y)?'did':''}"></i>`).join('')}</span>`}).join('');g.setAttribute('aria-label',`全${L.length}章のうち${n}章終了。${a?`いまは${a.no}章目`:''}`);
- if(a){const l=L.filter(x=>x.dataset.p===p);$('.ulist',a).setAttribute('aria-label',a.bk.t+'の章');$('.ulist',a).innerHTML=a.bk.l.map(x=>`<a href="#${x.id}" title="${x.dataset.t}"${x===a?' aria-current="page"':''}>${x.no}${ok(x)?'<i>✓</i>':''}</a>`).join('');$('.pos',a).innerHTML=`<b>全${L.length}章の${a.no}章目</b><span>${p}の${l.indexOf(a)+1}/${l.length}</span>`}
+const where=()=>{const a=now&&now.no?now:null,ref=a||L.find(x=>x.id===S.last)||L[0],p=ref.dataset.p;
+ $('#ed').innerHTML=P.map(x=>`<a href="#${L.find(y=>y.dataset.p===x).id}"${cur(x===p)}>${x}</a>`).join('');
+ $('#toc').innerHTML=`<a href="#home"${cur(!now)}>はじめに</a>`+BK.filter(b=>b.p===p).map(b=>`<a href="#${(b.l.find(x=>!ok(x))||b.l[0]).id}"${cur(a&&a.bk===b)}>${b.t}${b.l.every(ok)?' <i>✓</i>':''}</a>`).join('')+`<a href="#glossary"${cur(now&&now.id==='glossary')}>用語集</a>`;
+ const g=$('#prog');g.innerHTML=P.map(x=>`<span class="${x===p?'here':''}">${BK.filter(b=>b.p===x).map(b=>`<i${a&&a.bk===b?' class="now"':''}><u style="width:${b.l.filter(ok).length/b.l.length*100}%"></u></i>`).join('')}</span>`).join('');g.setAttribute('aria-label',(a?`いまは${p}の「${a.bk.t}」。`:'')+P.map(x=>{const l=L.filter(y=>y.dataset.p===x);return `${x}は${l.length}章中${l.filter(ok).length}章終了`}).join('、'));
+ if(a){const b=a.bk;$('.ulist',a).setAttribute('aria-label',b.t+'の章');$('.ulist',a).innerHTML=b.l.map(x=>`<a href="#${x.id}" title="${x.dataset.t}"${x===a?' aria-current="page"':''}>${x.no}${ok(x)?'<i>✓</i>':''}</a>`).join('');$('.pos',a).innerHTML=`<span>${p}</span><span>${b.t}</span><b>${b.l.length}章中の${b.l.indexOf(a)+1}番目</b>`}
  const o=$('#toc [aria-current]');if(o)o.parentNode.scrollLeft=o.offsetLeft-o.parentNode.clientWidth/2+o.offsetWidth/2};
 const setH=()=>document.documentElement.style.setProperty('--h',bar0.offsetHeight+'px');new ResizeObserver(setH).observe(bar0);
 $('#cast').innerHTML=[['a','ok','アオイ','入社4年目。真っすぐで、失敗を引きずりやすい。'],['m','ok','ミサキ先輩','システムズ・エンジニアリングの先輩。答えより先に、地図をくれる。'],['g','ok','ゲンさん','ブレーキ一筋のベテラン。現場の知恵と鋭い問いで、若手を支える。'],['s','ok','ソラ','評価担当。言いにくい結果も、きちんと言う。'],['k','joy','K-01','開発中の小さな電気自動車。ちゃんと止まれる車になりたい。']].map(([c,e,n,t])=>`<div><svg viewBox="${c==='k'?'-120 -40 300 155':'-70 -72 140 200'}" aria-hidden="true">${CAST[c](e)}</svg><b>${n}</b><p>${t}</p></div>`).join('');
@@ -73,12 +74,14 @@ const home=()=>{$('#tracks').innerHTML=P.map(p=>{const l=L.filter(a=>a.dataset.p
  const t=document.getElementById(S.last);if(t&&t.dataset.m){$('#resume').href='#'+S.last;$('#resume').textContent=`続きから「${t.dataset.t}」`}};
 document.body.insertAdjacentHTML('beforeend','<nav class="dock" aria-label="前後へ移動"><button class="b s" id="bk" type="button">戻る</button><button class="b" id="nx" type="button"></button></nav>');
 let now=null,tab=0;
-const tabTo=(i,foc)=>{halt();const a=now,N=a.tabNames;tab=Math.max(0,Math.min(N.length-1,i));$$('.pane',a).forEach((p,j)=>p.hidden=j!==tab);$$('.tabs button',a).forEach((b,j)=>{b.setAttribute('aria-selected',j===tab);b.tabIndex=j===tab?0:-1;b.classList.toggle('past',j!==tab&&!!S.seen[a.id+'-'+j])});if(a.no&&!S.seen[a.id+'-'+tab]){S.seen[a.id+'-'+tab]=1;save()}const n=L.indexOf(a);$('.dock').hidden=n<0;$('#nx').textContent=tab<N.length-1?`次へ:${N[tab+1]}`:n<L.length-1?'次の章へ':'コースを終える';if(foc){scrollTo(0,$('.tabs',a)?$('.tabs',a).offsetTop-bar0.offsetHeight-8:0);($('.tabs button[aria-selected=true]',a)||$('h1',a)).focus({preventScroll:true})}};
-A.forEach(a=>$$('.tabs button',a).forEach((b,i,B)=>{b.onclick=()=>tabTo(i);b.onkeydown=e=>{const k={ArrowRight:1,ArrowLeft:-1}[e.key];if(k){tabTo(i+k);B[tab].focus()}}}));
-$('#nx').onclick=()=>{const n=L.indexOf(now);if(tab<now.tabNames.length-1)tabTo(tab+1,1);else{S.done[now.id]=1;save();location.hash=n<L.length-1?L[n+1].id:'home'}};
-$('#bk').onclick=()=>{const n=L.indexOf(now);tab>0?tabTo(tab-1,1):location.hash=n>0?L[n-1].id:'home'};
+const tabTo=(i,foc)=>{halt();const a=now,N=a.tabNames;tab=Math.max(0,Math.min(N.length-1,i));$$('.pane',a).forEach((p,j)=>p.hidden=j!==tab);$$('.tabs button',a).forEach((b,j)=>{b.setAttribute('aria-selected',j===tab);b.tabIndex=j===tab?0:-1;b.classList.toggle('past',j!==tab&&!!S.seen[a.id+'-'+j])});if(a.no&&!S.seen[a.id+'-'+tab]){S.seen[a.id+'-'+tab]=1;save()}const n=L.indexOf(a);$('.dock').hidden=n<0;$('#bk').disabled=!n&&!tab;$('#bk').textContent=tab?'戻る':'前の章';$('#nx').textContent=tab<N.length-1?`次へ:${N[tab+1]}`:n<L.length-1?`次の章へ:${L[n+1].dataset.t}`:'コースを終える';if(foc){scrollTo(0,0);($('.tabs button[aria-selected=true]',a)||$('h1',a)).focus({preventScroll:true})}};
+A.forEach(a=>$$('.tabs button',a).forEach((b,i,B)=>{b.onclick=()=>to(a.id,i);b.onkeydown=e=>{const k={ArrowRight:1,ArrowLeft:-1}[e.key];if(k){to(a.id,(i+k+B.length)%B.length);B[tab].focus()}}}));
+$('#nx').onclick=()=>{const n=L.indexOf(now);if(tab<now.tabNames.length-1)to(now.id,tab+1);else{S.done[now.id]=1;save();location.hash=n<L.length-1?L[n+1].id:'home'}};
+$('#bk').onclick=()=>{const n=L.indexOf(now);tab>0?to(now.id,tab-1):n>0&&to(L[n-1].id,L[n-1].tabNames.length-1)};
+// タブも行き先に含める(#a5/2)。ブラウザの「戻る」で1つ前のタブに戻れる
+const to=(id,i)=>{history.pushState(null,'',`#${id}/${i+1}`);route()};
 let first=true;
-const route=()=>{halt();const id=location.hash.slice(1),a=A.find(x=>x.id===id);now=a;A.forEach(x=>x.hidden=x!==a);$('#home').hidden=!!a;$('#foot').hidden=!!(a&&a.dataset.m);document.title=(a?a.dataset.t+' | ':'')+'マンガで学ぶ クルマ開発のシステムズ・エンジニアリング（音声付き）';if(a){if(a.dataset.m){S.last=id;save()}tabTo(0)}else{$('.dock').hidden=true;home()}where();scrollTo(0,0);if(a&&!first)$('h1',a).focus({preventScroll:true});first=false};
+const route=()=>{halt();const[id,k]=location.hash.slice(1).split('/'),a=A.find(x=>x.id===id),t=Math.max(0,(+k||1)-1);if(a&&a===now&&!first){tabTo(t,1);return}now=a;A.forEach(x=>x.hidden=x!==a);$('#home').hidden=!!a;$('#foot').hidden=!!(a&&a.dataset.m);document.title=(a?a.dataset.t+' | ':'')+'マンガで学ぶ クルマ開発のシステムズ・エンジニアリング（音声付き）';if(a){if(a.dataset.m){S.last=id;save()}tabTo(t)}else{$('.dock').hidden=true;home()}where();scrollTo(0,0);if(a&&!first)$('h1',a).focus({preventScroll:true});first=false};
 addEventListener('hashchange',route);
 
 /* ---- 記述して例と比べる ---- */
