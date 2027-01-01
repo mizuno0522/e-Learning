@@ -1,6 +1,6 @@
 # クルマ開発のASPICE教材
 
-Automotive SPICE（PAM 4.1）を、なぜ必要か（概要編）、どう進めるか（応用編）、手を動かすワーク（実践編）の順に学ぶ教材です。[Automotive SPICEシリーズ](../README.md)の1つです。ブラウザだけで動き、インストールもログインも要りません。
+Automotive SPICE（PAM 4.1）を、なぜ必要か（基礎編）、どう進めるか（応用編）、手を動かすワーク（実践編）の順に学ぶ教材です。[Automotive SPICEシリーズ](../README.md)の1つです。ブラウザだけで動き、インストールもログインも要りません。
 
 **教材を開く： https://mizuno0522.github.io/e-Learning/a-spice/course/**
 
