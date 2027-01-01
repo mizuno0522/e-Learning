@@ -10,7 +10,7 @@
 
 <a href="https://mizuno0522.github.io/e-Learning/minicarbattle/"><img src="minicarbattle/og.png" alt="ミニカーバトル e-Learningを開く" width="480"></a>
 
-自動運転ミニカーバトルを、マンガと実験で学ぶ。基本編、実機編、ROS 2 編、実践編の 73 単元。
+自動運転ミニカーバトルを、マンガと実験で学ぶ。基礎編、実機編、ROS2編、実践編の 73 単元。
 
 ## [マンガで学ぶ低圧電気取扱業務特別教育（音声付き）](https://mizuno0522.github.io/e-Learning/low-voltage/)
 
