@@ -21,7 +21,7 @@ function lab(root){
   let step='plan',prm='vmax',goal='fast',trial=null,test=null,view=null,mode='auto',race=null;const cur=()=>S.v.at(-1),save=()=>store.set(S);
   if(!cur().st)cur().st=stat([11,12,13,14,15,16].map(s=>runAll(full(cur().set),s)));
   root.innerHTML=`<nav class="crumb"><a href="#home">教材の一覧</a></nav><h1>走行ラボ</h1><p class="lead">JetRacer の車を、自分で改善して速くします。予想を立て、1 か所だけ直し、自動テストで確かめ、採用するか戻すかを決め、本番で走らせる。このひと回りをくり返します。</p><div id="ls"></div>
-  <div class="labtop"><div class="cam" id="cam"></div><div class="top" id="top"></div></div><div class="chips" id="modes"></div><div id="panel"></div><section><h2>改善の記録</h2><div id="hist"></div></section>`;sayBar(root.querySelector('#ls'),'l-0','');
+  <div class="labtop"><div class="cam" id="cam"></div><div class="top" id="top"></div></div><div class="chips" id="modes"></div><div id="panel"></div><section><h2>改善の記録</h2><div id="hist"></div></section><section><h2>どこが PDCA で、どこが DevOps？</h2><ul class="look"><li><b>PDCA（改善の進め方）</b>：計画で予想を立て、直し、テストの数字を見て、採用するか戻すかを判断する。考えて決めるのは、あなたです。</li><li><b>DevOps（支える仕組み）</b>：設定を v1、v2 と版で残す、6 本のテストを自動で走らせる、採用した版を本番の車に入れる、本番の記録を次の計画へ渡す、いつでも前の版に戻せる。ここはラボが受け持ちます。</li></ul><p><a href="#u4-4/2">単元 4-4 で、違いをくわしく見る</a></p></section>`;sayBar(root.querySelector('#ls'),'l-0','');
   const cc=canvas(root.querySelector('#cam'),960,540,'車のカメラの絵'),tc=canvas(root.querySelector('#top'),960,540,'上から見たコース'),pn=root.querySelector('#panel'),hi=root.querySelector('#hist'),md=root.querySelector('#modes');
   const keys={};let demo=runNew(full(cur().set),7),last=0;const padUI=()=>mode==='hand';
   const kd=e=>{if(mode==='hand'&&/^Arrow/.test(e.key)){keys[e.key]=e.type==='keydown';e.preventDefault()}};addEventListener('keydown',kd);addEventListener('keyup',kd);
