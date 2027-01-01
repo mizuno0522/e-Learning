@@ -24,6 +24,12 @@
 
 Automotive SPICE（PAM 4.1）を読む前に知っておきたい用語を、マンガと音声で学びます。全18話。
 
+## [マンガで学ぶ クルマ開発のシステムズ・エンジニアリング（音声は準備中）](https://mizuno0522.github.io/e-Learning/mbse/)
+
+<a href="https://mizuno0522.github.io/e-Learning/mbse/"><img src="mbse/og.png" alt="マンガで学ぶ クルマ開発のシステムズ・エンジニアリングを開く" width="480"></a>
+
+止まれなかった自動ブレーキを作り直す物語で、ニーズから検証までを学びます。概要編、応用編、実践編の全27章、手を動かすワーク付き。
+
 ## 利用条件
 
-プログラムは [MIT ライセンス](LICENSE)、文章と絵は [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ja) です。ただし、低圧電気と ASPICE 用語の教材の文章と絵は CC BY 4.0 の対象外です。音声などの詳しい条件は、教材ごとの LICENSE-CONTENT.md をご覧ください。
+プログラムは [MIT ライセンス](LICENSE)、文章と絵は [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ja) です。ただし、低圧電気、ASPICE 用語、システムズ・エンジニアリングの教材の文章と絵は CC BY 4.0 の対象外です。音声などの詳しい条件は、教材ごとの LICENSE-CONTENT.md をご覧ください。
