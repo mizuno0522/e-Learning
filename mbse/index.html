@@ -1,16 +1,16 @@
 <!DOCTYPE html>
-<html lang="ja"><head><meta charset="utf-8"><title>マンガで学ぶ 自動車のシステムズエンジニアリング（音声付き）</title>
-<meta name="description" content="自動車会社の方がシステムズエンジニアリングを学ぶ教材。自動ブレーキの開発を描くマンガと音声、動く解説、手を動かすワークで、概要編、応用編、実践編の23章を学びます。">
+<html lang="ja"><head><meta charset="utf-8"><title>マンガで学ぶ クルマ開発のシステムズ・エンジニアリング（音声付き）</title>
+<meta name="description" content="自動車会社の方がシステムズ・エンジニアリングを学ぶ教材。自動ブレーキの開発を描くマンガと音声、動く解説、手を動かすワークで、概要編、応用編、実践編の23章を学びます。">
 <meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="icon.svg"><link rel="canonical" href="https://mizuno0522.github.io/e-Learning/mbse/">
-<meta property="og:title" content="マンガで学ぶ 自動車のシステムズエンジニアリング（音声付き）"><meta property="og:type" content="website"><meta property="og:image" content="https://mizuno0522.github.io/e-Learning/mbse/og.png"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:title" content="マンガで学ぶ クルマ開発のシステムズ・エンジニアリング（音声付き）"><meta property="og:type" content="website"><meta property="og:image" content="https://mizuno0522.github.io/e-Learning/mbse/og.png"><meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1:wght@400;500;700;800&family=RocknRoll+One&display=swap"><link rel="stylesheet" href="style.css"></head><body>
-<header class="top"><div><a class="back" href="../">教材の一覧</a><a class="brand" href="#home">自動車のSE</a><nav class="eds" aria-label="編の切り替え"></nav><select id="jump" aria-label="章へ移動"></select></div></header>
+<header class="top"><div><a class="back" href="../">教材の一覧</a><a class="brand" href="#home">クルマ開発のSE</a><nav class="eds" aria-label="編の切り替え"></nav><select id="jump" aria-label="章へ移動"></select></div></header>
 <main>
 <section id="home">
-<div class="hero"><div><h1>マンガで学ぶ<br>自動車の<br>システムズ<wbr>エンジニアリング</h1><p>部品は全部合格なのに、車は止まれなかった。若手のアオイと仲間が、自動ブレーキを作り直す物語です。マンガで出会い、くわしく知り、自分の手で試して、確かめます。</p><div class="row"><a class="b" id="resume" href="#o1">はじめから読む</a><a class="b s" href="#p1">実践編へ</a></div></div><div class="splash"></div></div>
+<div class="hero"><div><h1>マンガで学ぶ<br>クルマ開発の<br>システムズ・<wbr>エンジニアリング</h1><p>部品は全部合格なのに、車は止まれなかった。若手のアオイと仲間が、自動ブレーキを作り直す物語です。マンガで出会い、くわしく知り、自分の手で試して、確かめます。</p><div class="row"><a class="b" id="resume" href="#o1">はじめから読む</a><a class="b s" href="#p1">実践編へ</a></div></div><div class="splash"></div></div>
 <div class="cast" id="cast"></div>
 <div class="wrap"><div class="tracks" id="tracks"></div>
-<h2>この教材の前提</h2><p>対象は、自動車会社で企画、設計、ソフトウェア、評価、品質などに携わり、システムズエンジニアリングを初めて学ぶ方です。登場人物、車、性能値、費用はすべて学習用の架空のもので、法規の基準値や実在の製品の値ではありません。規格や法規の状況は2027年1月1日に確認しました。</p>
+<h2>この教材の前提</h2><p>対象は、自動車会社で企画、設計、ソフトウェア、評価、品質などに携わり、システムズ・エンジニアリングを初めて学ぶ方です。登場人物、車、性能値、費用はすべて学習用の架空のもので、法規の基準値や実在の製品の値ではありません。規格や法規の状況は2027年1月1日に確認しました。</p>
 <p><a href="#glossary">用語集</a>と<a href="#sources">出典</a>はいつでも開けます。</p></div>
 </section>
 <article id="o1" data-p="概要編" data-t="なぜ今、必要なのか" data-m="12" data-g="部品ごとに正しく作っても車として成り立たない理由と、その傾向を強めている4つの変化を説明できる。">
@@ -33,11 +33,11 @@
 <h2>全部品が合格なのに、車は止まれない</h2>
 <p>マンガの場面を、数字で再現します。カメラ、制御ECU、ブレーキは、それぞれの部品仕様をすべて満たしています。実際に走らせてみてください。</p>
 <div class="zone" data-w="hook"></div>
-<p>部品の担当者は誰も間違えていません。足りなかったのは、「車として何mで止まるか」から逆算して、各部品に許される遅れを決める仕事です。部門の間に落ちるこの仕事を、担当と手順のある仕事にするのがシステムズエンジニアリングです。</p>
+<p>部品の担当者は誰も間違えていません。足りなかったのは、「車として何mで止まるか」から逆算して、各部品に許される遅れを決める仕事です。部門の間に落ちるこの仕事を、担当と手順のある仕事にするのがシステムズ・エンジニアリングです。</p>
 <div class="ask" id="o1-a" data-q="あなたの職場で、部品や担当部門は「合格」なのに全体で問題になった経験はありますか。どこで気づけたはずでしょうか。"><div class="ex"><h3>考え方の例</h3><p>「操作画面の応答は単体で合格だったが、起動直後に他の機能と処理が重なり、後退時の映像が遅れた。起動時という使われ方を全員で書き出していれば、処理能力を配分する段階で気づけた。」</p><p>問題が見つかった場所ではなく、<strong>決めておくべきだった場所</strong>を探すのが要点です。</p></div></div>
 </article>
 
-<article id="o2" data-p="概要編" data-t="システムズエンジニアリングとは何か" data-m="12" data-g="システムズエンジニアリングを自分の言葉で説明し、よくある誤解と区別できる。">
+<article id="o2" data-p="概要編" data-t="システムズ・エンジニアリングとは何か" data-m="12" data-g="システムズ・エンジニアリングを自分の言葉で説明し、よくある誤解と区別できる。">
 <h2>目的を果たす「全体」を、分野を越えて実現する進め方</h2>
 <p>この教材では、次のように捉えます。</p>
 <div class="zone"><p style="font-size:20px;font-weight:700;line-height:1.7">使う人と社会が必要とすることを出発点に、多くの専門分野の仕事をつなぎ、構想から廃棄までを見通して、システム全体として目的を果たすものを実現する進め方。</p></div>
@@ -47,7 +47,7 @@
 <table class="stack"><thead><tr><th>見るもの</th><th>自動ブレーキの場合</th></tr></thead><tbody>
 <tr><td>要素</td><td>カメラ、認識ソフト、制御ECU、ブレーキ、表示と警報</td></tr><tr><td>つながり</td><td>物体情報、制動指令、電源、取付位置、時刻の同期</td></tr><tr><td>境界</td><td>自分たちが設計を決められる範囲と、与えられる条件の境目</td></tr><tr><td>環境</td><td>暗さ、雨、路面、歩行者、後続車、運転者の操作、法規</td></tr></tbody></table>
 <h2>4つの基本姿勢</h2>
-<p>IPA(情報処理推進機構)は経営者向けの資料で、システムズエンジニアリングの要点を4つにまとめています<a href="#sources">[9]</a>。仕事の場面に置き換えると、次のようになります。</p>
+<p>IPA(情報処理推進機構)は経営者向けの資料で、システムズ・エンジニアリングの要点を4つにまとめています<a href="#sources">[9]</a>。仕事の場面に置き換えると、次のようになります。</p>
 <dl><dt>目的指向と全体俯瞰</dt><dd>「カメラの画素数を上げるか」の前に、「誰のどんな事故を減らすのか」を問う。</dd><dt>多様な専門分野の統合</dt><dd>認識、制動、法規、サービスの担当者が、同じ1枚の図の上で話す。</dd><dt>抽象化・モデル化</dt><dd>部品名ではなく「見つける、判断する、止める」という機能で考え、解決策を早く決めすぎない。</dd><dt>反復による発見と進化</dt><dd>一度で正解を出そうとせず、分析や試作で分かったことを要求に戻す。</dd></dl>
 <h2>よくある誤解</h2>
 <table class="stack"><thead><tr><th>誤解</th><th>実際</th></tr></thead><tbody>
@@ -56,7 +56,7 @@
 <h2>境界を引いてみましょう</h2>
 <p>対象システムを「自動ブレーキ機能」とします。次のものは内側でしょうか、外側でしょうか。</p>
 <div class="zone" data-w="sort"></div>
-<div class="ask" id="o2-a" data-q="システムズエンジニアリングを知らない同僚に、2文で説明してください。"><div class="ex"><h3>考え方の例</h3><p>「車に求められることから出発して、各部門の設計がつながったときに本当に目的を果たせるかを、作る前から確かめ続ける進め方。部品の仕様を決める前に、全体から見て何がどれだけ必要かを一緒に決めるのが特徴。」</p><ul class="chk"><li>目的や使う人から始まっている</li><li>「つなぐ」「全体」にあたる内容がある</li><li>開発の最後だけでなく、最初から続く活動として書いている</li></ul></div></div>
+<div class="ask" id="o2-a" data-q="システムズ・エンジニアリングを知らない同僚に、2文で説明してください。"><div class="ex"><h3>考え方の例</h3><p>「車に求められることから出発して、各部門の設計がつながったときに本当に目的を果たせるかを、作る前から確かめ続ける進め方。部品の仕様を決める前に、全体から見て何がどれだけ必要かを一緒に決めるのが特徴。」</p><ul class="chk"><li>目的や使う人から始まっている</li><li>「つなぐ」「全体」にあたる内容がある</li><li>開発の最後だけでなく、最初から続く活動として書いている</li></ul></div></div>
 </article>
 
 <article id="o3" data-p="概要編" data-t="全体像をVモデルでつかむ" data-m="12" data-g="Vモデルの左右の対応と、4つのプロセス群の役割を説明できる。">
@@ -239,7 +239,7 @@
 
 <article id="a9" data-p="応用編" data-t="MBSEとモデルの使い方" data-m="10" data-g="モデルで何を解決するかを決め、小さく始める計画を立てられる。">
 <h2>MBSEは、図を描くことではなく「元を1つにする」こと</h2>
-<p>文書中心の開発では、同じ要求が表計算、仕様書、発表資料に写され、少しずつずれていきます。MBSE(モデルベースシステムズエンジニアリング)は、要求、構造、振る舞い、検証をつながったモデルで管理し、図や表はそこから取り出す進め方です。</p>
+<p>文書中心の開発では、同じ要求が表計算、仕様書、発表資料に写され、少しずつずれていきます。MBSE(モデルベースシステムズ・エンジニアリング)は、要求、構造、振る舞い、検証をつながったモデルで管理し、図や表はそこから取り出す進め方です。</p>
 <table class="stack"><thead><tr><th>用語</th><th>主な対象</th><th>例</th></tr></thead><tbody><tr><td>MBSE</td><td>システム全体の要求と構造</td><td>どの機能をどの要素が担うか</td></tr><tr><td>MBD</td><td>制御や物理現象の設計と検証</td><td>制動制御のシミュレーションと自動コード生成</td></tr></tbody></table>
 <p>両者は競合しません。MBSEで配分した「0.24秒以内」が、MBDの制御モデルの目標値になります。</p>
 <h2>4つの見方を、同じ情報から取り出す</h2><dl><dt>要求</dt><dd>何を満たすか。もとと検証へのつながり。</dd><dt>構造</dt><dd>何で構成され、どうつながるか。</dd><dt>振る舞い</dt><dd>どの順番で、どの状態で働くか。</dd><dt>制約</dt><dd>時間、重量、電力、費用がどんな式で関係するか。</dd></dl>
@@ -346,7 +346,7 @@
 </article>
 
 <article id="glossary" data-p="資料" data-t="用語集" data-m="" data-g="この教材で使う言葉の意味です。"><dl>
-<dt>ASIL</dt><dd>ISO 26262で使う、安全対策の厳しさの段階。AからDまであり、Dが最も厳しい。</dd><dt>アーキテクチャ</dt><dd>要素の分け方とつなぎ方、およびそれを決めた考え方。</dd><dt>インターフェース</dt><dd>要素どうしの境目で受け渡すものと、その約束。</dd><dt>運用コンセプト(ConOps)</dt><dd>実際の場面でどう使われるかを、利用者の視点で書いたもの。</dd><dt>検証</dt><dd>要求を満たしているかを、証拠で確かめること。</dd><dt>構成管理</dt><dd>要求、ハード、ソフトなどの版と組み合わせを管理すること。</dd><dt>創発</dt><dd>要素がつながって初めて現れる性質や働き。</dd><dt>妥当性確認</dt><dd>実際の使われ方で、利用者の目的を果たすかを確かめること。</dd><dt>テーラリング</dt><dd>製品や組織に合わせて、活動の範囲と深さを調整すること。</dd><dt>トレーサビリティ</dt><dd>ニーズ、要求、設計、検証のつながりを双方向にたどれること。</dd><dt>ベースライン</dt><dd>合意して固定した版。以後の変更はここからの差として管理する。</dd><dt>CSMS / SUMS</dt><dd>サイバーセキュリティ、ソフトウェア更新を会社として管理する仕組み。UN-R155とUN-R156が求める。</dd><dt>HARA / TARA</dt><dd>故障による危険の分析と、攻撃による脅威の分析。</dd><dt>MIL / SIL / HIL</dt><dd>モデル、ソフトウェア、実際のECUをそれぞれ模擬環境につないで行う評価。</dd><dt>MBSE</dt><dd>つながったモデルを中心に、要求から検証までを進めるシステムズエンジニアリング。</dd><dt>OTA</dt><dd>無線通信によるソフトウェアやデータの更新。</dd><dt>SDV</dt><dd>ソフトウェアによって機能や価値が決まり、更新されていく車。定義は組織によって異なる。</dd><dt>SOTIF</dt><dd>故障がない場合でも残る、性能の限界や誤用による危険を扱う考え方。</dd></dl></article>
+<dt>ASIL</dt><dd>ISO 26262で使う、安全対策の厳しさの段階。AからDまであり、Dが最も厳しい。</dd><dt>アーキテクチャ</dt><dd>要素の分け方とつなぎ方、およびそれを決めた考え方。</dd><dt>インターフェース</dt><dd>要素どうしの境目で受け渡すものと、その約束。</dd><dt>運用コンセプト(ConOps)</dt><dd>実際の場面でどう使われるかを、利用者の視点で書いたもの。</dd><dt>検証</dt><dd>要求を満たしているかを、証拠で確かめること。</dd><dt>構成管理</dt><dd>要求、ハード、ソフトなどの版と組み合わせを管理すること。</dd><dt>創発</dt><dd>要素がつながって初めて現れる性質や働き。</dd><dt>妥当性確認</dt><dd>実際の使われ方で、利用者の目的を果たすかを確かめること。</dd><dt>テーラリング</dt><dd>製品や組織に合わせて、活動の範囲と深さを調整すること。</dd><dt>トレーサビリティ</dt><dd>ニーズ、要求、設計、検証のつながりを双方向にたどれること。</dd><dt>ベースライン</dt><dd>合意して固定した版。以後の変更はここからの差として管理する。</dd><dt>CSMS / SUMS</dt><dd>サイバーセキュリティ、ソフトウェア更新を会社として管理する仕組み。UN-R155とUN-R156が求める。</dd><dt>HARA / TARA</dt><dd>故障による危険の分析と、攻撃による脅威の分析。</dd><dt>MIL / SIL / HIL</dt><dd>モデル、ソフトウェア、実際のECUをそれぞれ模擬環境につないで行う評価。</dd><dt>MBSE</dt><dd>つながったモデルを中心に、要求から検証までを進めるシステムズ・エンジニアリング。</dd><dt>OTA</dt><dd>無線通信によるソフトウェアやデータの更新。</dd><dt>SDV</dt><dd>ソフトウェアによって機能や価値が決まり、更新されていく車。定義は組織によって異なる。</dd><dt>SOTIF</dt><dd>故障がない場合でも残る、性能の限界や誤用による危険を扱う考え方。</dd></dl></article>
 
 <article id="sources" data-p="資料" data-t="出典" data-m="" data-g="2027年1月1日に確認しました。規格の本文は転載せず、説明と図はこの教材のために作成しています。"><ol>
 <li>経済産業省・国土交通省「モビリティDX戦略」。<a href="https://www.japia.or.jp/files/user/japia/west/oshirase/%E3%80%90%E7%B5%8C%E6%B8%88%E7%94%A3%E6%A5%AD%E7%9C%81%E3%80%91%E3%80%8C%E3%83%A2%E3%83%93%E3%83%AA%E3%83%86%E3%82%A3DX%E6%88%A6%E7%95%A5%E3%80%8D.pdf">説明資料(日本自動車部品工業会掲載)</a>、<a href="https://www.meti.go.jp/policy/mono_info_service/mono/automobile/jido_soko/pdf/mobilitydxsenryaku2025p1.pdf">2025年の更新版</a>。台数は2023年の需要を前提にした試算。</li>
