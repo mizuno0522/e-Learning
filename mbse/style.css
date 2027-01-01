@@ -93,3 +93,5 @@ table+p,.scroll+p{margin-top:16px}.cell:nth-child(odd):has(+.turn){grid-column:1
 @media(max-width:600px){.bar0>div:first-child{gap:0;min-height:0;flex-direction:column;align-items:stretch}#ed{padding-top:6px}#ed a{flex:1;padding:0 2px;font-size:13px}#toc a{padding:0 14px}.ulist a{flex:1 1 0;min-width:0;padding:0 2px;gap:2px;font-size:13px}#prog{gap:6px}}
 .web{max-width:520px;margin:14px auto}.web g{cursor:pointer}.web g:focus-visible{outline:3px solid var(--red);outline-offset:2px}.eff{list-style:none;padding:0}.eff li{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:0 14px;padding:8px 0;border-top:1px solid var(--line);margin:0}.eff .far b{color:var(--red)}
 @media(max-width:600px){.eff li{grid-template-columns:minmax(0,1fr)}}
+.sayn{font-size:15px;margin:0 0 12px}.say .auto{border-color:var(--ink);color:var(--ink);font-weight:500}.say .auto[aria-pressed=true]{background:#ffd23f;color:#14171a;border-color:#14171a}
+@media(max-width:600px){.say .b{padding:8px 14px}.say label span{display:none}.sayn{font-size:14px}}
