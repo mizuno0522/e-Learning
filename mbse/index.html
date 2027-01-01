@@ -4,7 +4,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="icon.svg"><link rel="canonical" href="https://mizuno0522.github.io/e-Learning/mbse/">
 <meta property="og:title" content="マンガで学ぶ クルマ開発のシステムズ・エンジニアリング（音声付き）"><meta property="og:type" content="website"><meta property="og:image" content="https://mizuno0522.github.io/e-Learning/mbse/og.png"><meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1:wght@400;500;700;800&family=RocknRoll+One&display=swap"><link rel="stylesheet" href="style.css"></head><body>
-<header class="top"><div><a class="back" href="../">教材の一覧</a><a class="brand" href="#home">クルマ開発のSE</a><nav class="eds" aria-label="編の切り替え"></nav><select id="jump" aria-label="章へ移動"></select></div></header>
+<header class="bar0"><div><a class="brand" href="#home">クルマ開発のSE</a><nav id="ed" aria-label="編の切り替え"></nav><nav id="toc" aria-label="まとまりの切り替え"></nav></div><div id="prog" role="img"></div></header>
 <main>
 <section id="home">
 <div class="hero"><div><h1>マンガで学ぶ<br>クルマ開発の<br>システムズ・<wbr>エンジニアリング</h1><p>部品は全部合格なのに、車は止まれなかった。若手のアオイと仲間が、自動ブレーキを作り直す物語です。なぜ必要かを自分の現場で考え、全体の地図を持ち、10の要素の進め方を一つずつ身につけます。</p><div class="row"><a class="b" id="resume" href="#o1">はじめから読む</a><a class="b s" href="#p1">実践編へ</a></div></div><div class="splash"></div></div>
@@ -172,7 +172,7 @@
 </article>
 
 <article id="o5" data-p="概要編" data-t="概要編の確認テスト" data-m="10" data-g="概要編の要点を、判断の場面で使えるか確かめる。"><div data-quiz="o"></div></article>
-<article id="a1" data-p="応用編" data-s="How どう進めるのか" data-t="ニーズと運用コンセプト" data-m="18" data-g="利害関係者を漏れなく挙げ、使われ方の場面からニーズを取り出せる。">
+<article id="a1" data-s="How1 決める" data-p="応用編" data-t="ニーズと運用コンセプト" data-m="18" data-g="利害関係者を漏れなく挙げ、使われ方の場面からニーズを取り出せる。">
 <h2>最初に集めるのは「機能」ではなく「困りごと」</h2>
 <p>「歩行者検知カメラがほしい」は解決策です。その奥には「夜の運転で人に気づくのが遅れるのが怖い」という困りごとがあります。解決策のまま受け取ると、カメラ以外の選択肢も、達成できたかの判断基準も失われます。</p>
 <div class="zone"><h3>ニーズを掘る3つの問い</h3><ul><li><strong>なぜ必要ですか。</strong>目的にさかのぼる。</li><li><strong>どんな場面で困りますか。</strong>時間、場所、天気、相手を具体化する。</li><li><strong>どうなれば「良くなった」と言えますか。</strong>妥当性確認の基準の種になる。</li></ul></div>
@@ -227,7 +227,7 @@
 <div data-quiz="a3"></div>
 </article>
 
-<article id="a4" data-p="応用編" data-t="インターフェースを管理する" data-m="16" data-g="インターフェースで決める項目を挙げ、境目の認識違いを防げる。">
+<article id="a4" data-s="How2 つなぐ・守る" data-p="応用編" data-t="インターフェースを管理する" data-m="16" data-g="インターフェースで決める項目を挙げ、境目の認識違いを防げる。">
 <h2>不具合は、部品の中より境目に潜む</h2>
 <p>認識ソフトは「歩行者までの距離」を送り、制御ソフトは受け取りました。ところが片方はカメラから、もう片方はバンパーからの距離だと思っていました。どちらの部品試験も合格します。</p>
 <h2>信号名と型だけでは約束にならない</h2>
@@ -280,7 +280,7 @@
 <div data-quiz="a6"></div>
 </article>
 
-<article id="a7" data-p="応用編" data-t="統合、検証、妥当性確認" data-m="22" data-g="検証と妥当性確認を区別し、方法と環境を選んで計画できる。">
+<article id="a7" data-s="How3 確かめる・直す" data-p="応用編" data-t="統合、検証、妥当性確認" data-m="22" data-g="検証と妥当性確認を区別し、方法と環境を選んで計画できる。">
 <h2>「正しく作ったか」と「正しいものを作ったか」</h2>
 <table class="stack"><thead><tr><th></th><th>検証(Verification)</th><th>妥当性確認(Validation)</th></tr></thead><tbody>
 <tr><td>問い</td><td>要求を満たしているか</td><td>実際の環境で、利用者の目的を果たすか</td></tr><tr><td>基準</td><td>要求(SR-01など)</td><td>ニーズと運用コンセプト(N1など)</td></tr><tr><td>例</td><td>50km/hの夜間試験で3m以上手前に停止</td><td>普段の夜道で、運転者が警報を理解し安心して使えるか</td></tr></tbody></table>
@@ -314,7 +314,7 @@
 <div data-quiz="a8"></div>
 </article>
 
-<article id="a9" data-p="応用編" data-t="MBSEとモデルの使い方" data-m="16" data-g="モデルで何を解決するかを決め、小さく始める計画を立てられる。">
+<article id="a9" data-s="How4 広げる" data-p="応用編" data-t="MBSEとモデルの使い方" data-m="16" data-g="モデルで何を解決するかを決め、小さく始める計画を立てられる。">
 <h2>MBSEは、図を描くことではなく「元を1つにする」こと</h2>
 <p>文書中心の開発では、同じ要求が表計算、仕様書、発表資料に写され、少しずつずれていきます。MBSE(モデルベースシステムズ・エンジニアリング)は、要求、構造、振る舞い、検証をつながったモデルで管理し、図や表はそこから取り出す進め方です。</p>
 <table class="stack"><thead><tr><th>用語</th><th>主な対象</th><th>例</th></tr></thead><tbody><tr><td>MBSE</td><td>システム全体の要求と構造</td><td>どの機能をどの要素が担うか</td></tr><tr><td>MBD</td><td>制御や物理現象の設計と検証</td><td>制動制御のシミュレーションと自動コード生成</td></tr></tbody></table>
@@ -342,7 +342,7 @@
 <div class="zone" data-sort="a10"></div>
 <div data-quiz="a10"></div>
 </article>
-<article id="p1" data-p="実践編" data-t="進め方と題材" data-m="8" data-g="演習の進め方を選び、題材の条件を理解する。">
+<article id="p1" data-s="ワーク1 書き出す" data-p="実践編" data-t="進め方と題材" data-m="8" data-g="演習の進め方を選び、題材の条件を理解する。">
 <h2>あなたは、自動ブレーキのシステム担当です</h2>
 <p>アオイと一緒に、開発中の小型電気自動車「K-01」に、夜間の歩行者に対応する自動ブレーキを載せます。あなたの役割は、企画、認識ソフト、ブレーキ、評価、安全・法規の担当者をつなぎ、車として成り立つ形にまとめることです。車種、人物、数値はすべて架空です。</p>
 <h2>学び方を選ぶ</h2><div class="row"><div class="seg" role="group" aria-label="学び方"><button data-mode="solo">ひとりで</button><button data-mode="group">グループで</button></div></div>
@@ -370,7 +370,7 @@
 <aside class="talk" data-for="solo"><h3>自分に問い直す</h3><p>自分の要求文を「合格だが、利用者は困る」形で満たす設計を、わざと1つ考えてください。見つかった抜け道は、要求文の穴です。</p></aside>
 </article>
 
-<article id="p4" data-p="実践編" data-t="演習3 性能を配分する" data-m="20" data-g="全体の目標から各部門の配分を決め、その理由を説明できる。">
+<article id="p4" data-s="ワーク2 話して決める" data-p="実践編" data-t="演習3 性能を配分する" data-m="20" data-g="全体の目標から各部門の配分を決め、その理由を説明できる。">
 <h2>予算8ポイントで、3m以上手前に止める</h2><p>今の設計では歩行者に届いてしまいます。4つのつまみを動かし、<strong>乾燥路で3つの目標をすべて満たす</strong>配分を見つけてください。まず1つだけ大きく動かし、次に少しずつ分けてみると、違いが分かります。</p>
 <div class="zone" data-w="budget"></div>
 <p class="note">費用と不要作動の式は、学習用に単純化した架空のモデルです。確定時間を短くすると、よく確かめずに作動するため不要作動が増える、という関係だけを表しています。</p>
@@ -392,7 +392,7 @@
 まず評価担当として、試験結果の報告から始めてください。</pre><div class="row"><button class="b" id="cprm">指示文をコピーする</button><span class="note" id="prst" role="status"></span></div></div>
 </article>
 
-<article id="p6" data-p="実践編" data-t="演習5 変更の影響をたどる" data-m="15" data-g="1つの変更から、確かめ直すべき範囲を漏れなく、広げすぎずに選ぶ。">
+<article id="p6" data-s="ワーク3 確かめる・使う" data-p="実践編" data-t="演習5 変更の影響をたどる" data-m="15" data-g="1つの変更から、確かめ直すべき範囲を漏れなく、広げすぎずに選ぶ。">
 <h2>変更の連絡が届いた</h2><div class="zone"><p>「カメラの認識ソフトを新しい版に替えます。検知できる距離は30mのままですが、歩行者と確定するまでの時間が0.37秒から0.45秒に延びます。」</p></div>
 <p>影響を受けて、<strong>見直しか再確認が必要なもの</strong>をすべて選んでください。</p><div class="zone" data-w="trace"></div>
 <div class="ask" id="p6-a" data-q="この変更を受け入れますか。受け入れる条件、または断る理由を書いてください。"><div class="ex"><h3>考え方の例</h3><p>「このままでは受け入れない。遅れが0.08秒増え、停止位置は約1.1m前に出る。余裕は約3.0mから約1.9mに減り、SR-01を満たさない。受け入れるなら、判断時間と立上り時間で合わせて0.08秒を取り戻す再配分が条件になる。その場合はCR-02とCR-03の変更、VT-01とVT-02の再試験、不要作動の再評価を同じ変更にまとめる。」</p><p>「要求値を2mにゆるめる」も選択肢ですが、その場合はN1に戻り、2mで目的を果たせる根拠を示す必要があります。</p></div></div>
@@ -443,5 +443,5 @@
 <li>OMG <a href="https://www.omg.org/news/releases/pr2025/07-21-25.htm">SysML v2.0の承認(2025年7月21日)</a></li></ol></article>
 
 </main>
-<footer id="foot"><p>ログインはいりません。回答と進み具合は、この端末のブラウザの中だけに残り、外へは送りません。</p><p id="vcred" hidden>声は合成音声です（Irodori-TTSで作成）。実在の人の声ではありません。</p><p>この教材は非公式の学習用です。規格の本文は引用せず、要点を独自に説明しています。正式な内容は各規格と法規の原文を確かめてください。<a href="https://github.com/mizuno0522/e-Learning/tree/main/mbse">利用条件（GitHub）</a></p></footer>
+<footer id="foot"><p><a href="../">ほかの教材の一覧</a></p><p>ログインはいりません。回答と進み具合は、この端末のブラウザの中だけに残り、外へは送りません。</p><p id="vcred" hidden>声は合成音声です（Irodori-TTSで作成）。実在の人の声ではありません。</p><p>この教材は非公式の学習用です。規格の本文は引用せず、要点を独自に説明しています。正式な内容は各規格と法規の原文を確かめてください。<a href="https://github.com/mizuno0522/e-Learning/tree/main/mbse">利用条件（GitHub）</a></p></footer>
 <script src="manga.js"></script><script src="voice.js"></script><script src="how.js"></script><script src="app.js"></script></body></html>
