@@ -1,0 +1,195 @@
+{
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
+const KEY='mbse-learn';let S={done:{},f:{},mode:'solo',last:''};
+try{const o=JSON.parse(localStorage.getItem(KEY));if(o)S={...S,...o}}catch{}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
+// 入力欄の値を保存し、次に開いたときに戻す
+const keep=(el,k)=>{if(S.f[k]!=null)el.type==='checkbox'?el.checked=S.f[k]:el.value=S.f[k];el.addEventListener('input',()=>{S.f[k]=el.type==='checkbox'?el.checked:el.value;save()})};
+const W=n=>$(`[data-w=${n}]`);
+
+/* ---- 章の組み立て: マンガ、くわしく、試す、確かめる ---- */
+const V=window.VOICE||{},A=$$('article'),L=A.filter(a=>a.dataset.m),P=['概要編','応用編','実践編'];
+const cellHtml=(id,n,p,c='')=>`<button class="cell ${c}" data-v="${p[2].map((_,j)=>n.length>1?`${id}-${n}`:`${id}-${n}-${j+1}`).join(' ')}" type="button">${panel(p)}</button>`;
+A.forEach(a=>{const d=a.dataset,id=a.id,M=MANGA[id],nodes=[...a.childNodes],parts={};let cur=d.p==='実践編'?'ワーク':'くわしく';
+ const T=M?{'マンガ':document.createElement('section')}:{};
+ nodes.forEach(n=>{if(n.nodeName==='HR'&&n.className==='t'){cur='試す';n.remove();return}if(n.nodeType===1&&n.dataset.quiz)cur='確かめる';if(n.nodeType===1){(parts[cur]??=document.createElement('section')).append(n)}});
+ Object.assign(T,parts);
+ if(M)T['マンガ'].innerHTML=`<div class="say" ${V[id+'-pt']?'':'hidden'}><button class="b" data-play type="button">声で読む</button><span class="note">コマを押すと、そのセリフだけ聞けます。</span><label>速さ <select class="rate" id="rt-${id}"><option value="0.8">0.8倍</option><option value="1" selected>1倍</option><option value="1.25">1.25倍</option></select></label></div><div class="manga">${M.p.map((p,i)=>cellHtml(id,i+1+'',p).replace(/data-v="[^"]*"/,`data-v="${p[2].map((_,j)=>`${id}-${i+1}-${j+1}`).join(' ')}"`)).join('')}${M.c?`<div class="turn"><h2>${M.q}</h2><div class="ch">${M.c.map((c,i)=>`<button type="button" data-c="${i}">${c[0]}</button>`).join('')}</div><p role="status" hidden></p></div>`:''}</div><div class="pt" tabindex="-1"><b>ここがポイント</b>${M.pt}</div>`;
+ const N=Object.keys(T);a.tabNames=N;
+ a.innerHTML=`<header class="lh"><div><h1 tabindex="-1">${d.t}</h1><p>${d.m?`${d.p}、目安${d.m}分。ねらい:`:''}${d.g}</p></div></header><div class="les">${N.length>1?`<div class="tabs" role="tablist" aria-label="学ぶ順番">${N.map((n,i)=>`<button type="button" role="tab" id="tb-${id}-${i}" aria-controls="pn-${id}-${i}"><b>${i+1}</b>${n}</button>`).join('')}</div>`:''}</div>`;
+ N.forEach((n,i)=>{const s=T[n];s.className='pane';s.id=`pn-${id}-${i}`;s.setAttribute('role','tabpanel');$('.les',a).append(s)})});
+
+/* ---- 読み上げ ---- */
+const au=new Audio();au.preservesPitch=true;let q=[],onEnd=null,mk=null,rate=S.rate||1,after=null;
+const mark=e=>{if(mk)mk.classList.remove('on');mk=e;if(e){e.classList.add('on');const r=e.getBoundingClientRect();if(r.top<120||r.bottom>innerHeight-80)e.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}};
+const halt=()=>{clearTimeout(after);q=[];onEnd=null;au.pause();mark(null);$$('[data-play]').forEach(b=>b.textContent='声で読む')};
+const nextV=()=>{const x=q.shift();if(!x){const f=onEnd;halt();f&&f();return}mark(x[1]);au.src=`voice/${x[0]}.mp3`;au.playbackRate=rate;au.play().catch(()=>halt())};
+au.onended=()=>after=setTimeout(nextV,300);au.onerror=()=>{if(q.length||mk)nextV()};
+const play=(list,f)=>{halt();q=list.filter(x=>V[x[0]]);if(!q.length){f&&f();return}onEnd=f;const b=mk||list[0][1].closest('.pane').querySelector('[data-play]');if(b)b.textContent='止める';nextV()};
+const vs=c=>c.dataset.v.split(' ').map(v=>[v,c]);
+A.forEach(a=>{const M=MANGA[a.id];if(!M)return;const p=$('.pane',a),g=$('.manga',p),pt=$('.pt',p),pv=()=>[[a.id+'-pt',pt]];
+ $('[data-play]',p).onclick=()=>{if(q.length||mk){halt();return}const t=$('.turn',p);play($$('.cell:not(.wide)',g).flatMap(vs),()=>{if(!t)play(pv());else if($('.wide',g))play([...vs($('.wide',g)),...pv()]);else{t.scrollIntoView({block:'center',behavior:'smooth'});$('button',t).focus({preventScroll:true})}})};
+ g.addEventListener('click',e=>{const c=e.target.closest('.cell');if(c){play(vs(c));return}const b=e.target.closest('[data-c]');if(!b)return;const i=+b.dataset.c,o=M.c[i];$$('[data-c]',g).forEach(x=>x.setAttribute('aria-pressed',x===b));$('.wide',g)?.remove();g.insertAdjacentHTML('beforeend',cellHtml(a.id,'x',o[1],'wide').replace(/data-v="[^"]*"/,`data-v="${a.id}-${'ab'[i]}"`));const st=$('.turn p',g);st.hidden=false;st.textContent=o[2]?'仲間が前に進みました。':'うまくいかなかったようです。もう一方も選んでみてください。';S.f['c-'+a.id]=i;save();
+  play([...vs($('.wide',g)),...(o[2]?pv():[])]);$('.wide',g).scrollIntoView({block:'nearest',behavior:'smooth'})})});
+$$('.rate').forEach(s=>{s.value=rate;s.onchange=()=>{rate=S.rate=+s.value;au.playbackRate=rate;save();$$('.rate').forEach(x=>x.value=s.value)}});
+if(Object.keys(V).length)$('#vcred').hidden=false;
+
+/* ---- 画面の切り替え ---- */
+const sel=$('#jump');sel.innerHTML='<option value="home">目次</option>'+[...P,'資料'].map(p=>`<optgroup label="${p}">${A.filter(a=>a.dataset.p===p).map(a=>`<option value="${a.id}">${a.dataset.t}</option>`).join('')}</optgroup>`).join('');
+sel.onchange=()=>location.hash=sel.value;
+$('.eds').innerHTML=P.map(p=>`<a href="#${L.find(a=>a.dataset.p===p).id}">${p}</a>`).join('');
+$('#cast').innerHTML=[['a','ok','アオイ','入社4年目。真っすぐで、失敗を引きずりやすい。'],['m','ok','ミサキ先輩','システムズエンジニアリングの先輩。答えより先に、地図をくれる。'],['g','ok','ゲンさん','ブレーキ一筋のベテラン。口は悪いが、人の命には誰より厳しい。'],['s','ok','ソラ','評価担当。言いにくい結果も、きちんと言う。'],['k','joy','K-01','開発中の小さな電気自動車。ちゃんと止まれる車になりたい。']].map(([c,e,n,t])=>`<div><svg viewBox="${c==='k'?'-120 -40 300 155':'-70 -72 140 200'}" aria-hidden="true">${CAST[c](e)}</svg><b>${n}</b><p>${t}</p></div>`).join('');
+$('.splash').innerHTML=panel(['night',[['a',370,'sad'],['k',150,'sad']],[['a','どうして\n止まれなかったの？']]]).replace('<svg ','<svg preserveAspectRatio="xMidYMid slice" ');
+const home=()=>{$('#tracks').innerHTML=P.map(p=>{const l=L.filter(a=>a.dataset.p===p),c=l.filter(a=>S.done[a.id]).length;return `<section><h2>${p}</h2><div class="note">${{概要編:'なぜ必要か、何か、全体像',応用編:'各要素の詳しい内容',実践編:'手を動かす、対話する、確かめる'}[p]}。目安${Math.round(l.reduce((s,a)=>s+ +a.dataset.m,0)/6)/10}時間、${l.length}章中${c}章終了</div><div class="bar"><i style="width:${c/l.length*100}%"></i></div><ol>${l.map(a=>`<li><a href="#${a.id}">${a.dataset.t}<span class="${S.done[a.id]?'d':''}">${S.done[a.id]?'終了':a.dataset.m+'分'}</span></a></li>`).join('')}</ol></section>`}).join('');
+ const t=document.getElementById(S.last);if(t&&t.dataset.m){$('#resume').href='#'+S.last;$('#resume').textContent=`続きから「${t.dataset.t}」`}};
+document.body.insertAdjacentHTML('beforeend','<nav class="dock" aria-label="前後へ移動"><button class="b s" id="bk" type="button">戻る</button><button class="b" id="nx" type="button"></button></nav>');
+let now=null,tab=0;
+const tabTo=(i,foc)=>{halt();const a=now,N=a.tabNames;tab=Math.max(0,Math.min(N.length-1,i));$$('.pane',a).forEach((p,j)=>p.hidden=j!==tab);$$('.tabs button',a).forEach((b,j)=>{b.setAttribute('aria-selected',j===tab);b.tabIndex=j===tab?0:-1});const n=L.indexOf(a);$('.dock').hidden=n<0;$('#nx').textContent=tab<N.length-1?`次へ:${N[tab+1]}`:n<L.length-1?'次の章へ':'コースを終える';if(foc){scrollTo(0,$('.les',a).offsetTop-56);($('.tabs button[aria-selected=true]',a)||$('h1',a)).focus({preventScroll:true})}};
+A.forEach(a=>$$('.tabs button',a).forEach((b,i,B)=>{b.onclick=()=>tabTo(i);b.onkeydown=e=>{const k={ArrowRight:1,ArrowLeft:-1}[e.key];if(k){tabTo(i+k);B[tab].focus()}}}));
+$('#nx').onclick=()=>{const n=L.indexOf(now);if(tab<now.tabNames.length-1)tabTo(tab+1,1);else{S.done[now.id]=1;save();location.hash=n<L.length-1?L[n+1].id:'home'}};
+$('#bk').onclick=()=>{const n=L.indexOf(now);tab>0?tabTo(tab-1,1):location.hash=n>0?L[n-1].id:'home'};
+let first=true;
+const route=()=>{halt();const id=location.hash.slice(1),a=A.find(x=>x.id===id);now=a;A.forEach(x=>x.hidden=x!==a);$('#home').hidden=!!a;$('#foot').hidden=!!(a&&a.dataset.m);sel.value=a?id:'home';$$('.eds a').forEach((e,i)=>a&&a.dataset.p===P[i]?e.setAttribute('aria-current','true'):e.removeAttribute('aria-current'));document.title=(a?a.dataset.t+' | ':'')+'マンガで学ぶ 自動車のシステムズエンジニアリング（音声付き）';if(a){if(a.dataset.m){S.last=id;save()}tabTo(0)}else{$('.dock').hidden=true;home()}scrollTo(0,0);if(a&&!first)$('h1',a).focus({preventScroll:true});first=false};
+addEventListener('hashchange',route);
+
+/* ---- 記述して例と比べる ---- */
+$$('.ask').forEach(d=>{const ex=$('.ex',d),id=d.id;d.insertAdjacentHTML('afterbegin',`<label class="q" for="${id}-t">${d.dataset.q}</label><textarea id="${id}-t" placeholder="ここに自分の考えを書きます"></textarea><div class="row"><button class="b s" aria-expanded="false">例と比べる</button><span class="note" role="status"></span></div>`);
+ const t=$('textarea',d),b=$('button',d),n=$('.row span',d);keep(t,id);ex.hidden=true;let warned=false;
+ b.onclick=()=>{if(ex.hidden&&t.value.trim().length<8&&!warned){warned=true;n.textContent='先に少しでも書くと、違いに気づきやすくなります。もう一度押すと、そのまま表示します。';t.focus();return}
+  ex.hidden=!ex.hidden;b.setAttribute('aria-expanded',!ex.hidden);b.textContent=ex.hidden?'例と比べる':'例を閉じる';n.textContent=''}});
+$$('.chk li').forEach((l,i)=>{l.innerHTML=`<label><input type="checkbox" id="ck${i}"><span>${l.textContent}</span></label>`;keep($('input',l),l.closest('.ask').id+'-c'+[...l.parentNode.children].indexOf(l))});
+
+/* ---- 確認問題 ---- */
+const Q={
+o:[['部品がすべて仕様を満たしているのに、車として歩行者の手前で止まれませんでした。最初に疑うべきことはどれですか。',['最も安い部品の品質','車全体の目標から部品の仕様を決めた過程','評価部門の試験の厳しさ'],1,'部品の合格は、部品の仕様が正しいことまでは保証しません。全体の目標からの配分を確かめます。'],
+['「歩行者の手前で止まる」という働きは、どこにありますか。',['要素がつながった全体','カメラと認識ソフト','制御ECU'],0,'どの要素も単独では持たない働きが、つながって現れます。これが創発です。'],
+['Vモデルの左側と右側の関係として適切なものはどれですか。',['左側が終わるまで右側の準備を始めない','左側は設計部門、右側は評価部門だけの仕事である','左側で決めた内容が、右側で確かめる基準になる'],2,'要求を書くときに確かめ方も考えます。評価の担当者は左側から参加します。'],
+['システムズエンジニアリングの説明として最も適切なものはどれですか。',['目的から出発して、分野をまたぐ仕事をつなぎ、全体として成り立たせる','仕様書をそろえ、開発の記録を残す','専用ツールで車両のモデルを作る'],0,'文書やモデルは手段です。全体として目的を果たすことが中心にあります。'],
+['故障していない認識機能が、雨の夜に黒い服の歩行者を見落としました。主に扱う規格はどれですか。',['ISO 26262(機能安全)','ISO 21448(SOTIF)','ISO/SAE 21434(サイバーセキュリティ)'],1,'故障ではなく性能の限界による危険なので、SOTIFが中心になります。']],
+a1:[['「レーダーも付けてほしい」という依頼への、最初の対応として適切なものはどれですか。',['要求として登録し、担当を決める','費用がかかるため断る','どの場面で何に困っているのかを尋ねる'],2,'解決策の奥にある目的と場面を確かめると、他の手段と、達成の基準が見えてきます。']],
+a2:[['検証できる要求に最も近いものはどれですか。',['車速0〜60km/hで、システムは故障の検出から2秒以内に警告を表示しなければならない','システムは故障時に適切な警告を速やかに表示しなければならない','システムは見やすい赤色LEDで故障を表示できることが望ましい'],0,'条件、主語、水準、動作がそろっています。「適切」「速やか」「見やすい」は人によって判断が分かれます。']],
+a3:[['ブレーキの立上り時間が、配分より0.1秒延びると分かりました。50km/hのとき、停止位置はどう変わりますか。',['約0.14m前に出る','約1.4m前に出る','部品の問題なので、停止位置は変わらない'],1,'13.9m/s × 0.1秒 = 約1.4mです。他の要素で取り戻すか、全体の目標に戻って判断します。']],
+a4:[['「距離」を受け渡す約束として、最も事故を防げるものはどれですか。',['変数名と32ビットの型を決める','最新値をいつでも読めるようにする','基準点、単位、時刻、無効時の表し方と受け側の動作を決める'],2,'型が合っていても、意味や時刻がずれれば誤って作動します。異常時の約束も必要です。']],
+a5:[['重みを少し変えると、1位の案が入れ替わりました。どう扱いますか。',['差が小さいことを示し、追加の情報や必須条件に戻って判断する','最初に決めた重みの結果をそのまま採用する','望ましい案が1位になる重みを選ぶ'],0,'結論が弱いこと自体が大切な情報です。重みを後から都合よく選ぶと、比較の意味が失われます。']],
+a6:[['自動ブレーキの危険を分析しています。「作動しない」以外に、必ず考えるべきものはどれですか。',['ボタンの色が好まれない','意図しないときに強く作動する','競合車より制動が弱い'],1,'不要な急制動は追突を招きます。働かない危険と、余計に働く危険の両方を見ます。']],
+a7:[['すべての要求試験に合格しましたが、多くの利用者が警報の意味を理解できませんでした。何が起きていますか。',['検証は合格、妥当性確認で問題が見つかった','検証が不合格だった','利用者の問題なので、開発には関係しない'],0,'要求どおりに作れても、目的を果たせるとは限りません。要求とニーズに戻って見直します。']],
+a8:[['市場の車で不具合が出ました。最初に確かめる情報として最も役立つものはどれですか。',['最新版ソフトの試験結果','開発に関わった人の一覧','その車のハードとソフトの版と、その組み合わせの検証記録'],2,'車ごとに版が違う可能性があります。構成が分からなければ、再現も影響範囲の判断もできません。']],
+a9:[['MBSEの始め方として適切なものはどれですか。',['全車種の仕様書をモデルに置き換える','「変更の影響を早く知りたい」など、答えたい問いを1つ決める','最も高機能なツールを選び、全員に研修する'],1,'問いが決まると、モデルに入れる情報の範囲と、効果の測り方が決まります。']],
+a10:[['行動につながるリスクの書き方はどれですか。',['認識性能に懸念がある','雨天対応は難易度が高い','雨の夜のデータが少なく確定が遅れ、停止の余裕3mを失うおそれがある'],2,'原因、起きること、影響がそろうと、対策と監視する指標を決められます。']]};
+$$('[data-quiz]').forEach(el=>{const k=el.dataset.quiz;el.innerHTML=Q[k].map((q,i)=>`<div class="q" data-i="${i}"><p>${q[0]}</p>${q[1].map((o,j)=>`<button data-j="${j}">${o}</button>`).join('')}<p class="fb" role="status"></p></div>`).join('')+(k==='o'?'<p id="osc" role="status"><strong></strong></p>':'');
+ const got={};el.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.closest('.q'),i=+d.dataset.i,q=Q[k][i],ok=+b.dataset.j===q[2];$$('button',d).forEach(x=>x.className='');b.className=ok?'y':'n';const f=$('.fb',d);f.className='fb'+(ok?'':' bad');f.innerHTML=ok?`<b>正解です。</b>${q[3]}`:'<b>もう一度考えてみましょう。</b>別の選択肢を選べます。';if(!(i in got))got[i]=ok;
+  if(k==='o'&&Object.keys(got).length===Q.o.length)$('#osc strong').textContent=`${Q.o.length}問中${Object.values(got).filter(Boolean).length}問に、最初の回答で正解しました。迷った問題は、もとの章に戻って確かめてください。`})});
+
+/* ---- 試す: 仕分け ---- */
+// 「試す」の仕分け問題: [説明, 選択肢, [[文, 正解の番号, 解説]...]]
+const SORT={
+o4:['次の問いは、どの規格が中心になりますか。',['ISO 26262','ISO 21448','ISO/SAE 21434','Automotive SPICE'],[['制御ECUが故障したとき、危険な動きをしないか',0,'電気・電子系の故障による危険は、機能安全の問いです。'],['故障はないのに、逆光で歩行者を見落とさないか',1,'性能の限界による危険は、SOTIFの問いです。'],['偽の更新ソフトを送り込まれないか',2,'攻撃による危険は、サイバーセキュリティの問いです。'],['要求と試験のつながりが、開発の中で保たれているか',3,'開発プロセスの狙いが達成され、管理されているかを見ます。']]],
+a1:['企画からの言葉を、「困りごと」と「解決策」に分けてください。',['困りごと','解決策'],[['雨の夕方、横断する人に気づくのが遅れて怖い',0,'場面と困っている内容があります。'],['カメラを2個に増やしてほしい',1,'「増やすと何が良くなりますか」と尋ねると、困りごとが見えてきます。'],['前の車種と同じ部品を使ってほしい',1,'費用や納期の困りごとが、奥に隠れているかもしれません。'],['ガラスを替えたあとの校正に半日かかり、お客様を待たせる',0,'整備する人の困りごとです。']]],
+a2:['次の文の、一番の問題はどれですか。',['あいまい','1文に複数の要求','解決策を決めている','問題なし'],[['システムは適切なタイミングで警報を出さなければならない',0,'「適切」の判断が人によって変わります。'],['システムは警報を出し、制動し、記録を保存しなければならない',1,'1つだけ不合格のときに、合否を決められません。3つに分けます。'],['システムは800万画素カメラで歩行者を検知しなければならない',2,'必要なのは検知の性能です。画素数は設計で決めます。'],['車速10km/h未満のとき、システムは自動制動を開始してはならない',3,'条件、主語、してはならない動作がそろい、確かめられます。']]],
+a3:['次の記述は、どの見方のものですか。',['機能','論理','物理'],[['歩行者を見つける',0,'何をするかを表します。部品が変わっても残ります。'],['衝突判断のまとまりが、物体情報を受けて制動の要否を決める',1,'役割のまとまりと、その間の受け渡しです。まだ部品は決まっていません。'],['前方カメラをフロントガラスの上部に取り付ける',2,'実際の部品と取付位置です。'],['運転者に危険を知らせる',0,'音、光、振動のどれで知らせるかは、まだ決めていません。']]],
+a4:['次の約束には、何が抜けていますか。',['単位','時刻','異常時の動き','抜けなし'],[['「距離」を50ミリ秒ごとに送る。基準は前バンパー。撮影時刻を付ける。無効なら無効フラグを立て、受け側は制動を始めない',0,'メートルかセンチメートルかが分かりません。'],['「速度」をkm/hで送る。無効なら無効フラグを立て、受け側は前の値を使わない',1,'いつの速度かが分からず、他の情報と合わせられません。'],['「制動指令」をm/s²で、10ミリ秒ごとに、発行時刻を付けて送る',2,'途絶えたときに止めるのか、保つのかを決めます。'],['「カメラ状態」を正常、汚れ、故障の3値で、1秒ごとに時刻を付けて送る。2秒届かなければ故障として扱う',3,'意味、周期、時刻、途絶時の扱いがそろっています。']]],
+a6:['次の危険の入口は、どれですか。',['故障','性能の限界・誤用','攻撃'],[['ブレーキの圧力センサーが断線し、減速が弱くなる',0,'断線は故障です。検出して、安全な状態に移す設計を考えます。'],['看板の人物写真を、歩行者と判断して急制動する',1,'壊れてはいません。認識の限界による、不要な作動です。'],['診断用の接続口から、ブレーキの設定を書き換えられる',2,'意図的な書き換えです。認証や権限の管理を考えます。'],['運転者が「自動で必ず止まる」と思い込み、前を見ない',1,'予見できる誤用です。表示、説明、監視のしかたを見直します。']]],
+a7:['次の活動は、検証ですか、妥当性確認ですか。',['検証','妥当性確認'],[['50km/hで5回走り、停止位置を3mの基準と比べる',0,'要求SR-01と比べています。'],['夜に送り迎えをする人に使ってもらい、安心して運転できるか調べる',1,'もとの困りごとが解決したかを調べています。'],['HILで、制動指令が0.24秒以内に出るか測る',0,'配分した要求CR-02と比べています。'],['整備工場で、ガラス交換後の校正を実際の作業者に試してもらう',1,'現場で目的を果たせるかを確かめています。作業時間の要求と比べる部分は、検証にもあたります。']]],
+a8:['知りたいことに答えるには、どちらへたどりますか。',['上流（ニーズの方向）','下流（試験の方向）'],[['この要求を削ると、誰が困るか',0,'要求から、もとのニーズへたどります。'],['この要求は、どの試験で確かめたか',1,'要求から、試験と結果へたどります。'],['この部品は、何のために付いているか',0,'部品から、要求とニーズへたどります。'],['N2を実現する設計と試験は、そろっているか',1,'ニーズから、要求、設計、試験へたどり、途切れを探します。']]],
+a9:['次の仕事には、どれが向いていますか。',['MBSE','MBD'],[['要求と、それを担う要素、試験のつながりを1か所で管理する',0,'システム全体の要求と構造を扱います。'],['制動の強さを調整する制御を、シミュレーションで作り込む',1,'制御と物理現象の設計です。'],['部品を替えたときに、影響する試験の一覧を取り出す',0,'モデルの中のつながりをたどります。'],['設計した制御モデルから、ECU用のコードを自動で作る',1,'制御モデルを実装につなげます。']]],
+a10:['このリスクの書き方には、何が足りませんか。',['原因','影響','足りている'],[['認識の確定が遅れ、SR-01の余裕3mを失うおそれがある',0,'なぜ遅れるのかが分からないと、手を打つ場所が決まりません。'],['新しい部品の納期が読めず、統合試験の開始が遅れるおそれがある',1,'遅れると何を失うかを書くと、優先順位が決まります。'],['担当者が1人しかいないため、不在時に判断が止まり、出荷判定が2週間遅れるおそれがある',2,'原因、起きること、影響がそろっています。']]]};
+document.querySelectorAll('[data-sort]').forEach(w=>{const k=w.dataset.sort,[t,o,I]=SORT[k];w.innerHTML=`<p><strong>${t}</strong></p>`+I.map((x,i)=>`<div class="pickrow"><label for="sr${k}${i}">${x[0]}</label><select id="sr${k}${i}"><option value="">選ぶ</option>${o.map((n,j)=>`<option value="${j}">${n}</option>`).join('')}</select><p class="fb" role="status"></p></div>`).join('')+'<p class="score" role="status"></p>';
+ const ss=$$('select',w),u=()=>{const d=ss.filter(s=>s.value!==''),c=ss.filter((s,i)=>+s.value===I[i][1]&&s.value!=='').length;$('.score',w).innerHTML=d.length===ss.length?`<strong>${ss.length}問中${c}問が、例と同じ答えです。</strong>`:''};
+ ss.forEach((s,i)=>{const f=s.parentNode.lastChild,sh=()=>{const v=s.value;f.className='fb'+(v!==''&&+v!==I[i][1]?' bad':'');f.innerHTML=v===''?'':`<b>${+v===I[i][1]?'そのとおりです。':`例では「${o[I[i][1]]}」です。`}</b>${I[i][2]}`};keep(s,'sr'+k+i);s.addEventListener('change',()=>{sh();u()});sh()});u()});
+
+/* ---- 停止距離の計算と図 ---- */
+const calc=(kmh,D,t,a)=>{const v=kmh/3.6,stop=v*t+v*v/(2*a),m=D-stop;return{v,free:v*t,br:v*v/(2*a),stop,m,hit:m<0?Math.min(kmh,Math.sqrt(Math.max(0,m<-v*v/(2*a)?v*v:2*a*-m))*3.6):0}};
+const roadSvg='<svg class="road" viewBox="0 0 760 190" role="img" aria-label="車が歩行者に近づき、停止する位置を示す図"><path d="M0 150H760" stroke="#fff" stroke-width="3"/><path d="M0 108H760" stroke="#fff" stroke-width="3" stroke-dasharray="26 20" opacity=".6"/><g class="c"></g></svg>';
+const X=(m,D)=>90+m*(560/Math.max(D,36));
+const drawRoad=(svg,c,D,pos,done)=>{const px=X(D,D),cx=X(Math.min(pos,D+2),D),fx=X(Math.min(c.free,D),D),sx=X(c.stop,D);
+ $('.c',svg).innerHTML=`<path d="M${X(0,D)} 166H${fx}" stroke="#ffe9a8" stroke-width="8"/><path d="M${fx} 166H${Math.min(sx,752)}" stroke="#ff6b70" stroke-width="8"/><g fill="#fff" font-size="17" font-weight="700" font-family="inherit"><text x="${X(0,D)}" y="26">検知</text><text x="${(X(0,D)+fx)/2}" y="187" text-anchor="middle">遅れの間 ${c.free.toFixed(1)}m</text><text x="${(fx+Math.min(sx,752))/2}" y="187" text-anchor="middle">制動 ${c.br.toFixed(1)}m</text><text x="${px}" y="26" text-anchor="middle">歩行者 ${D.toFixed(1)}m</text>${done&&c.m<0?`<text x="${px-44}" y="56" text-anchor="end" fill="#ffb3b5">接触時 約${Math.round(c.hit)}km/h</text>`:''}</g><path d="M${X(0,D)} 34V160M${px} 34V46" stroke="#fff" stroke-dasharray="4 5"/>
+ <g transform="translate(${px} 54)" stroke="#fff" stroke-width="7" stroke-linecap="round" fill="none"><circle cy="6" r="8" fill="#fff" stroke="none"/><path d="M0 20V48L-9 74M0 48L10 74M0 26L-11 42M0 26L12 38"/></g>
+ <g transform="translate(${cx} 100)"><path d="M0 -14L74 -26V22L0 2Z" fill="#ffe9a8" opacity=".35"/><path d="M-82 -14Q-80 -20 -66 -21L-52 -40H-24L-8 -21Q0 -19 0 -12V6H-82Z" fill="#fff"/><path d="M-60 -21L-49 -35H-39V-21ZM-35 -35H-26L-15 -21H-35Z" fill="#262b31"/><circle cx="-64" cy="7" r="10" fill="#9aa2aa"/><circle cx="-17" cy="7" r="10" fill="#9aa2aa"/><path d="M-82 -13h6v9h-6z" fill="#d9232e"/></g>`};
+const run=(svg,c,D,t,a,cb)=>{const red=matchMedia('(prefers-reduced-motion:reduce)').matches,T=t+c.v/a,end=Math.min(c.stop,D);if(red){drawRoad(svg,c,D,end,true);cb();return}const t0=performance.now();const f=n=>{const s=(n-t0)/1000,x=s<t?c.v*s:c.free+c.v*Math.min(s-t,c.v/a)-a*Math.min(s-t,c.v/a)**2/2,fin=x>=end-.01||s>T;drawRoad(svg,c,D,fin?end:x,fin);fin?cb():requestAnimationFrame(f)};requestAnimationFrame(f)};
+
+{const w=W('hook');w.innerHTML=`<table class="stack"><thead><tr><th>部品</th><th>部品の仕様</th><th>実測</th><th>判定</th></tr></thead><tbody><tr><td>カメラ・認識</td><td>28m手前でとらえ、0.45秒以内に確定</td><td>0.45秒</td><td>合格</td></tr><tr><td>制御ECU</td><td>0.30秒以内に指令</td><td>0.30秒</td><td>合格</td></tr><tr><td>ブレーキ</td><td>0.40秒以内に立上り、7m/s²以上</td><td>0.40秒、7m/s²</td><td>合格</td></tr></tbody></table><div style="height:16px"></div>${roadSvg}<label class="sl"><span>車の速度</span><input type="range" id="hv" min="30" max="60" step="5" value="50"><b id="hvo"></b></label><div class="row"><button class="b" id="hgo">走らせる</button></div><p id="hr" role="status"></p><p class="note">すべて架空の値です。</p>`;
+ const s=$('svg',w),v=$('#hv'),c=()=>calc(+v.value,28,1.15,7),show=()=>{$('#hvo').textContent=v.value+'km/h';drawRoad(s,c(),28,0,false);$('#hr').textContent=''};v.oninput=show;show();
+ $('#hgo').onclick=e=>{const r=c();e.target.disabled=v.disabled=true;run(s,r,28,1.15,7,()=>{e.target.disabled=v.disabled=false;$('#hr').innerHTML=r.m<0?`<strong>${(-r.m).toFixed(1)}m足りず、約${Math.round(r.hit)}km/hで接触しました。</strong>部品はすべて合格です。0.45 + 0.30 + 0.40 = 1.15秒の遅れを、車全体で誰も確認していませんでした。`:`<strong>${r.m.toFixed(1)}m手前で止まりました。</strong>この速度では問題が見えません。50km/hや60km/hも試してください。`})}}
+
+/* ---- 境界の仕分け ---- */
+{const it=[['認識ソフト',0,'機能の中心で、自分たちが設計を決めます。'],['歩行者',1,'設計で変えられない環境です。ただし、どんな歩行者を想定するかは決めます。'],['ブレーキへの制動指令',0,'内側で作り、境目で渡す情報です。相手がどう受けるかまで約束します。'],['後続車',1,'外側ですが、不要な急制動の影響を受ける利害関係者です。'],['雨でぬれた路面',1,'変えられませんが、減速度を左右する重要な条件です。'],['作動を知らせる表示',0,'運転者に状態を伝えることも機能の一部です。']],w=W('sort');
+w.innerHTML=it.map((x,i)=>`<div class="sl" style="grid-template-columns:minmax(0,1fr) 9em"><label for="so${i}">${x[0]}</label><select id="so${i}"><option value="">選ぶ</option><option value="0">内側</option><option value="1">外側</option></select></div><p class="fb" id="sf${i}" role="status"></p>`).join('')+'<p class="note">境界に唯一の正解はありません。大切なのは、関係者全員が同じ線を見ていることです。</p>';
+it.forEach((x,i)=>$('#so'+i).onchange=e=>{const v=e.target.value,f=$('#sf'+i);f.className='fb'+(v!==''&&+v!==x[1]?' bad':'');f.innerHTML=v===''?'':`<b>${+v===x[1]?'その見方が一般的です。':'別の見方もできますが、一般には'+['内側','外側'][x[1]]+'です。'}</b>${x[2]}`})}
+
+/* ---- Vモデル ---- */
+{const n=[['ニーズ',10,20,'誰が、どんな場面で、何に困っているか','夜の送り迎えで、歩行者にぶつからないでほしい(N1)。対応する確認は「妥当性確認」です。'],['要求',70,105,'車やシステムは、どんな条件で、何をどれだけ満たすか','50km/h、夜間、乾燥路で、歩行者の3m以上手前で停止する(SR-01)。対応する確認は「検証」です。'],['設計と配分',130,190,'どんな要素に分け、どうつなぎ、どれだけ受け持たせるか','認識0.37秒、判断0.24秒、立上り0.34秒に配分する。対応する確認は「統合」です。'],['実装',290,275,'配分された仕様のとおりに作れるか','認識ソフト、ECU、ブレーキを作り、部品ごとに確かめる。'],['統合',450,190,'つないだとき、境目の約束どおりに働くか','実ECUをつなぎ、検知から制動指令までの遅れを測る。'],['検証',510,105,'要求を満たしているか','夜間の試験コースで、停止位置を測る。'],['妥当性確認',570,20,'実際の使われ方で、目的を果たすか','一般の運転者に使ってもらい、警報の理解と不要作動の不満を調べる。']],w=W('vmodel');
+w.innerHTML=`<svg class="fig" viewBox="0 0 720 340" aria-label="Vモデル。箱を選ぶと説明が出ます"><path d="M80 46L360 300L640 46" fill="none" stroke="var(--line)" stroke-width="30" stroke-linejoin="round"/><path d="M150 46H570M210 131H510M270 216H450" stroke="var(--ink)" stroke-width="2" stroke-dasharray="4 7"/>${n.map((x,i)=>`<g class="vg" data-i="${i}" tabindex="0" role="button" aria-label="${x[0]}"><rect x="${x[1]}" y="${x[2]}" width="140" height="52" rx="6"/><text x="${x[1]+70}" y="${x[2]+34}" text-anchor="middle" font-size="23" font-weight="700">${x[0]}</text></g>`).join('')}</svg><div aria-live="polite" id="vd" style="min-height:130px"></div>`;
+const pick=i=>{$$('.vg',w).forEach((g,j)=>{g.classList.toggle('on',i===j);g.setAttribute('aria-pressed',i===j)});$('#vd').innerHTML=`<h3>${n[i][0]}</h3><p><strong>問い:</strong>${n[i][3]}</p><p><strong>自動ブレーキでは:</strong>${n[i][4]}</p>`};
+$$('.vg',w).forEach((g,i)=>{g.onclick=()=>pick(i);g.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick(i)}}});pick(1)}
+
+/* ---- 比較表 ---- */
+{const cr=['夜間の検知性能','費用の低さ','不要作動の少なさ','整備のしやすさ'],al=[['カメラ強化',[3,5,3,4]],['カメラとレーダー',[4,3,4,3]],['カメラと赤外線',[5,2,4,2]]],d=[4,3,3,1],w=W('trade');
+w.innerHTML=`<h3>夜間の歩行者を見つける手段</h3><p class="note">採点は5点満点、架空の値です。3案とも必須条件は満たすものとします。</p>${cr.map((c,i)=>`<label class="sl"><span>${c}</span><input type="range" id="tw${i}" min="0" max="5" value="${d[i]}"><b id="tv${i}"></b></label>`).join('')}<table class="stack" style="margin-top:14px"><thead><tr><th>案</th>${cr.map(c=>`<th>${c}</th>`).join('')}</tr></thead><tbody>${al.map(a=>`<tr><td>${a[0]}</td>${a[1].map(x=>`<td>${x}</td>`).join('')}</tr>`).join('')}</tbody></table><div class="lad" id="tb"></div><p id="tt" role="status"></p>`;
+cr.forEach((_,i)=>keep($('#tw'+i),'tw'+i));
+const score=ws=>{const s=ws.reduce((a,b)=>a+b,0);return al.map(a=>s?a[1].reduce((t,x,i)=>t+x*ws[i],0)/s:0)},top=s=>{const m=Math.max(...s);return s.map((x,i)=>m-x<1e-9?i:-1).filter(i=>i>=0).join()};
+const u=()=>{const ws=cr.map((_,i)=>+$('#tw'+i).value),s=score(ws),t=top(s);ws.forEach((x,i)=>$('#tv'+i).textContent='重み '+x);$('#tb').innerHTML=al.map((a,i)=>`<div style="grid-template-columns:8.5em minmax(0,1fr) 3em"><span>${a[0]}</span><i style="width:${s[i]/5*100}%"></i><b>${s[i].toFixed(2)}</b></div>`).join('');
+ const ch=cr.filter((c,i)=>[-1,1].some(k=>{const q=[...ws];q[i]+=k;return q[i]>=0&&q[i]<=5&&top(score(q))!==t}));const nm=t.split(',').map(i=>al[i][0]).join('と');
+ $('#tt').innerHTML=!ws.some(Boolean)?'重みを1つ以上付けてください。':`<strong>1位は${nm}${t.includes(',')?'(同点)':''}です。</strong>`+(ch.length?`ただし「${ch.join('」「')}」の重みを1動かすと、1位の顔ぶれが変わります。結論は弱いと考えてください。`:'どの重みを1動かしても、1位は変わりません。')};
+w.addEventListener('input',u);u()}
+
+/* ---- 要求文の点検 ---- */
+{const it=[['夜間でも歩行者を十分早く検知し、適切にブレーキをかけること。','街灯のある夜間の市街地で、自車が50km/hで走行中に歩行者が前方を横断するとき、自動ブレーキシステムは、歩行者の3m以上手前で車両を停止させなければならない。'],['カメラが汚れたらなるべく速やかに運転者に知らせること。','カメラの視野の30%以上が遮られたとき、自動ブレーキシステムは、2秒以内に機能が使えないことをメーターに表示しなければならない。(30%と2秒は架空値)'],['OTA更新は安全にできること。','更新ソフトウェアの署名を検証できないとき、自動ブレーキシステムは、更新を適用せず、直前の版で動作を続けなければならない。']],w=W('lint');
+w.innerHTML=it.map((x,i)=>`<div style="margin-bottom:30px"><h3>もとの文:「${x[0]}」</h3><label for="li${i}">書き直した要求</label><textarea id="li${i}"></textarea><div class="row"><button class="b" data-i="${i}">点検する</button><button class="b s" data-x="${i}">例を見る</button></div><div id="lo${i}" role="status"></div><p class="ex" style="background:var(--bg)" id="lx${i}" hidden>${x[1]}</p></div>`).join('');
+it.forEach((_,i)=>keep($('#li'+i),'li'+i));
+const test=s=>{const v=(s.match(/十分|適切|できるだけ|なるべく|速やか|早く|など|等の|安全に|しっかり|可能な限り|見やす/g)||[]);return[[!v.length,v.length?`人によって解釈が変わる言葉があります:${[...new Set(v)].join('、')}`:'あいまいな言葉は見つかりません'],[/とき|場合|時に|において|中に|状態で|[でに]、/.test(s),'いつ、どこで働くかの条件がある'],[/システム|車両は|ECUは|カメラは|ソフトウェアは|機能は|ブレーキは/.test(s),'何が満たすのか、主語がある'],[/[0-90-9]/.test(s)||/検証できない|しない|適用せず|禁止/.test(s),'数値、または合否が決まる動作がある'],[/なければならない|すること|しないこと|してはならない/.test(s),'必須であることが分かる文末になっている'],[(s.match(/。/g)||[]).length<=1,'1つの文に収まっている(複数あれば分ける)']]};
+w.onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.x){const p=$('#lx'+b.dataset.x);p.hidden=!p.hidden;b.textContent=p.hidden?'例を見る':'例を閉じる';return}const s=$('#li'+b.dataset.i).value.trim(),o=$('#lo'+b.dataset.i);if(!s){o.innerHTML='<p>先に文を書いてください。</p>';return}const r=test(s),k=r.filter(x=>x[0]).length;o.innerHTML=`<p><strong>${r.length}項目中${k}項目が確認できました。</strong></p><ul>${r.map(x=>`<li>${x[0]?'確認できた':'<strong style="color:var(--red)">要確認</strong>'}:${esc(x[1])}</li>`).join('')}</ul>${k===r.length?'<p>形は整っています。数値の根拠と、もとのニーズを満たすかは、人が確かめてください。</p>':''}`}}
+
+/* ---- 性能の配分 ---- */
+{const sl=[['D','検知できる距離','m',28,36,.5,28,1],['tc','確定時間','秒',.2,.45,.01,.45,2],['td','判断時間','秒',.1,.3,.02,.3,2],['tb','立上り時間','秒',.2,.4,.02,.4,2]],w=W('budget');
+w.innerHTML=`${sl.map(s=>`<label class="sl"><span>${s[1]}</span><input type="range" id="b${s[0]}" min="${s[3]}" max="${s[4]}" step="${s[5]}" value="${s[6]}"><b id="o${s[0]}"></b></label>`).join('')}<div class="row"><div class="seg" role="group" aria-label="路面"><button data-a="7" aria-pressed="true">乾燥路</button><button data-a="5" aria-pressed="false">ぬれた路面</button></div><button class="b s" id="brs">最初に戻す</button></div>${roadSvg}<div class="kpi" id="bk"></div><p id="bm" role="status"></p>`;
+let a=7;const g=k=>+$('#b'+k).value;sl.forEach(s=>keep($('#b'+s[0]),'b'+s[0]));
+const u=()=>{const D=g('D'),tc=g('tc'),td=g('td'),tb=g('tb');sl.forEach(s=>$('#o'+s[0]).textContent=g(s[0]).toFixed(s[7])+s[2]);
+ const c=calc(50,D,tc+td+tb,a),cost=4*((D-28)/2)**2+4*((.3-td)/.1)**2+4*((.4-tb)/.1)**2,f=(.37/tc)**2;drawRoad($('svg',w),c,D,Math.min(c.stop,D),true);
+ const ok=[c.m>=3-1e-9,cost<=8+1e-9,f<=1+1e-9];
+ $('#bk').innerHTML=[[c.m.toFixed(2)+'m','歩行者までの余裕(目標 3m以上)'],[cost.toFixed(1),'費用ポイント(予算 8以下)'],[f.toFixed(2)+'回','10万kmあたりの不要作動(目標 1回以下)']].map((x,i)=>`<div class="${ok[i]?'':'bad'}"><b>${x[0]}</b>${x[1]}<br>${ok[i]?'達成':'未達成'}</div>`).join('');
+ const gain=[(D-28)/2,(.3-td)/.1,(.4-tb)/.1],solo=gain.filter(x=>x>.1).length===1;
+ $('#bm').innerHTML=a===5?(c.m<0?`<strong>ぬれた路面では${(-c.m).toFixed(1)}m足りず、約${Math.round(c.hit)}km/hで接触します。</strong>減速度が7から5m/s²に下がったためです。部品の改善だけで取り戻すには、大きな費用がかかります。`:`<strong>ぬれた路面での余裕は${c.m.toFixed(1)}mです。</strong>乾燥路の目標と予算も確かめてください。`):ok.every(Boolean)?'<strong>3つの目標をすべて達成しました。</strong>この配分を選んだ理由を下に書いてください。':!ok[2]?'確定を急ぎすぎて、不要作動が増えています。確定時間を少し延ばしてください。':!ok[1]?(solo?'1つの部門に改善を集めると、費用が急に増えます。他のつまみにも分けてください。':'予算を超えています。大きく動かしたつまみを少し戻してください。'):'まだ余裕が足りません。遅れを縮めるか、検知距離を延ばしてください。'};
+w.addEventListener('input',u);w.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b){a=+b.dataset.a;$$('[data-a]',w).forEach(x=>x.setAttribute('aria-pressed',x===b));u()}});$('#brs').onclick=()=>{sl.forEach(s=>{$('#b'+s[0]).value=s[6];S.f['b'+s[0]]=s[6]});save();u()};u()}
+
+/* ---- 対話 ---- */
+{const T=[{s:['評価','ぬれた路面では2.5m足りませんでした。このまま合格にはできません。'],q:'最初に何と言いますか。',o:[['カメラの検知距離をすぐ延ばしましょう。','認識ソフト','どれだけ延ばせばよいのか、根拠がありません。雨そのものの影響もまだ測っていませんよ。','対策を急ぎ、条件と目標の確認が抜けました。'],['今の要求に、ぬれた路面は含まれていますか。配分の前提も確認させてください。','評価','要求SR-01は乾燥路だけです。だから正式には合格ですが、実際の雨の夜には使えないと考えました。','事実と要求の範囲を分けたので、議論の出発点がそろいました。',1],['要求の範囲外なので、今回の結果は議題から外しましょう。','安全・法規','範囲外だと誰が、どんな根拠で決めたのですか。利用者にはどう伝えますか。','要求の文面だけを守り、もとのニーズを見落としています。']]},
+{s:['ブレーキ','減速度7m/s²は乾燥路の前提です。ぬれた路面でも7を出せと言われても、物理的に無理です。'],s2:['企画','でも、お客様が一番不安なのは雨の夜です。'],q:'2人の対立にどう応じますか。',o:[['N1の使われ方に雨の夜が入るかを確かめ、入るなら要求を追加する相談をしましょう。','企画','送り迎えは雨の日こそ増えます。入れるべきです。ただ、乾燥路と同じ性能でなくてもよいかもしれません。','部門の対立から、ニーズと要求の関係に話が移りました。',1],['仕様は全員満たしているので、このまま進めましょう。','企画','「仕様どおりです」と、事故に遭った方に言えますか。','検証の合格と、目的を果たすことを混同しています。'],['ブレーキ担当で、雨でも7m/s²を出す方法を考えてください。','ブレーキ','タイヤと路面の摩擦で決まる値です。部品の努力では変えられません。','自分たちで変えられない環境条件を、部品の要求にしています。']]},
+{s:['認識ソフト','案は3つあります。検知距離を延ばす、確定を早める、雨では接触速度の低減を目標にして限界を知らせる。'],s2:['安全・法規','確定を早めると、不要作動が増えるはずです。'],q:'どう決めますか。',o:[['確定時間を半分にしましょう。費用がかかりません。','認識ソフト','半分にすると、看板や影でも止まります。後ろの車に追突されますよ。','SR-02との対立を見ていません。'],['発表会に間に合う案を、多数決で選びましょう。','評価','何を満たせば良い案なのか、まだ決めていません。','人数は根拠になりません。基準が先です。'],['3案を、停止性能、不要作動、費用、時期の同じ基準で比べましょう。必須条件も先に決めます。','安全・法規','それなら判断の理由を残せます。利用者への説明のしやすさも基準に入れてください。','比較の基準がそろい、新しい観点も引き出せました。',1]]},
+{s:['企画','発表会は2か月後です。今日はどこまで決まりますか。'],q:'会議をどう締めますか。',o:[['引き続き、関係者で検討することにします。','評価','前回も同じ締め方でした。私の試験は何を基準に準備すればよいですか。','次に動く人と期限がなく、止まってしまいます。'],['決めたこと、根拠、残る懸念、影響する要求と試験、担当と期限を読み上げて確認します。','企画','分かりました。数値が決まるまで、雨の夜についての発表文言は保留します。','決定と未決定が分かれ、全員が次に動けます。',1],['発表資料に「雨天は性能が低下します」と小さく書いておきましょう。','安全・法規','注意書きだけで、どの危険がどれだけ減るのですか。要求と試験の見直しが先です。','設計の問題を、説明文だけで済ませようとしています。']]}],w=W('dialog');
+let r=0,tries=0,log=[];const ln=(who,t,me)=>`<p class="${me?'me':''}"><b>${who}</b>${t}</p>`;
+const d=()=>{const t=T[r];w.innerHTML=`<div class="log">${log.join('')}${t?ln(...t.s)+(t.s2?ln(...t.s2):''):''}</div>${t?`<h3>${t.q}</h3><div class="ch">${t.o.map((o,i)=>`<button data-i="${i}">${o[0]}</button>`).join('')}</div>`:`<h3>レビューが終わりました</h3><p>${tries===4?'4つの場面とも、最初の発言で議論を前に進めました。':`${tries}回の発言で、議論を前に進めました。遠回りした場面で、相手が何を心配していたかを思い出してください。`}決定の内容は、下の欄に自分の言葉で記録してください。</p><button class="b s" data-r="1">最初からやり直す</button>`}`};
+w.onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.r){r=0;tries=0;log=[];d();return}if(b.dataset.n){r++;d();return}if(!b.dataset.i)return;const t=T[r],o=t.o[+b.dataset.i];tries++;
+ if(o[4]){log.push(ln(...t.s)+(t.s2?ln(...t.s2):'')+ln('あなた',o[0],1)+ln(o[1],o[2]));w.innerHTML=`<div class="log">${log.join('')}</div><p role="status"><strong>議論が進みました。</strong>${o[3]}</p><button class="b" data-n="1">続ける</button>`;$('[data-n]',w).focus({preventScroll:true})}
+ else{d();$('.log',w).insertAdjacentHTML('beforeend',ln('あなた',o[0],1)+ln(o[1],o[2]));$('h3',w).insertAdjacentHTML('beforebegin',`<p role="status"><strong style="color:var(--red)">議論が止まりました。</strong>${o[3]}別の発言を選んでください。</p>`)}};d()}
+
+/* ---- 変更の影響 ---- */
+{const it=[['CR-01 カメラ・認識への配分',1,'0.37秒以内を満たさなくなります。'],['CR-02 制御ECUへの配分',1,'遅れを取り戻す再配分の候補です。'],['CR-03 ブレーキへの配分',1,'遅れを取り戻す再配分の候補です。'],['SR-01 3m以上手前で停止',1,'余裕が約1.9mになり、満たせません。'],['SR-02 不要作動は10万kmに1回以下',1,'確定のしかたが変わるため、改善する可能性も含めて再評価します。'],['SR-03 運転者の操作で解除',0,'確定時間を使いません。ただし同じソフトの入れ替えなら、回帰試験は行います。'],['SR-04 署名のない更新を拒否',0,'更新の仕組みは変わりません。'],['IF-01 物体情報',1,'撮影時刻と届く時刻の差が変わり、受け側の途絶判定にも関わります。'],['VT-01 夜間の実車試験',1,'以前の結果は旧版のものです。停止位置を測り直します。'],['VT-02 HILでの遅れ計測',1,'遅れの前提が変わります。'],['整備工場での校正手順',0,'カメラ本体と取付けは変わりません。校正に使うソフトが変わらないことは確認します。'],['機能安全とSOTIFの分析',1,'危険に至る時間と、認識の限界条件を見直します。']],w=W('trace');
+w.innerHTML=`<div class="tr">${it.map((x,i)=>`<label class="opt"><input type="checkbox" id="tc${i}"><span>${x[0]}<small></small></span></label>`).join('')}</div><div class="row"><button class="b">答えを確かめる</button></div><p role="status"></p>`;
+it.forEach((_,i)=>keep($('#tc'+i),'tc'+i));
+$('button',w).onclick=()=>{let m=0,o=0;it.forEach((x,i)=>{const c=$('#tc'+i).checked,g=!!x[1]===c,s=$('#tc'+i).nextSibling.lastChild;if(!g)x[1]?m++:o++;s.className=g?'hit':'miss';s.textContent=(g?'':x[1]?'見落とし。':'広げすぎ。')+x[2]});$('p',w).innerHTML=m+o?`<strong>見落とし${m}件、広げすぎ${o}件です。</strong>見落としは事故や手戻りに、広げすぎは費用と日程に響きます。`:'<strong>過不足なく選べました。</strong>影響がないとした項目の根拠も読んでください。'}}
+
+/* ---- 検証の方法と環境 ---- */
+{const M=['試験','解析','実演','検査'],E=['SIL','HIL','テストコース','公道・市場データ'],it=[['SR-01 夜間に歩行者の3m以上手前で停止','試験','テストコース','停止位置は実際の光、路面、車両の動きで決まります。ばらつきの組み合わせは解析で補います。'],['CR-02 確定から0.24秒以内に制動を指令','試験','HIL','実ECUの処理時間と通信の遅れを、繰り返し正確に測れます。SILでは実ECUの時間が分かりません。'],['SR-02 規定の走行データ集による評価で、不要作動は10万kmに1回以下','解析','SIL','記録した大量の走行データを実ソフトに流して数えます。「試験」と分類する組織もあります。公道の実走で、データの偏りを確かめます。'],['SR-04 署名を検証できない更新を拒否','試験','HIL','壊れた署名や途中の電源断を、安全に繰り返し注入できます。']],w=W('plan');
+w.innerHTML=it.map((x,i)=>`<h3>${x[0]}</h3><div class="row"><label>方法 <select id="pm${i}"><option value="">選ぶ</option>${M.map(m=>`<option>${m}</option>`).join('')}</select></label><label>環境 <select id="pe${i}"><option value="">選ぶ</option>${E.map(m=>`<option>${m}</option>`).join('')}</select></label></div><p class="fb" id="pf${i}" role="status"></p>`).join('');
+it.forEach((x,i)=>{const a=$('#pm'+i),b=$('#pe'+i);keep(a,'pm'+i);keep(b,'pe'+i);const u=()=>{const f=$('#pf'+i);if(!a.value||!b.value){f.textContent='';return}const k=(a.value===x[1])+(b.value===x[2]);f.className='fb'+(k===2?'':' bad');f.innerHTML=`<b>${k===2?'適切な組み合わせです。':`この教材の例は「${x[1]}」と「${x[2]}」です。`}</b>${x[3]}`};a.addEventListener('change',u);b.addEventListener('change',u);u()})}
+
+/* ---- 試験ケースの選択 ---- */
+{const F=['30km/h','50km/h','60km/h','街灯あり','街灯なし','乾燥','ぬれ','横断する','歩道で立ち止まる'],C=[[0,3,5,7],[1,3,5,7],[1,4,5,7],[1,3,6,7],[2,3,5,7],[2,4,6,7],[1,3,5,8],[0,4,6,8],[2,3,5,8],[0,3,6,7]],w=W('cover');
+w.innerHTML=`<div class="tr">${C.map((c,i)=>`<label class="opt"><input type="checkbox" id="cc${i}"><span>${c.map(x=>F[x]).join('、')}</span></label>`).join('')}</div><p id="cn" role="status"></p>`;C.forEach((_,i)=>keep($('#cc'+i),'cc'+i));
+const u=()=>{const p=C.filter((_,i)=>$('#cc'+i).checked),n=p.length,miss=F.filter((_,i)=>!p.some(c=>c.includes(i))),base=$('#cc1').checked;C.forEach((_,i)=>$('#cc'+i).disabled=n>=6&&!$('#cc'+i).checked);
+$('#cn').innerHTML=`<strong>${n}ケースを選択中。</strong>`+(miss.length?`まだ入っていない条件:${miss.join('、')}`:`9つの条件がすべて入りました。${base?'':'ただし、SR-01の条件そのもの(50km/h、街灯あり、乾燥、横断する)が入っていません。'}${n<6?`残り${6-n}ケースは、危険の大きい組み合わせや、基準に近い条件に使えます。`:''}条件を1回ずつ含むことと、組み合わせを網羅することは別です。残した組み合わせは、シミュレーションで補う計画を立ててください。`)};w.addEventListener('input',u);u()}
+
+/* ---- 自己評価、記録、コピー ---- */
+const SK=['解決策の奥にある目的と困りごとを聞き出せる','検証できる要求文を書ける','全体の目標を要素に配分し、理由を説明できる','立場の違う関係者の懸念を、決定の記録にまとめられる','変更の影響範囲をたどれる','検証と妥当性確認を分けて計画できる'];
+W('self').innerHTML=SK.map((s,i)=>`<div class="sl" style="grid-template-columns:minmax(0,1fr) 6.5em"><label for="se${i}">${s}</label><select id="se${i}"><option value="">選ぶ</option><option>1</option><option>2</option><option>3</option></select></div>`).join('');SK.forEach((_,i)=>keep($('#se'+i),'se'+i));
+const copy=async(el,st)=>{try{await navigator.clipboard.writeText(el.textContent);st.textContent='コピーしました。'}catch{const r=document.createRange();r.selectNodeContents(el);const s=getSelection();s.removeAllRanges();s.addRange(r);st.textContent='文章を選択しました。Ctrl+C(MacはCommand+C)でコピーしてください。'}};
+$('#cprm').onclick=()=>copy($('#prm'),$('#prst'));
+$('#mk').onclick=()=>{const v=k=>S.f[k]||'(未記入)';let o='# システムズエンジニアリング 実践編の記録\n';L.filter(a=>a.dataset.p==='実践編').forEach(a=>{const q=$$('.ask',a);if(!q.length)return;o+=`\n## ${a.dataset.t}\n`;if(a.id==='p3')o+=[0,1,2].map(i=>`\n書き直した要求${i+1}\n${v('li'+i)}\n`).join('');if(a.id==='p4')o+=`\n選んだ配分\n検知距離${$('#bD').value}m、確定${$('#btc').value}秒、判断${$('#btd').value}秒、立上り${$('#btb').value}秒\n`;q.forEach(d=>o+=`\n${d.dataset.q}\n${v(d.id)}\n`)});o+='\n## 自己評価(1〜3)\n'+SK.map((s,i)=>`- ${s}:${v('se'+i)}`).join('\n');$('#rec').textContent=o;$('#rec').hidden=$('#cp').hidden=$('#dl').hidden=false};
+$('#cp').onclick=()=>copy($('#rec'),$('#cpst'));
+$('#dl').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([$('#rec').textContent],{type:'text/markdown'}));a.download='se-practice-record.md';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1e3)};
+const mode=()=>{$$('[data-for]').forEach(x=>x.hidden=x.dataset.for!==S.mode);$$('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===S.mode))};$$('[data-mode]').forEach(b=>b.onclick=()=>{S.mode=b.dataset.mode;save();mode()});mode();
+const ot=[[2019,1],[2020,5],[2021,9],[2022,22],[2023,17],[2024,33],[2025,38]];$('#ota').innerHTML=ot.map(x=>`<div style="grid-template-columns:3.6em minmax(0,1fr) 3em"><span>${x[0]}年</span><i style="width:${x[1]/38*100}%"></i><b>${x[1]}件</b></div>`).join('');
+$$('table.stack').forEach(t=>{const h=$$('thead th',t).map(x=>x.textContent);$$('tbody tr',t).forEach(r=>[...r.children].forEach((c,i)=>c.dataset.l=h[i]||''))});
+route();
+}
