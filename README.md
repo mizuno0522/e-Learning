@@ -18,11 +18,11 @@
 
 低圧電気の危険と安全な作業の基本を、マンガと音声で学びます。全8章、確認クイズと修了テスト付き。
 
-## [マンガでわかるASPICE用語（音声付き）](https://mizuno0522.github.io/e-Learning/a-spice/)
+## [Automotive SPICEシリーズ](https://mizuno0522.github.io/e-Learning/a-spice/)
 
-<a href="https://mizuno0522.github.io/e-Learning/a-spice/"><img src="a-spice/og.png" alt="マンガでわかるASPICE用語（音声付き）を開く" width="480"></a>
+<a href="https://mizuno0522.github.io/e-Learning/a-spice/"><img src="a-spice/og.png" alt="Automotive SPICEシリーズを開く" width="480"></a>
 
-Automotive SPICE（PAM 4.1）を読む前に知っておきたい用語を、マンガと音声で学びます。全18話。
+Automotive SPICE（PAM 4.1）を学ぶシリーズです。なぜ必要かから始める概要編・応用編・実践編の教材、用語マンガ全18話（音声付き）、用語集があります。
 
 ## [マンガで学ぶ クルマ開発のシステムズ・エンジニアリング（音声は準備中）](https://mizuno0522.github.io/e-Learning/mbse/)
 
@@ -32,4 +32,4 @@ Automotive SPICE（PAM 4.1）を読む前に知っておきたい用語を、マ
 
 ## 利用条件
 
-プログラムは [MIT ライセンス](LICENSE)、文章と絵は [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ja) です。ただし、低圧電気、ASPICE 用語、システムズ・エンジニアリングの教材の文章と絵は CC BY 4.0 の対象外です。音声などの詳しい条件は、教材ごとの LICENSE-CONTENT.md をご覧ください。
+プログラムは [MIT ライセンス](LICENSE)、文章と絵は [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ja) です。ただし、低圧電気、Automotive SPICEシリーズ、システムズ・エンジニアリングの教材の文章と絵は CC BY 4.0 の対象外です。音声などの詳しい条件は、教材ごとの LICENSE-CONTENT.md をご覧ください。
