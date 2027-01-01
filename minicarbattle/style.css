@@ -80,3 +80,8 @@ article>section.pane{margin:0}
 @media(max-width:600px){#ed a{padding:0 4px;font-size:13px}.wire label{grid-template-columns:minmax(0,1fr);gap:4px}}
 .pit .choose{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}.pit .choose button{padding:10px 12px}#rs{position:sticky;bottom:0;z-index:2;background:var(--bg);padding:6px 0}#rs .res{margin:0}
 .num{border-left:6px solid var(--yel);padding:4px 0 4px 18px;margin:28px 0}.num h2{margin-top:0}.num .fx{font-weight:700;font-size:1.1em}
+.cmp{width:100%;border-collapse:collapse;table-layout:fixed;margin:12px 0 28px}
+.cmp th,.cmp td{border-bottom:2px solid var(--line,#c9cdcf);padding:10px 8px;text-align:left;vertical-align:top;overflow-wrap:anywhere;font-size:.95em}
+.cmp thead th{border-bottom:4px solid currentColor;font-size:1.05em}
+.cmp tr>:first-child{width:24%}
+@media(max-width:600px){.ctl{flex-wrap:wrap;gap:8px}.ctl button{flex:1}.ctl input[type=range]{order:9;flex:1 0 100%}}
