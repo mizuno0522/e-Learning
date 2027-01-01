@@ -30,17 +30,11 @@ Automotive SPICE（PAM 4.1）を学ぶシリーズです。なぜ必要かから
 
 止まれなかった自動ブレーキを作り直す物語で、ニーズから検証までを学びます。概要編、応用編、実践編の全27章、手を動かすワーク付き。
 
-## [マンガで学ぶ 機能安全 基礎編（音声は準備中）](https://mizuno0522.github.io/e-Learning/iso26262/)
+## [マンガで学ぶ 機能安全（音声は準備中）](https://mizuno0522.github.io/e-Learning/iso26262/)
 
-<a href="https://mizuno0522.github.io/e-Learning/iso26262/"><img src="iso26262/og.png" alt="マンガで学ぶ 機能安全 基礎編（音声は準備中）を開く" width="480"></a>
+<a href="https://mizuno0522.github.io/e-Learning/iso26262/"><img src="iso26262/og.png" alt="マンガで学ぶ 機能安全（音声は準備中）を開く" width="480"></a>
 
-自動車の機能安全（ISO 26262）の入門を、マンガで学ぶ教材。全 5 話、3 つの演習、確認テストつき。ブラウザだけで動きます。
-
-## [マンガで学ぶ 機能安全 応用編（音声は準備中）](https://mizuno0522.github.io/e-Learning/iso26262/advanced/)
-
-<a href="https://mizuno0522.github.io/e-Learning/iso26262/advanced/"><img src="iso26262/advanced/og.png" alt="マンガで学ぶ 機能安全 応用編（音声は準備中）を開く" width="480"></a>
-
-機能安全（ISO 26262）の量産設計で使う手法を、マンガで学ぶ教材。ASIL 分解、FMEDA、ソフトウェア、サプライヤ連携、安全ケース。全 5 話、3 つの演習、確認テストつき。
+自動車の機能安全（ISO 26262）を、マンガで学ぶシリーズ。[基礎編](https://mizuno0522.github.io/e-Learning/iso26262/)と[応用編](https://mizuno0522.github.io/e-Learning/iso26262/advanced/)があります。演習と確認テスト付き。
 
 ## [マンガで学ぶ GSN & D-Case（音声は準備中）](https://mizuno0522.github.io/e-Learning/gsn/)
 
