@@ -8,13 +8,34 @@ const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
 const keep=(el,k)=>{if(S.f[k]!=null)el.type==='checkbox'?el.checked=S.f[k]:el.value=S.f[k];el.addEventListener('input',()=>{S.f[k]=el.type==='checkbox'?el.checked:el.value;save()})};
 const W=n=>$(`[data-w=${n}]`);
 
-/* ---- 章の組み立て: マンガ、くわしく、試す、確かめる ---- */
+/* ---- 全体地図: 本線と支え。[章, 名前, 何のため, 受け取る, 渡す, 渡す先] ---- */
+const MAP=[['a1','ニーズ','誰が、どんな場面で、何に困っているかをそろえる','企画の依頼、お客様や現場の声、法規','「夜の歩行者にぶつからないでほしい」(N1)と、使われる場面','要求へ'],
+['a2','要求','困りごとを、合否が決まる言葉に変える','ニーズと場面','「50km/hの夜間に、3m以上手前で停止」(SR-01)と、確かめ方','アーキテクチャと検証へ'],
+['a3','アーキテクチャ','働きを分け、各部門が受け持つ量を決める','要求、技術や費用の制約','確定0.37秒、判断0.24秒、立上り0.34秒の配分(CR-01〜03)','作る人と、インターフェースへ'],
+['a7','統合・検証','つないで、要求どおりかを確かめる','できた部品とソフト、要求、境目の約束','停止位置の測定結果と、確かめた版の組み合わせ','妥当性確認と、出荷の判断へ'],
+['a7','妥当性確認','実際の使われ方で、困りごとが解けたかを確かめる','検証を終えた車、もとのニーズ','夜に送り迎えをする人の反応と、残った困りごと','次のニーズへ'],
+['a4','インターフェース','境目で起きる食い違いをなくす','要素の構成、取付けや通信の条件','距離の基準、単位、時刻、途絶したときの動き(IF-01)','両側の部門と、統合へ'],
+['a5','意思決定','複数の案から、理由を説明できる形で選ぶ','候補の案、必ず守る条件','選んだ案、理由、見直す条件の記録','アーキテクチャと、変更管理へ'],
+['a6','安全・セキュリティ','起きてほしくない結果を先に考え、守りを入れる','使われる場面、機能の構成、境目','新しい安全の要求と、必要な証拠','要求と、検証へ'],
+['a8','変更管理','変えたときの影響と、確かめ直す範囲を出す','変更の依頼、つながりと版の記録','影響の一覧と、やり直す試験','影響を受けるすべての箱へ'],
+['a9','MBSE','情報の元を1つにし、知りたいことを取り出す','要求、構造、試験の情報','つながったモデルと、そこから出す表や図','すべての箱へ'],
+['a10','リスク・計画','悪い知らせに早く気づき、順番を決める','心配ごと、日程、後戻りの記録','担当と期日のある行動、節目の判断','すべての箱へ']];
+const mapHtml=(f,c='')=>`<div class="map ${c}"><b>本線</b><ol>${MAP.slice(0,5).map((m,i)=>`<li>${f(m,i)}</li>`).join('')}</ol><p class="bk">確かめた結果を持って、もとの困りごとへ戻る</p><b>どこでも使う支え</b><ul>${MAP.slice(5).map((m,i)=>`<li>${f(m,i+5)}</li>`).join('')}</ul></div>`;
+const title=id=>$('#'+id).dataset.t;
+
+/* ---- 章の組み立て: マンガ、くわしく、進め方、試す、確かめる ---- */
 const V=window.VOICE||{},A=$$('article'),L=A.filter(a=>a.dataset.m),P=['概要編','応用編','実践編'];
 const cellHtml=(id,n,p,c='')=>`<button class="cell ${c}" data-v="${p[2].map((_,j)=>n.length>1?`${id}-${n}`:`${id}-${n}-${j+1}`).join(' ')}" type="button">${panel(p)}</button>`;
 A.forEach(a=>{const d=a.dataset,id=a.id,M=MANGA[id],nodes=[...a.childNodes],parts={};let cur=d.p==='実践編'?'ワーク':'くわしく';
  const T=M?{'マンガ':document.createElement('section')}:{};
  nodes.forEach(n=>{if(n.nodeName==='HR'&&n.className==='t'){cur='試す';n.remove();return}if(n.nodeType===1&&n.dataset.quiz)cur='確かめる';if(n.nodeType===1){(parts[cur]??=document.createElement('section')).append(n)}});
- Object.assign(T,parts);
+ const H=HOW[id];
+ if(H){const k=parts['くわしく'],g=document.createElement('section'),c=H.card;
+  k.insertAdjacentHTML('afterbegin',`<h2>いまここ</h2>${mapHtml(m=>m[0]===id?`<span class="here" aria-current="true">${m[1]}</span>`:`<a href="#${m[0]}">${m[1]}</a>`,'mini')}<dl class="card">${['何のため','受け取るもの','できあがるもの','一緒に進める人','終わりの目安'].map((n,i)=>`<div><dt>${n}</dt><dd>${c[i]}</dd></div>`).join('')}</dl>`);
+  g.innerHTML=`<h2>K-01でたどる、${H.steps.length}つの手順</h2><ol class="steps">${H.steps.map(x=>`<li><h3>${x[0]}</h3><p>${x[1]}</p><div class="ex1"><b>K-01では</b>${x[2]}</div><p class="trip"><b>つまずき</b>${x[3]}<br><b>立て直し方</b>${x[4]}</p></li>`).join('')}</ol><p class="next"><b>次へ渡す</b>${H.next[1]}<a href="#${H.next[0]}">「${title(H.next[0])}」を開く</a></p><h2>あなたの領域では</h2><div class="mine"></div><details><summary>ほかの領域の見どころも読む</summary><dl>${H.f.map((t,i)=>`<dt>${FIELDS[i]}</dt><dd>${t}</dd>`).join('')}</dl></details>`;
+  for(const n in parts){T[n]=parts[n];if(n==='くわしく')T['進め方']=g}}
+ else Object.assign(T,parts);
+ if(USE[id])T['ワーク'].insertAdjacentHTML('afterbegin',`<p class="use"><b>この演習で使う章</b>${USE[id].map(u=>`<a href="#${u}">${title(u)}</a>`).join('')}</p>`);
  if(M)T['マンガ'].innerHTML=`<div class="say" ${V[id+'-pt']?'':'hidden'}><button class="b" data-play type="button">声で読む</button><span class="note">コマを押すと、そのセリフだけ聞けます。</span><label>速さ <select class="rate" id="rt-${id}"><option value="0.8">0.8倍</option><option value="1" selected>1倍</option><option value="1.25">1.25倍</option></select></label></div><div class="manga">${M.p.map((p,i)=>cellHtml(id,i+1+'',p).replace(/data-v="[^"]*"/,`data-v="${p[2].map((_,j)=>`${id}-${i+1}-${j+1}`).join(' ')}"`)).join('')}${M.c?`<div class="turn"><h2>${M.q}</h2><div class="ch">${M.c.map((c,i)=>`<button type="button" data-c="${i}">${c[0]}</button>`).join('')}</div><p role="status" hidden></p></div>`:''}</div><div class="pt" tabindex="-1"><b>ここがポイント</b>${M.pt}</div>`;
  const N=Object.keys(T);a.tabNames=N;
  a.innerHTML=`<header class="lh"><div><h1 tabindex="-1">${d.t}</h1><p>${d.m?`${d.p}、目安${d.m}分。ねらい:`:''}${d.g}</p></div></header><div class="les">${N.length>1?`<div class="tabs" role="tablist" aria-label="学ぶ順番">${N.map((n,i)=>`<button type="button" role="tab" id="tb-${id}-${i}" aria-controls="pn-${id}-${i}"><b>${i+1}</b>${n}</button>`).join('')}</div>`:''}</div>`;
@@ -41,7 +62,7 @@ sel.onchange=()=>location.hash=sel.value;
 $('.eds').innerHTML=P.map(p=>`<a href="#${L.find(a=>a.dataset.p===p).id}">${p}</a>`).join('');
 $('#cast').innerHTML=[['a','ok','アオイ','入社4年目。真っすぐで、失敗を引きずりやすい。'],['m','ok','ミサキ先輩','システムズ・エンジニアリングの先輩。答えより先に、地図をくれる。'],['g','ok','ゲンさん','ブレーキ一筋のベテラン。口は悪いが、人の命には誰より厳しい。'],['s','ok','ソラ','評価担当。言いにくい結果も、きちんと言う。'],['k','joy','K-01','開発中の小さな電気自動車。ちゃんと止まれる車になりたい。']].map(([c,e,n,t])=>`<div><svg viewBox="${c==='k'?'-120 -40 300 155':'-70 -72 140 200'}" aria-hidden="true">${CAST[c](e)}</svg><b>${n}</b><p>${t}</p></div>`).join('');
 $('.splash').innerHTML=panel(['night',[['k',140,'sad'],['a',320,'sad']],[['a','どうして\n止まれなかったの？']]]).replace('<svg ','<svg preserveAspectRatio="xMidYMid slice" ');
-const home=()=>{$('#tracks').innerHTML=P.map(p=>{const l=L.filter(a=>a.dataset.p===p),c=l.filter(a=>S.done[a.id]).length;return `<section><h2>${p}</h2><div class="note">${{概要編:'なぜ必要か、何か、全体像',応用編:'各要素の詳しい内容',実践編:'手を動かす、対話する、確かめる'}[p]}。目安${Math.round(l.reduce((s,a)=>s+ +a.dataset.m,0)/6)/10}時間、${l.length}章中${c}章終了</div><div class="bar"><i style="width:${c/l.length*100}%"></i></div><ol>${l.map(a=>`<li><a href="#${a.id}">${a.dataset.t}<span class="${S.done[a.id]?'d':''}">${S.done[a.id]?'終了':a.dataset.m+'分'}</span></a></li>`).join('')}</ol></section>`}).join('');
+const home=()=>{$('#tracks').innerHTML=P.map(p=>{const l=L.filter(a=>a.dataset.p===p),c=l.filter(a=>S.done[a.id]).length;return `<section><h2>${p}</h2><div class="note">${{概要編:'なぜ必要か(Why)、何をするのか(What)',応用編:'10の要素の進め方(How)',実践編:'手を動かす、対話する、確かめる'}[p]}。目安${Math.round(l.reduce((s,a)=>s+ +a.dataset.m,0)/6)/10}時間、${l.length}章中${c}章終了</div><div class="bar"><i style="width:${c/l.length*100}%"></i></div><ol>${l.map(a=>`${a.dataset.s?`<li class="sub">${a.dataset.s}</li>`:''}<li><a href="#${a.id}">${a.dataset.t}<span class="${S.done[a.id]?'d':''}">${S.done[a.id]?'終了':a.dataset.m+'分'}</span></a></li>`).join('')}</ol></section>`}).join('');
  const t=document.getElementById(S.last);if(t&&t.dataset.m){$('#resume').href='#'+S.last;$('#resume').textContent=`続きから「${t.dataset.t}」`}};
 document.body.insertAdjacentHTML('beforeend','<nav class="dock" aria-label="前後へ移動"><button class="b s" id="bk" type="button">戻る</button><button class="b" id="nx" type="button"></button></nav>');
 let now=null,tab=0;
@@ -66,7 +87,9 @@ o:[['部品がすべて仕様を満たしているのに、車として歩行者
 ['「歩行者の手前で止まる」という働きは、どこにありますか。',['要素がつながった全体','カメラと認識ソフト','制御ECU'],0,'どの要素も単独では持たない働きが、つながって現れます。これが創発です。'],
 ['Vモデルの左側と右側の関係として適切なものはどれですか。',['左側が終わるまで右側の準備を始めない','左側は設計部門、右側は評価部門だけの仕事である','左側で決めた内容が、右側で確かめる基準になる'],2,'要求を書くときに確かめ方も考えます。評価の担当者は左側から参加します。'],
 ['システムズ・エンジニアリングの説明として最も適切なものはどれですか。',['目的から出発して、分野をまたぐ仕事をつなぎ、全体として成り立たせる','仕様書をそろえ、開発の記録を残す','専用ツールで車両のモデルを作る'],0,'文書やモデルは手段です。全体として目的を果たすことが中心にあります。'],
-['故障していない認識機能が、雨の夜に黒い服の歩行者を見落としました。主に扱う規格はどれですか。',['ISO 26262(機能安全)','ISO 21448(SOTIF)','ISO/SAE 21434(サイバーセキュリティ)'],1,'故障ではなく性能の限界による危険なので、SOTIFが中心になります。']],
+['故障していない認識機能が、雨の夜に黒い服の歩行者を見落としました。主に扱う規格はどれですか。',['ISO 26262(機能安全)','ISO 21448(SOTIF)','ISO/SAE 21434(サイバーセキュリティ)'],1,'故障ではなく性能の限界による危険なので、SOTIFが中心になります。'],
+['腕の良い人が集まるすり合わせだけでは難しくなった、一番の理由はどれですか。',['部品の品質が、以前より下がったから','経験者の勘が、当たらなくなったから','つながりと変化が増え、記憶と近さだけでは追いきれなくなったから'],2,'人の力ではなく、前提が変わりました。すり合わせで分かったことを、遠くの人や後から来る人にも届く形で残します。'],
+['受け取った要求に、通信が途切れたときの動きが書かれていません。どう進めますか。',['これまでの経験で補って、設計を進める','要求を渡した人に聞き返し、決めたことを残す','試験で問題が見つかってから考える'],1,'抜けを想像で埋めると、隣の人の想像と食い違います。たすきを渡した人に戻るのが、いちばん早い道です。']],
 a1:[['「レーダーも付けてほしい」という依頼への、最初の対応として適切なものはどれですか。',['要求として登録し、担当を決める','費用がかかるため断る','どの場面で何に困っているのかを尋ねる'],2,'解決策の奥にある目的と場面を確かめると、他の手段と、達成の基準が見えてきます。']],
 a2:[['検証できる要求に最も近いものはどれですか。',['車速0〜60km/hで、システムは故障の検出から2秒以内に警告を表示しなければならない','システムは故障時に適切な警告を速やかに表示しなければならない','システムは見やすい赤色LEDで故障を表示できることが望ましい'],0,'条件、主語、水準、動作がそろっています。「適切」「速やか」「見やすい」は人によって判断が分かれます。']],
 a3:[['ブレーキの立上り時間が、配分より0.1秒延びると分かりました。50km/hのとき、停止位置はどう変わりますか。',['約0.14m前に出る','約1.4m前に出る','部品の問題なので、停止位置は変わらない'],1,'13.9m/s × 0.1秒 = 約1.4mです。他の要素で取り戻すか、全体の目標に戻って判断します。']],
@@ -84,6 +107,7 @@ $$('[data-quiz]').forEach(el=>{const k=el.dataset.quiz;el.innerHTML=Q[k].map((q,
 /* ---- 試す: 仕分け ---- */
 // 「試す」の仕分け問題: [説明, 選択肢, [[文, 正解の番号, 解説]...]]
 const SORT={
+w4:['場面に合う「渡すもの」を選んでください。',['ニーズ','要求','配分と約束','確かめた結果'],[['利用者の話を聞き終え、合否の基準を書く人へ渡す',0,'困っている人と場面が伝わると、基準の根拠になります。'],['車として満たす条件を決め、要素の分け方を考える人へ渡す',1,'「何を、どんな条件で、どれだけ」を渡します。どう作るかは、受け取った人が考えます。'],['要素の分け方を決め、カメラ、ECU、ブレーキの担当へ渡す',2,'受け持つ量と、隣との境目の約束を一緒に渡します。'],['夜間の試験を終え、発売を判断する人へ渡す',3,'合否だけでなく、確かめた版と、試していない条件も渡します。']]],
 o4:['次の問いは、どの規格が中心になりますか。',['ISO 26262','ISO 21448','ISO/SAE 21434','Automotive SPICE'],[['制御ECUが故障したとき、危険な動きをしないか',0,'電気・電子系の故障による危険は、機能安全の問いです。'],['故障はないのに、逆光で歩行者を見落とさないか',1,'性能の限界による危険は、SOTIFの問いです。'],['偽の更新ソフトを送り込まれないか',2,'攻撃による危険は、サイバーセキュリティの問いです。'],['要求と試験のつながりが、開発の中で保たれているか',3,'開発プロセスの狙いが達成され、管理されているかを見ます。']]],
 a1:['企画からの言葉を、「困りごと」と「解決策」に分けてください。',['困りごと','解決策'],[['雨の夕方、横断する人に気づくのが遅れて怖い',0,'場面と困っている内容があります。'],['カメラを2個に増やしてほしい',1,'「増やすと何が良くなりますか」と尋ねると、困りごとが見えてきます。'],['前の車種と同じ部品を使ってほしい',1,'費用や納期の困りごとが、奥に隠れているかもしれません。'],['ガラスを替えたあとの校正に半日かかり、お客様を待たせる',0,'整備する人の困りごとです。']]],
 a2:['次の文の、一番の問題はどれですか。',['あいまい','1文に複数の要求','解決策を決めている','問題なし'],[['システムは適切なタイミングで警報を出さなければならない',0,'「適切」の判断が人によって変わります。'],['システムは警報を出し、制動し、記録を保存しなければならない',1,'1つだけ不合格のときに、合否を決められません。3つに分けます。'],['システムは800万画素カメラで歩行者を検知しなければならない',2,'必要なのは検知の性能です。画素数は設計で決めます。'],['車速10km/h未満のとき、システムは自動制動を開始してはならない',3,'条件、主語、してはならない動作がそろい、確かめられます。']]],
@@ -142,12 +166,12 @@ w.onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.x){co
 
 /* ---- 性能の配分 ---- */
 {const sl=[['D','検知できる距離','m',28,36,.5,28,1],['tc','確定時間','秒',.2,.45,.01,.45,2],['td','判断時間','秒',.1,.3,.02,.3,2],['tb','立上り時間','秒',.2,.4,.02,.4,2]],w=W('budget');
-w.innerHTML=`${sl.map(s=>`<label class="sl"><span>${s[1]}</span><input type="range" id="b${s[0]}" min="${s[3]}" max="${s[4]}" step="${s[5]}" value="${s[6]}"><b id="o${s[0]}"></b></label>`).join('')}<div class="row"><div class="seg" role="group" aria-label="路面"><button data-a="7" aria-pressed="true">乾燥路</button><button data-a="5" aria-pressed="false">ぬれた路面</button></div><button class="b s" id="brs">最初に戻す</button></div>${roadSvg}<div class="kpi" id="bk"></div><p id="bm" role="status"></p>`;
+w.innerHTML=`${sl.map(s=>`<label class="sl"><span>${s[1]}</span><input type="range" id="b${s[0]}" min="${s[3]}" max="${s[4]}" step="${s[5]}" value="${s[6]}"><b id="o${s[0]}"></b></label>`).join('')}<div class="row"><div class="seg" role="group" aria-label="路面"><button data-a="7" aria-pressed="true">乾燥路</button><button data-a="5" aria-pressed="false">ぬれた路面</button></div><button class="b s" id="brs">最初に戻す</button></div>${roadSvg}<div class="kpi" id="bkp"></div><p id="bm" role="status"></p>`;
 let a=7;const g=k=>+$('#b'+k).value;sl.forEach(s=>keep($('#b'+s[0]),'b'+s[0]));
 const u=()=>{const D=g('D'),tc=g('tc'),td=g('td'),tb=g('tb');sl.forEach(s=>$('#o'+s[0]).textContent=g(s[0]).toFixed(s[7])+s[2]);
  const c=calc(50,D,tc+td+tb,a),cost=4*((D-28)/2)**2+4*((.3-td)/.1)**2+4*((.4-tb)/.1)**2,f=(.37/tc)**2;drawRoad($('svg',w),c,D,Math.min(c.stop,D),true);
  const ok=[c.m>=3-1e-9,cost<=8+1e-9,f<=1+1e-9];
- $('#bk').innerHTML=[[c.m.toFixed(2)+'m','歩行者までの余裕(目標 3m以上)'],[cost.toFixed(1),'費用ポイント(予算 8以下)'],[f.toFixed(2)+'回','10万kmあたりの不要作動(目標 1回以下)']].map((x,i)=>`<div class="${ok[i]?'':'bad'}"><b>${x[0]}</b>${x[1]}<br>${ok[i]?'達成':'未達成'}</div>`).join('');
+ $('#bkp').innerHTML=[[c.m.toFixed(2)+'m','歩行者までの余裕(目標 3m以上)'],[cost.toFixed(1),'費用ポイント(予算 8以下)'],[f.toFixed(2)+'回','10万kmあたりの不要作動(目標 1回以下)']].map((x,i)=>`<div class="${ok[i]?'':'bad'}"><b>${x[0]}</b>${x[1]}<br>${ok[i]?'達成':'未達成'}</div>`).join('');
  const gain=[(D-28)/2,(.3-td)/.1,(.4-tb)/.1],solo=gain.filter(x=>x>.1).length===1;
  $('#bm').innerHTML=a===5?(c.m<0?`<strong>ぬれた路面では${(-c.m).toFixed(1)}m足りず、約${Math.round(c.hit)}km/hで接触します。</strong>減速度が7から5m/s²に下がったためです。部品の改善だけで取り戻すには、大きな費用がかかります。`:`<strong>ぬれた路面での余裕は${c.m.toFixed(1)}mです。</strong>乾燥路の目標と予算も確かめてください。`):ok.every(Boolean)?'<strong>3つの目標をすべて達成しました。</strong>この配分を選んだ理由を下に書いてください。':!ok[2]?'確定を急ぎすぎて、不要作動が増えています。確定時間を少し延ばしてください。':!ok[1]?(solo?'1つの部門に改善を集めると、費用が急に増えます。他のつまみにも分けてください。':'予算を超えています。大きく動かしたつまみを少し戻してください。'):'まだ余裕が足りません。遅れを縮めるか、検知距離を延ばしてください。'};
 w.addEventListener('input',u);w.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b){a=+b.dataset.a;$$('[data-a]',w).forEach(x=>x.setAttribute('aria-pressed',x===b));u()}});$('#brs').onclick=()=>{sl.forEach(s=>{$('#b'+s[0]).value=s[6];S.f['b'+s[0]]=s[6]});save();u()};u()}
@@ -189,6 +213,44 @@ $('#mk').onclick=()=>{const v=k=>S.f[k]||'(未記入)';let o='# システムズ�
 $('#cp').onclick=()=>copy($('#rec'),$('#cpst'));
 $('#dl').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([$('#rec').textContent],{type:'text/markdown'}));a.download='se-practice-record.md';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1e3)};
 const mode=()=>{$$('[data-for]').forEach(x=>x.hidden=x.dataset.for!==S.mode);$$('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===S.mode))};$$('[data-mode]').forEach(b=>b.onclick=()=>{S.mode=b.dataset.mode;save();mode()});mode();
+/* ---- あなたの現場 ---- */
+// [場面, 切れているもの, 何が変わるか, 明日からの一歩, 関係する章]
+const FIELD=[
+['競合が「夜間対応」をうたい、発表資料に「夜も安心」と書いた。発表の2週間前に、雨の夜は作動を約束できないと知らされ、資料を全部作り直した。','範囲と数字。「夜」と聞いて、企画は雨の夜も思い浮かべ、開発は晴れた夜だけを考えていた。','お客様への約束と、車ができることの範囲を、同じ表で見ながら決められる。言えないことが早く分かれば、伝え方も工夫できる。','次の企画書で、売りにしたい言葉の下に「どんな場面まで」を3つ書き、開発の人に見せる。',['a1','a2']],
+['回生ブレーキの分を見込んで、摩擦ブレーキを小さくした。ところが電池が満充電の日は回生を使えず、効きが足りない。型を起こした後だった。','境目。電池を守る制限が、ブレーキの大きさの前提を変えることを、どちらの部門も知らせ合っていなかった。','自分の設計が頼っている前提が見える。前提が変わる日も分かるので、必要な大きさや余裕を、自分の判断で決められる。','今の図面が頼っている「隣の部門の前提」を3つ書き、変わる予定がないかを聞く。',['a3','a4']],
+['機能が1つ増えるたびに、ECUの処理、通信、電源の余裕が減る。最後に頼まれた機能だけが「もう入りません」と断られる。','範囲と数字。全体で使える量と、各機能が使ってよい量が決まっていなかった。','余裕を全員の財産として配れる。足りなくなる時期を予測し、機能を足す前に、何をあきらめるかを話し合える。','処理能力、通信、電源の「全体」「使用ずみ」「約束ずみ」「残り」を、1枚の表にする。',['a3','a5']],
+['要求が固まらないまま開発が始まり、作るたびに「思っていたものと違う」と言われる。納期だけは動かない。','目的。画面や動きの指示は来るが、誰のどんな困りごとを解くのかが届いていなかった。','なぜ必要かが分かるので、書かれていない場面でも自分で判断できる。変更が来ても、守る所と変える所を分けられる。','次に受け取る要求1件について、「これがないと、誰がどんな場面で困りますか」と聞く。',['a1','a2']],
+['要求書に「違和感なく、いい感じに止まること」とある。試験の後で「これでは合格と言えない」「いや、十分だ」と議論になった。','範囲と数字。作る人、試す人、使う人の間で、合格の線がそろっていなかった。','要求を書く日から参加し、測り方を一緒に決められる。試験は「もめる場」から「確かめる場」になる。','次の要求の読み合わせに出て、1件ずつ「何を測って、いくつなら合格ですか」と聞く。',['a2','a7']],
+['カメラの角度を合わせる作業に、20分と広い場所が必要だと量産準備で分かった。ラインは1台1分で流れている。','境目。製品の設計と、工場の時間、場所、設備の条件の間に、受け渡しの約束がなかった。','組み立てる側の条件が、初めから要求に入る。設計が形を工夫できる時期に、工程の知恵を生かせる。','「設計に初めから知っておいてほしい工場の条件」を5つ書き、次の構想の会議に出す。',['a1','a4']],
+['不具合の原因をたどると、ある設定値に行き着いた。なぜその値なのかは誰も知らず、「昔からそうだった」で調査が止まった。','理由。値は残っていたが、決めた理由と、変えてはいけない条件が残っていなかった。','決めた人がいなくても、理由と証拠までたどれる。同じ原因を持つほかの車種も、早く見つけられる。','最近の不具合1件で、要求、決定の理由、試験のどこでつながりが途切れたかを印す。',['a8','a9']],
+['見積もりをもらった後に仕様が変わり、価格も納期もやり直しになった。取引先からは「どれが決まった数字ですか」と聞かれた。','範囲と数字。決まった値、仮の値、これから変わる値の区別が、社外に渡っていなかった。','変わりやすい所を先に伝えられる。取引先も、柔軟に作るか、待つかを選べる。互いの責任の境目もはっきりする。','次の見積もり依頼で、仕様を「決定」「仮」「未定」の3つに色分けしてもらう。',['a4','a10']],
+['「何もないのに車が止まった。どうして？」と聞かれた。取扱説明書には作動の条件が難しい言葉で並び、開発への問い合わせの返事は3日後だった。','目的と理由。お客様への説明に要ることが、開発の成果に入っていなかった。','作動する条件と、できないことを、普段の言葉で説明できる。窓口で聞いた困りごとが、次の開発の出発点になる。','同じ質問が多かったもの3つを、「いつ、どこで、どんな使い方の時か」を付けて開発に渡す。',['a1','a7']],
+['部門ごとの報告は、ずっと「順調」だった。試作車を組み立てた週に、部門の間の問題が一度に出て、日程が崩れた。','境目。部門の中の進み具合は見えても、部門の間に残っている危険は、どの報告にも載っていなかった。','節目で「何が決まっていないか」が見える。人や日程を、手遅れになる前に動かせる。','次の会議で「進み具合」の前に、「まだ合意できていない境目は何ですか」を聞く。',['a10','a3']]];
+const setField=i=>{S.field=i;save();$$('[data-f]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.f===i));$$('.mine').forEach(m=>{const h=HOW[m.closest('article').id].f;m.innerHTML=`<label>領域 <select>${i==null?'<option value="">選ぶ</option>':''}${FIELDS.map((f,j)=>`<option value="${j}"${j===i?' selected':''}>${f}</option>`).join('')}</select></label>${i==null?'<p class="note">領域を選ぶと、この章で特に見てほしい所が出ます。選んだ領域は、ほかの章でも使います。</p>':`<p class="tip">${h[i]}</p>`}`;$('select',m).onchange=e=>{setField(+e.target.value);$('select',m).focus()}});
+ const o=$('#fo');if(i==null){o.innerHTML='';return}const F=FIELD[i],n=['困っているとき','つながったあと'];
+ o.innerHTML=`<h3 tabindex="-1">${FIELDS[i]}</h3><div class="manga two">${[0,1].map(b=>`<div><p><b>${n[b]}</b></p>${cellHtml('',['f-'+i+'ab'[b]],koe(i,b)).replace(/data-v="[^"]*"/,`data-v="f-${i}${'ab'[b]}"`)}</div>`).join('')}</div><dl class="card">${['よくある場面','切れているもの','何が変わるか','明日からの一歩'].map((t,j)=>`<div><dt>${t}</dt><dd>${F[j]}</dd></div>`).join('')}</dl><p class="use"><b>くわしく学ぶ章</b>${F[4].map(c=>`<a href="#${c}">${title(c)}</a>`).join('')}</p>`;
+ $$('.cell',o).forEach(c=>c.onclick=()=>play(vs(c)))};
+W('field').innerHTML=`<div class="pick" role="group" aria-label="領域">${FIELDS.map((f,i)=>`<button type="button" data-f="${i}">${f}</button>`).join('')}</div><div id="fo"></div>`;
+W('field').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(!b)return;halt();setField(+b.dataset.f);$('#fo').scrollIntoView({block:'nearest',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})});
+setField(S.field??null);
+
+/* ---- つながりの数 ---- */
+{const w=W('links');w.innerHTML=`<label class="sl"><span>つなぐ相手の数</span><input type="range" id="ln" min="3" max="40" value="6"><b id="lno"></b></label><svg class="fig" viewBox="0 0 320 250" role="img" aria-label="相手どうしのつながりを線で示した図" style="max-width:460px;margin:auto"></svg><p id="lnt" role="status"></p><p class="note">組み合わせの上限の数です。実際には、すべてがつながるわけではありません。だからこそ、どこがつながり、どこがつながらないかを、地図にしておく価値があります。</p>`;
+const u=()=>{const n=+$('#ln').value,P=Array.from({length:n},(_,i)=>{const a=i/n*Math.PI*2-Math.PI/2;return[160+Math.cos(a)*112,125+Math.sin(a)*112].map(x=>+x.toFixed(1))});let d='';for(let i=0;i<n;i++)for(let j=i+1;j<n;j++)d+=`M${P[i]}L${P[j]}`;
+$('svg',w).innerHTML=`<path d="${d}" fill="none" stroke="var(--link)" stroke-width="${n>20?.5:n>12?.9:1.6}"/>${P.map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="${n>20?4:7}" fill="var(--ink)"/>`).join('')}`;$('#lno').textContent=n;$('#lnt').innerHTML=`<strong>${n}の相手に、${n*(n-1)/2}通りの組み合わせがあります。</strong>${n<=7?'このくらいなら、顔を思い浮かべて声をかけられます。':n<=14?'全員の事情を1人で覚えておくのは、難しくなってきます。':'1人の記憶や立ち話では、もう追いきれません。'}`};
+$('#ln').oninput=u;u()}
+
+/* ---- 見つけた時期と、直すもの ---- */
+{const G=[['要求を書く日',['要求の文を1行足す'],'「普通の整備工場の広さで校正できること」と書き足せば終わりです。'],['設計の途中',['カメラの取付けの図面','校正の方法','関係する部門との配分'],'まだ物はありません。図面と約束の描き直しで済みますが、考え直す人が増えます。'],['部品を作った後',['作った部品とソフト','取引先との契約と納期'],'社外の人の仕事もやり直しになります。'],['試作車の試験',['取付け金具の型','終えた試験のやり直し','発売までの日程'],'型、試験、日程が一緒に動きます。ほかの機能の試験も待つことになります。'],['発売した後',['全国の整備工場の設備と手順','すでに走っている車','お客様の時間と信頼'],'会社の中だけでは直せません。使っている人を待たせ、説明とおわびが必要になります。']],w=W('late');
+w.innerHTML=`<div class="pick" role="group" aria-label="気づいた時期">${G.map((g,i)=>`<button type="button" data-g="${i}">${g[0]}</button>`).join('')}</div><div class="pile"></div><p role="status"></p><p class="note">架空の例です。直す費用が何倍になるかは製品によって違うため、ここでは倍率ではなく、直すものの種類で示しています。</p>`;
+const u=k=>{$$('[data-g]',w).forEach((b,i)=>b.setAttribute('aria-pressed',i===k));$('.pile',w).innerHTML=G.slice(0,k+1).map((g,i)=>`<div class="${i===k?'now':''}"><span>${g[0]}</span>${g[1].map(x=>`<i>${x}</i>`).join('')}</div>`).join('');const n=G.slice(0,k+1).reduce((s,g)=>s+g[1].length,0);$('[role=status]',w).innerHTML=`<strong>直すものは${n}種類です。</strong>${G[k][2]}`};
+w.onclick=e=>{const b=e.target.closest('[data-g]');if(b)u(+b.dataset.g)};u(0)}
+
+/* ---- 全体地図 ---- */
+{const w=W('map');w.innerHTML=mapHtml((m,i)=>`<button type="button" data-m="${i}">${m[1]}</button>`)+'<div class="zone" id="mo" aria-live="polite"></div>';
+const u=k=>{const m=MAP[k];$$('[data-m]',w).forEach((b,i)=>b.setAttribute('aria-pressed',i===k));$('#mo').innerHTML=`<h3>${m[1]}</h3><dl class="card"><div><dt>何のため</dt><dd>${m[2]}</dd></div><div><dt>受け取る</dt><dd>${m[3]}</dd></div><div><dt>渡す</dt><dd>${m[4]}</dd></div><div><dt>渡す先</dt><dd>${m[5]}</dd></div></dl><p class="use"><b>くわしく</b><a href="#${m[0]}">${title(m[0])}</a></p>`};
+w.onclick=e=>{const b=e.target.closest('[data-m]');if(b)u(+b.dataset.m)};u(0)}
+
 const ot=[[2019,1],[2020,5],[2021,9],[2022,22],[2023,17],[2024,33],[2025,38]];$('#ota').innerHTML=ot.map(x=>`<div style="grid-template-columns:3.6em minmax(0,1fr) 3em"><span>${x[0]}年</span><i style="width:${x[1]/38*100}%"></i><b>${x[1]}件</b></div>`).join('');
 $$('table.stack').forEach(t=>{const h=$$('thead th',t).map(x=>x.textContent);$$('tbody tr',t).forEach(r=>[...r.children].forEach((c,i)=>c.dataset.l=h[i]||''))});
 route();
