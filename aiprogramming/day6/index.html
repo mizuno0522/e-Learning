@@ -1,0 +1,437 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>第6回 AIにAIを改善させる｜マンガで学ぶ AIプログラミングラボ</title>
+<meta name="description" content="最適化のループと人の役割。Optuna、NSGA-II、OPRO、DSPy。"><link rel="icon" href="/e-Learning/aiprogramming/icon.svg"><link rel="canonical" href="https://mizuno0522.github.io/e-Learning/aiprogramming/day6/"><meta property="og:type" content="website"><meta property="og:title" content="第6回 AIにAIを改善させる｜マンガで学ぶ AIプログラミングラボ"><meta property="og:description" content="最適化のループと人の役割。Optuna、NSGA-II、OPRO、DSPy。"><meta property="og:url" content="https://mizuno0522.github.io/e-Learning/aiprogramming/day6/"><meta property="og:image" content="https://mizuno0522.github.io/e-Learning/aiprogramming/og.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+.toidx{max-width:760px;margin:0 auto;padding:16px max(3vw,12px) 0;font-weight:700;font-size:14px}.toidx a{color:var(--ink);display:inline-block;padding:6px 0}
+/* VOICE everyday: a study manga, playful but accurate
+   IDEA a printed Japanese manga chapter (day 6: let AI improve AI): white sheets, ink panels, screentone, speech bubbles
+   PICTURE the panels themselves, two original characters drawn in ink (ユウ the learner, ソラ先生 the mentor)
+   COLOUR paper white, ink black, one red for keywords; night = inverted paper
+   TYPE Dela Gothic One for chapter titles and SFX + Zen Maru Gothic for dialogue
+   LAYOUT webtoon column of manga pages, 2-col panel grid on wide screens, single column under 560px */
+:root{color-scheme:light dark;--bg:light-dark(#e4e3df,#0c0c0e);--paper:light-dark(#ffffff,#18181b);--ink:light-dark(#111111,#efefea);--red:light-dark(#d7261b,#ff6a5a);--soft:light-dark(#f1f0ec,#232327);--mute:light-dark(#555,#aaa)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 "Zen Maru Gothic","Hiragino Maru Gothic ProN",sans-serif;overflow-x:clip;margin:0}
+.wrap{max-width:760px;margin:0 auto;padding-block:20px 60px;padding-left:max(3vw,12px,env(safe-area-inset-left,0px));padding-right:max(3vw,12px,env(safe-area-inset-right,0px))}
+.sheet{background:var(--paper);border:1px solid color-mix(in srgb,var(--ink) 25%,transparent);padding:14px;margin-bottom:22px}
+.ch{background:var(--ink);color:var(--paper);padding:10px 16px;margin-bottom:12px;display:flex;gap:12px;align-items:baseline;flex-wrap:wrap}
+.ch b{font:400 15px "Dela Gothic One",sans-serif;color:var(--red);background:var(--paper);padding:2px 8px}
+.ch h2{margin:0;font:400 clamp(20px,4.6vw,28px)/1.2 "Dela Gothic One",sans-serif;letter-spacing:-.01em}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.p{border:3px solid var(--ink);background:var(--paper);display:flex;flex-direction:column;gap:9px;padding:12px 12px 0;position:relative;overflow:hidden}
+.p.w{grid-column:1/-1}
+.p.tone{background-image:radial-gradient(color-mix(in srgb,var(--ink) 16%,transparent) 1px,transparent 1.4px);background-size:6px 6px}
+.b{background:var(--paper);border:2.5px solid var(--ink);border-radius:22px;padding:8px 14px;max-width:88%;font-weight:700;font-size:15.5px;line-height:1.55;position:relative}
+.b.y{align-self:flex-start}
+.b.s{align-self:flex-end}
+.b.y::after,.b.s::after{content:"";position:absolute;bottom:-11px;width:14px;height:14px;background:var(--paper);border-right:2.5px solid var(--ink);border-bottom:2.5px solid var(--ink)}
+.b.y::after{left:26px;transform:skewX(25deg) rotate(45deg)}
+.b.s::after{right:26px;transform:skewX(-25deg) rotate(45deg)}
+.b.shout{border-radius:6px;border-width:3px;font-size:17px}
+.n{background:var(--ink);color:var(--paper);padding:7px 12px;font-size:14px;line-height:1.55;align-self:flex-start;max-width:100%}
+.n.l{background:var(--paper);color:var(--ink);border:2px solid var(--ink)}
+.src{font-size:13px;color:var(--mute);line-height:1.5}
+em{font-style:normal;color:var(--red)}
+.stage{display:block;width:100%;height:auto;margin-top:auto}
+.f{border:2px solid var(--ink);background:var(--paper);padding:10px}
+.big{font:400 clamp(22px,5vw,30px)/1.15 "Dela Gothic One",sans-serif}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.era{border:2.5px solid var(--ink);padding:10px;text-align:center;background:var(--paper)}
+.era .v{font:400 15px "Dela Gothic One",sans-serif}
+.era .k{font:400 clamp(18px,4vw,24px)/1.2 "Dela Gothic One",sans-serif;color:var(--red);margin:4px 0}
+.era .d{font-size:13px;line-height:1.45}
+.eq{display:grid;gap:8px}
+.eq div{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-weight:700}
+.eq span{border:2px solid var(--ink);padding:3px 9px;background:var(--paper)}
+.eq .r{background:var(--red);color:#fff;border-color:var(--red)}
+.eq i{font-style:normal;font:400 14px "Dela Gothic One",sans-serif;width:3.4em}
+code,pre{font:14px/1.5 ui-monospace,Menlo,Consolas,monospace}
+pre{margin:0;background:var(--ink);color:var(--paper);padding:12px 14px;overflow-x:auto}
+pre .c{color:color-mix(in srgb,var(--paper) 60%,var(--red))}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px;background:var(--paper)}
+th,td{border:1.5px solid var(--ink);padding:6px 8px;text-align:left;vertical-align:top}
+th{background:var(--ink);color:var(--paper);font-weight:700}
+td code{font-size:12.5px;overflow-wrap:anywhere}
+.flow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;counter-reset:f}
+.flow div{border:2.5px solid var(--ink);padding:8px;background:var(--paper);font-size:13px;line-height:1.45}
+.flow div b{display:block;font:400 15px/1.25 "Dela Gothic One",sans-serif;margin-bottom:3px}
+.flow div.hl{border-color:var(--red);box-shadow:4px 4px 0 var(--red)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips span{border:2px solid var(--red);color:var(--red);font-weight:900;padding:2px 10px;border-radius:99px}
+.hf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.hf div{border:2.5px solid var(--ink);padding:10px;background:var(--paper);font-size:13.5px;line-height:1.5}
+.hf h3{margin:0;font:400 19px "Dela Gothic One",sans-serif}
+.hf .q{color:var(--red);font-weight:900}
+.hf code{display:block;font-size:12px;margin:4px 0 6px;overflow-wrap:anywhere}
+.hf ul{margin:0;padding-left:1.1em}
+.sched{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.sched div{border:2px solid var(--ink);padding:7px;font-size:12.5px;line-height:1.4;background:var(--paper)}
+.sched div b{display:block;font:400 14px "Dela Gothic One",sans-serif}
+.sched div.now{background:var(--ink);color:var(--paper)}
+.sched div.now b{color:var(--red)}
+.cover{grid-column:1/-1;border:4px solid var(--ink);position:relative;overflow:hidden;background:var(--paper)}
+.cover svg{display:block;width:100%;height:auto}
+.cover .t{position:absolute;left:0;right:0;top:0;padding:16px 18px}
+.cover .lab{font:900 14px "Zen Maru Gothic",sans-serif;background:var(--ink);color:var(--paper);display:inline-block;padding:3px 10px}
+.cover h1{margin:8px 0 0;font:400 clamp(26px,6.4vw,46px)/1.12 "Dela Gothic One",sans-serif;letter-spacing:-.02em;text-shadow:3px 3px 0 var(--paper),-2px -2px 0 var(--paper),2px -2px 0 var(--paper),-2px 2px 0 var(--paper)}
+.cover h1 span{color:var(--red)}
+.fin{text-align:right;font:400 22px "Dela Gothic One",sans-serif;padding:4px 6px 0}
+@media(max-width:560px){.cover .t{position:static;padding:14px 14px 0}.grid{grid-template-columns:minmax(0,1fr)}.three,.hf{grid-template-columns:minmax(0,1fr)}.flow{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.sched{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.sheet{padding:8px}.b{font-size:15px}.stack thead{display:none}.stack tr{display:grid;border:1.5px solid var(--ink);margin-bottom:6px}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;border-bottom:1px dashed color-mix(in srgb,var(--ink) 30%,transparent)}.stack td::before{content:attr(data-l);font-weight:700;flex:none}.stack td:first-child{background:var(--ink);color:var(--paper)}}
+.bars{display:grid;gap:7px}
+.bar{display:grid;grid-template-columns:6em minmax(0,1fr) 4em;gap:4px 8px;align-items:center;font-size:13.5px;font-weight:700}
+.bar .bn{font:400 14px "Dela Gothic One",sans-serif}
+.bar .bt{border:2px solid var(--ink);height:18px;background:var(--paper)}
+.bar .bf{display:block;height:100%;min-width:3px;background:var(--ink)}
+.bar .bf.r{background:var(--red)}
+.bar .bv{text-align:right;font-variant-numeric:tabular-nums}
+.bar .bd{grid-column:2/-1;font-size:12px;font-weight:500;color:var(--mute);margin-top:-4px}
+.flow5{grid-template-columns:repeat(5,minmax(0,1fr))}
+.tree{display:grid;gap:4px;justify-items:center}
+.tree div{border:2.5px solid var(--ink);padding:8px 12px;background:var(--paper);text-align:center;width:min(100%,360px);font-size:13.5px}
+.tree div b{display:block;font:400 16px "Dela Gothic One",sans-serif}
+.tree div.hl{border-color:var(--red);box-shadow:4px 4px 0 var(--red)}
+.tree i{font-style:normal;font:400 18px "Dela Gothic One",sans-serif}
+@media(max-width:560px){.flow5,.flow[style],.hf[style]{grid-template-columns:minmax(0,1fr) !important}.eq div{display:block}.eq i{display:inline-block}}
+</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<pattern id="dots" width="5" height="5" patternUnits="userSpaceOnUse"><rect width="5" height="5" fill="var(--paper)"/><circle cx="2.5" cy="2.5" r="1.3" fill="var(--ink)"/></pattern>
+<pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><rect width="6" height="6" fill="var(--paper)"/><line x1="0" y1="0" x2="0" y2="6" stroke="var(--ink)" stroke-width="2"/></pattern>
+</defs></svg>
+
+<style>
+/* links to the previous and next episode, above the cover and below the last page */
+.epnav{max-width:760px;margin:0 auto;padding:16px max(3vw,12px,env(safe-area-inset-right,0px)) 0 max(3vw,12px,env(safe-area-inset-left,0px));display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.epnav.bot{padding-top:0;padding-bottom:calc(110px + env(safe-area-inset-bottom,0px))}
+#book{padding-bottom:12px}
+.epnav a,.epnav span{display:block;min-height:44px;border:2px solid var(--ink);background:var(--paper);color:var(--ink);text-decoration:none;padding:7px 12px;font-weight:700;font-size:14px;line-height:1.35}
+.epnav a:hover{background:var(--soft)}
+.epnav a:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.epnav small{display:block;font:400 13px "Dela Gothic One",sans-serif;color:var(--red)}
+.epnav .nx{grid-column:2;text-align:right}
+.epnav span{border-style:dashed;color:var(--mute)}
+.epnav span small{color:var(--mute)}
+</style>
+</head><body>
+<p class="toidx"><a href="../">← AIプログラミングラボ 全8回の一覧</a></p>
+<nav class="epnav" aria-label="前後の回"><a href="../day5/"><small>← 第5回</small>試して、比べる</a><a class="nx" href="../day7/"><small>第7回 →</small>MLOpsと継続的な機械学習</a></nav>
+<div class="wrap" id="book"></div>
+<nav class="epnav bot" aria-label="前後の回"><a href="../day5/"><small>← 第5回</small>試して、比べる</a><a class="nx" href="../day7/"><small>第7回 →</small>MLOpsと継続的な機械学習</a></nav>
+
+<script>
+{
+/* ---- characters (original): ユウ = learner, ソラ先生 = mentor ---- */
+const I='var(--ink)',P='var(--paper)';
+function eyes(e){
+  const at=[43,67];
+  if(e==='happy')return at.map(x=>`<path d="M${x-6} 62 Q${x} 54 ${x+6} 62" fill="none" stroke="${I}" stroke-width="3" stroke-linecap="round"/>`).join('');
+  if(e==='surprised')return at.map(x=>`<circle cx="${x}" cy="59" r="6.5" fill="${P}" stroke="${I}" stroke-width="2.2"/><circle cx="${x}" cy="59" r="2.2" fill="${I}"/>`).join('');
+  if(e==='think')return at.map((x,i)=>`<path d="M${x-6} 61 L${x+6} 61" stroke="${I}" stroke-width="3" stroke-linecap="round"/><path d="M${x-7} ${i?48:51} L${x+7} ${i?51:48}" stroke="${I}" stroke-width="2.4" stroke-linecap="round"/>`).join('');
+  return at.map(x=>`<ellipse cx="${x}" cy="60" rx="3.8" ry="5.8" fill="${I}"/><circle cx="${x-1.2}" cy="57.6" r="1.4" fill="${P}"/>`).join('');
+}
+function mouth(e){
+  if(e==='happy')return `<path d="M46 75 Q55 90 64 75 Z" fill="${I}"/>`;
+  if(e==='surprised')return `<ellipse cx="55" cy="80" rx="4.5" ry="6" fill="${I}"/>`;
+  if(e==='think')return `<path d="M48 80 q3.5 -3 7 0 q3.5 3 7 0" fill="none" stroke="${I}" stroke-width="2.4" stroke-linecap="round"/>`;
+  return `<path d="M49 77 Q55 82 61 77" fill="none" stroke="${I}" stroke-width="2.6" stroke-linecap="round"/>`;
+}
+function extra(e){
+  if(e==='surprised')return `<path d="M97 14 L93 38 M101 40 L100 44" stroke="var(--red)" stroke-width="5" stroke-linecap="round"/><path d="M8 22 L18 30 M4 40 L15 42" stroke="${I}" stroke-width="2.5" stroke-linecap="round"/>`;
+  if(e==='think')return `<path d="M92 34 q6 10 0 14 q-6 -4 0 -14Z" fill="${P}" stroke="${I}" stroke-width="2"/>`;
+  if(e==='happy')return `<path d="M98 26 l3 7 7 3 -7 3 -3 7 -3 -7 -7 -3 7 -3Z" fill="var(--red)"/><path d="M36 70 l-4 5 M42 70 l-4 5 M70 70 l-4 5 M76 70 l-4 5" stroke="var(--red)" stroke-width="1.6"/>`;
+  return '';
+}
+function yu(e,x){
+  return `<g transform="translate(${x},0)">
+  <path d="M6 130 C12 102 34 94 55 94 C76 94 98 102 104 130Z" fill="${I}"/>
+  <path d="M44 94 L55 110 L66 94Z" fill="${P}"/>
+  <circle cx="55" cy="58" r="32" fill="${P}" stroke="${I}" stroke-width="3"/>
+  <path d="M22 56 C18 24 40 14 58 16 C80 14 94 30 88 56 L82 42 L76 52 L68 36 L60 50 L52 34 L44 50 L36 38 L30 52Z" fill="${I}"/>
+  ${eyes(e)}${mouth(e)}${extra(e)}</g>`;
+}
+function sora(e,x){
+  return `<g transform="translate(${x},0)">
+  <path d="M18 52 C14 18 96 18 92 52 L96 104 L80 104 L80 62 L30 62 L30 104 L14 104Z" fill="url(#hatch)" stroke="${I}" stroke-width="2.5"/>
+  <path d="M6 130 C12 102 34 94 55 94 C76 94 98 102 104 130Z" fill="${P}" stroke="${I}" stroke-width="3"/>
+  <path d="M55 96 L47 130 M55 96 L63 130" stroke="${I}" stroke-width="2.4"/><path d="M51 100 L55 118 L59 100Z" fill="var(--red)"/>
+  <circle cx="55" cy="58" r="32" fill="${P}" stroke="${I}" stroke-width="3"/>
+  <path d="M23 52 C22 22 88 22 87 52 C78 40 62 34 50 41 C40 46 31 49 23 52Z" fill="url(#hatch)" stroke="${I}" stroke-width="2.5"/>
+  ${eyes(e)}
+  <circle cx="43" cy="60" r="10" fill="none" stroke="${I}" stroke-width="2"/><circle cx="67" cy="60" r="10" fill="none" stroke="${I}" stroke-width="2"/><path d="M53 59 L57 59" stroke="${I}" stroke-width="2"/>
+  ${mouth(e)}${extra(e)}</g>`;
+}
+function stage(c){
+  if(!c)return '';
+  const lines=(c.y==='surprised'||c.s==='surprised')?Array.from({length:22},(_,i)=>{const a=i/22*Math.PI*2;return `<line x1="${160+Math.cos(a)*70}" y1="${70+Math.sin(a)*40}" x2="${160+Math.cos(a)*240}" y2="${70+Math.sin(a)*160}" stroke="${I}" stroke-width="${1+(i%3)}" opacity=".35"/>`}).join(''):'';
+  return `<svg class="stage" viewBox="0 0 320 130" aria-hidden="true">${lines}${c.y?yu(c.y,c.s?6:40):''}${c.s?sora(c.s,c.y?204:170):''}</svg>`;
+}
+/* ---- panels: [type, text]  y=ユウ, s=ソラ先生, n=narration, f=figure html ---- */
+function item([t,h]){
+  if(t==='y'||t==='s')return `<div class="b ${t}">${h}</div>`;
+  if(t==='Y'||t==='S')return `<div class="b shout ${t.toLowerCase()}">${h}</div>`;
+  if(t==='n')return `<div class="n">${h}</div>`;
+  if(t==='l')return `<div class="n l">${h}</div>`;
+  if(t==='src')return `<div class="src">${h}</div>`;
+  return `<div class="f">${h}</div>`;
+}
+const panel=p=>`<div class="p${p.w?' w':''}${p.tone?' tone':''}">${p.i.map(item).join('')}${stage(p.c)}</div>`;
+
+
+const COVER=`<div class="cover">
+<svg viewBox="0 0 640 380" aria-hidden="true">
+${Array.from({length:40},(_,i)=>{const a=i/40*Math.PI*2;return `<line x1="${320+Math.cos(a)*120}" y1="${250+Math.sin(a)*60}" x2="${320+Math.cos(a)*700}" y2="${250+Math.sin(a)*500}" stroke="${I}" stroke-width="${1+(i%3)}" opacity=".22"/>`}).join('')}
+<g transform="translate(90,125) scale(1.9)">${yu('surprised',0)}</g>
+<g transform="translate(340,125) scale(1.9)">${sora('happy',0)}</g>
+</svg>
+<div class="t"><span class="lab">AIプログラミングラボ 2026 ・ 第6回 12/9（水）</span>
+<h1><span>AIにAIを改善させる</span><br>その試行錯誤、どこまで任せられる？</h1></div></div>`;
+
+/* grid vs random (schematic, as in the lecture slide) */
+function gridRandom(){
+  const G=[25,75,125].flatMap(x=>[25,75,125].map(y=>[x,y]));
+  const R=[[12,40],[31,118],[47,72],[63,20],[80,135],[96,58],[111,100],[128,30],[142,85]];
+  const curve=`M0 40 C40 40 55 6 80 6 C105 6 120 40 150 40`;
+  const box=(pts,ox,lab,sub)=>`<g transform="translate(${ox},0)">
+   <text x="75" y="14" text-anchor="middle" font-family="Dela Gothic One" font-size="13" fill="${I}">${lab}</text>
+   <g transform="translate(0,22)"><path d="${curve}" fill="none" stroke="${I}" stroke-width="2"/>
+   ${pts.map(([x])=>`<line x1="${x}" y1="0" x2="${x}" y2="46" stroke="var(--red)" stroke-width="1.6" stroke-dasharray="3 3"/>`).join('')}</g>
+   <rect x="0" y="72" width="150" height="150" fill="${P}" stroke="${I}" stroke-width="2.5"/>
+   ${pts.map(([x,y])=>`<circle cx="${x}" cy="${72+y}" r="6" fill="var(--red)" stroke="${I}" stroke-width="1.5"/>`).join('')}
+   <text x="75" y="242" text-anchor="middle" font-size="12" font-weight="700" fill="${I}">${sub}</text></g>`;
+  return `<svg viewBox="0 0 360 250" style="width:100%;max-width:520px;display:block;margin:0 auto" role="img" aria-label="グリッド探索は効くParameterを3通りしか試せないが、ランダム探索は9通り試せる模式図">
+   ${box(G,10,'グリッド探索','横軸は3通り')}${box(R,200,'ランダム探索','横軸は9通り')}</svg>`;
+}
+
+const SCHED=`<div class="sched">${[['第1回','Introduction','Software 2.0からAI Engineeringへ'],['第2回','Model','モデルを探索する'],['第3回','Evaluation','モデルをどう評価するか'],['第4回','Failure','AI/MLはなぜ失敗するのか'],['第5回','Experiment','試して、比べる'],['第6回','Optimization','AIにAIを改善させる',1],['第7回','MLOps','MLOpsと継続的な機械学習'],['第8回','AI Engineering','AI Engineeringと継続的改善']].map(r=>`<div${r[3]?' class="now"':''}><b>${r[0]}</b>${r[1]}<br><span style="opacity:.75">${r[2]}</span></div>`).join('')}</div>`;
+
+const PAGES=[
+{h:['その1','その試行錯誤、任せられる？'],p:[
+ {w:1,tone:1,c:{y:'think',s:'normal'},i:[['l','前回は、条件を一つずつ変えて、記録して、比べた。ユウの題材は、発電用ロータリーエンジン 8C の台上試験ラボ。'],['y','点火時期を一つ変えて台上試験、EGR率を一つ変えて台上試験、MLflowに記録…。本物の台上なら1点に数十分かかるんだよね。これを何十回もやるのは大変だよ。'],['s','今日はそこ。テーマは<em>「AIにAIを改善させる」</em>。「変えて、比べる」の繰り返しを、プログラムやLLMに任せるの。'],['l','今日の題材は、新しく作った<b>SKYACTIV-X の自動適合ラボ</b>。火花で一部を燃やし、その圧力で残りを圧縮着火させる SPCCI 燃焼の簡易シミュレータで、点火時期・λ・EGR・2回目噴射・燃焼モードを AI に探させる（考え方はマツダ技報 No.36 と特許 US10641161B2 から。数値は合成）。']]},
+ {w:1,i:[['f',`<div class="scroll"><table class="stack"><thead><tr><th>第5回の試験（中出力）</th><th>BSFC</th><th>どうなった</th></tr></thead><tbody>
+   ${[['基準：点火 15° BTDC・EGR 0%','235.9 g/kWh','燃焼重心 18° ATDC'],['EGR率だけ 15%','249.5 g/kWh','<em>約6%悪化</em>（着火が遅れ、重心 28°）'],['点火時期だけ 27°','—','<em>ノックと筒内圧の上限を破る</em>'],['両方（点火 27°・EGR 15%）','227.3 g/kWh','<em>約3.6%良くなる</em>（重心 16° に戻る）']].map(r=>`<tr><td data-l="">${r[0]}</td><td data-l="BSFC">${r[1]}</td><td data-l="結果">${r[2]}</td></tr>`).join('')}</tbody></table></div>`],['src','数値は demo_rotary/README.md（合成の簡易シミュレータ）より']]},
+ {c:{y:'surprised'},i:[['Y','一つずつだと「EGRは悪い」「進角は使えない」って誤解するところだった!?']]},
+ {c:{s:'happy'},i:[['s','効くのは<em>組み合わせ</em>（交互作用）。だから2つを同時に動かして、広く探したくなるの。']]},
+ {c:{y:'surprised'},i:[['Y','変数が5つもある自動適合ラボなら、なおさら全部AIに任せちゃえばいいの!?']]},
+ {c:{s:'normal'},i:[['s','任せる前に、<em>人が決めること</em>があるの。今日の問いは4つ。']]},
+ {w:1,i:[['f',`<div class="hf" style="grid-template-columns:repeat(4,minmax(0,1fr))">
+   <div><h3>1</h3><span class="q">何を改善したいのか</span></div>
+   <div><h3>2</h3><span class="q">何を評価指標とするのか</span></div>
+   <div><h3>3</h3><span class="q">どの範囲を自動化するのか</span></div>
+   <div><h3>4</h3><span class="q">人間はどこで判断するのか</span></div></div>`],['n','探索そのものを自動化する方法は、機械学習にも生成AIにもある。']]},
+ {w:1,i:[['f',SCHED],['n','今日の位置：「Optimization」。第5回は人が条件を一つずつ変えて記録して比べた。今日は、その繰り返しを任せる。評価指標が羅針盤になる。']]}
+]},
+{h:['その2','最適化のループと、人の役割'],p:[
+ {w:1,c:{y:'think',s:'normal'},i:[['y','「任せる」って、具体的には何を回すの？'],['s','この4つの繰り返し。決めた回数や時間まで、④から①へ戻って回り続けるの。']]},
+ {w:1,i:[['f',`<div class="flow" style="grid-template-columns:repeat(4,minmax(0,1fr))">
+   <div><b>① 候補を作る</b>次に試す設定を決める</div>
+   <div><b>② 実行する</b>学習する・試験する・答えさせる</div>
+   <div class="hl"><b>③ 指標で採点</b>決めた評価指標で点を付ける</div>
+   <div><b>④ 次の候補へ</b>結果を見て、次を選ぶ</div></div>`],['f',`<div class="chips"><span>目的：何を良くしたいか</span><span>評価指標：良さを何で測るか</span><span>探索の範囲：何を変えてよいか</span><span>採用の判断：結果を本当に使うか</span></div>`],['n','赤い丸枠の4つは人が決めること。ループの外側に人がいる。']]},
+ {w:1,i:[['f',`<div class="scroll"><table class="stack"><thead><tr><th></th><th>機械学習</th><th>生成AI</th></tr></thead><tbody>
+   <tr><td data-l="">変えるもの</td><td data-l="機械学習">学習率・層の数などのParameter</td><td data-l="生成AI">Prompt・例示・処理の組み立て</td></tr>
+   <tr><td data-l="">候補を作る役</td><td data-l="機械学習">探索アルゴリズム</td><td data-l="生成AI"><em>LLM自身</em></td></tr>
+   <tr><td data-l="">代表的な方法</td><td data-l="機械学習">Hyperparameter Optimization</td><td data-l="生成AI">Prompt・プログラムの最適化</td></tr></tbody></table></div>`]]},
+ {c:{y:'surprised'},i:[['Y','あれ、自動適合ラボの「⑤ LLMに次の試験を提案させる」と同じ形だ!?']]},
+ {c:{s:'happy'},i:[['s','その通り。ユウくんはもう、このループを<em>作ってある</em>んだよ。ミニカーのAIコーチもね。']]},
+ {w:1,tone:1,c:{y:'happy',s:'normal'},i:[['n','今日の自動適合ラボと、ミニカーのAIコーチを4つに分けると'],['f',`<div class="scroll"><table class="stack"><thead><tr><th>ループ</th><th>自動適合ラボ</th><th>ミニカーAIコーチ</th></tr></thead><tbody>
+   ${[['① 候補を作る','Optuna（②）・NSGA-II（③）・LLM（⑤）が、次のモード・点火時期・λ・EGR・2回目噴射を出す','LLMが <code>steer_realization</code> などの新しい値を出す'],['② 実行する','台上で確かめる（シミュレータで60サイクル）','簡易simを3周走らせる'],['③ 指標で採点','燃費（BSFC）と、制約（騒音・NOx・最高圧・COV・過給圧・自着火）を守れたか','壁接触が少ない → ベストラップが速い'],['④ 次の候補へ','結果を表に足して、また提案','試行と点数をプロンプトに入れて、またコーチへ'],['範囲（人が決めた）','変数の範囲、制約の上限（NOx 0.05 g/kWh・最高圧 100 bar・COV 3.5% など）、試験の回数（予算 60 回）','5つのパラメータと値の範囲、1回の変更は ±30% 以内'],['採用（人が決めた）','パレート解から1つ選び、別の日に測り直して決める','一番よかった設定を残す']].map(r=>`<tr><td data-l="">${r[0]}</td><td data-l="自動適合ラボ">${r[1]}</td><td data-l="AIコーチ">${r[2]}</td></tr>`).join('')}</tbody></table></div>`],['src','demo_spcci/README.md・demo_coach/README.md より。制約の値はデモ用の架空の上限']]}
+]},
+{h:['その3','機械学習：Hyperparameter Optimization'],p:[
+ {w:1,c:{y:'think',s:'normal'},i:[['y','点火時期とλとEGRを探すなら、全部の組み合わせを格子状に試すのが確実だよね？'],['s','そう思うよね。でも、こんな研究があるの。']]},
+ {w:1,i:[['f',gridRandom()],['n','横軸＝効くParameter、縦軸＝あまり効かないParameter（模式図）。上の山は、効くParameterと点数の関係。']]},
+ {c:{y:'surprised'},i:[['Y','同じ9回なのに、ランダムのほうが横軸を9通りも試せてる!?']]},
+ {c:{s:'normal'},i:[['s','格子だと、効かない縦軸のために回数を<em>使ってしまう</em>からね。台上の1回は高いから、なおさら。']]},
+ {w:1,c:{s:'normal'},i:[['n','誰が言ったか：James Bergstra・Yoshua Bengio（JMLR, 2012）'],['S','効くParameterは少数で、データごとに違う。だから格子状より、ランダムに試すほうが効率がよい'],['n','その先：Optuna（秋葉拓哉ほか, Preferred Networks, KDD 2019）'],['s','<em>過去の結果から有望な候補</em>を選んで、見込みのない試行は途中で打ち切る（<em>Pruning</em>）。探索空間も、実行しながら定義できるの。'],['src','出典：Bergstra・Bengio, JMLR 13 (2012)／Akiba ほか, arXiv:1907.10902']]},
+ {w:1,tone:1,c:{y:'happy',s:'happy'},i:[['n','自動適合ラボの ②：Optuna に探させる（optimize.py を短くしたもの）'],['f',`<pre>import optuna
+def objective(trial):
+    mode  = trial.suggest_categorical("mode", ["希薄（λ≥2）", "λ=1＋EGR"])
+    spark = trial.suggest_float("spark_btdc", 0, 60)
+    if mode == "希薄（λ≥2）":   <span class="c"># define-by-run：モードで探す変数が変わる</span>
+        lam = trial.suggest_float("lam", 1.6, 3.0)
+    else:
+        egr = trial.suggest_float("egr_stoich", 5, 40)
+    r = bench(...)                          <span class="c"># 台上（シミュレータ）で1回試験</span>
+    trial.set_user_attr("constraints", r.constraints())   <span class="c"># 0以下なら制約OK</span>
+    return r.bsfc                           <span class="c"># 小さいほど良い</span>
+sampler = optuna.samplers.TPESampler(
+    constraints_func=lambda t: t.user_attrs["constraints"])
+study = optuna.create_study(direction="minimize", sampler=sampler)
+study.optimize(objective, n_trials=60)      <span class="c"># 予算 60 回</span></pre>`],['y','モードを選んでから、希薄ならλ、λ=1ならEGRを探す。「実行しながら探索空間を定義できる」って、こういうことか！'],['s','そう。エンジンの<em>適合</em>（運転点ごとに制御の値を決める作業）も、Hyperparameter Optimizationと同じ形の問題なの。ミニカーのRLラボの<em>報酬の重み</em>（周回ボーナス・横ずれの罰…）も、同じように任せられるよ。'],['src','bench(...) は省略。範囲と制約の上限は demo_spcci/engine.py（デモ用の値）']]}
+]},
+{h:['その4','Optunaに丸投げ？ 人が範囲を絞る？'],p:[
+ {w:1,c:{y:'think',s:'normal'},i:[['y','自動適合ラボの②で、同じ予算60回で6つの探し方を比べたんだ。中負荷（2000 rpm・負荷50%）、seed 5個の平均。'],['s','「最適との差」は、答え合わせ用に前もって求めた本当の最適からのずれ。「制約違反の試験」は、実機なら<em>危ない試験</em>ね。']]},
+ {w:1,i:[['f',`<div class="scroll"><table class="stack"><thead><tr><th>探し方</th><th>最適との差</th><th>制約違反の試験</th></tr></thead><tbody>
+   ${[['格子（グリッド）','3.3%','45回'],['ランダム','3.6%','48回'],['Optuna（TPE、丸投げ）','<em>8.9%</em>','30回'],['Optuna（TPE＋途中打ち切り）','6.9%','<em>19回</em>（台上の時間も約34%減）'],['Optuna（モードごとに分けて探す）','4.9%','38回'],['Optuna（技報・特許の知識で範囲を絞る）','<em>2.9%</em>（最悪の seed でも 4.9%）','31回']].map(r=>`<tr><td data-l="">${r[0]}</td><td data-l="最適との差">${r[1]}</td><td data-l="違反">${r[2]}</td></tr>`).join('')}</tbody></table></div>`],['src','demo_spcci/README.md の作成時の試走（合成の簡易シミュレータ）。60回のうちの回数']]},
+ {c:{y:'surprised'},i:[['Y','Optunaに丸投げしたら、一番遠いの!?']]},
+ {c:{s:'think'},i:[['s','楽に制約を守れる<em>λ=1側</em>で良い点が先に見つかって、そこばかり探したの。違反は少ないけどね。']]},
+ {w:1,c:{y:'think',s:'normal'},i:[['y','技報と特許の知識で、点火 15〜45°・λ 2.0〜3.0・λ=1ならEGR 20〜40% に絞ったら、一番近づいた…。'],['s','そう。<em>範囲を決めるのは人の仕事</em>（問い3）。途中打ち切りは台上の時間を減らしたけど、低負荷では良い点を早く捨てて、最悪49%離れた seed もあった。高負荷では格子が一番近かった。'],['l','どれが勝つかは運転点と seed で変わる。1回の比較で結論を出さない（第5回の話）。']]},
+ {w:1,tone:1,c:{y:'surprised',s:'normal'},i:[['n','③：燃費・NOx・騒音を同時に。NSGA-II（Deb ほか, 2002）でパレート解を出す'],['y','200回でパレート解が22個。どれも「ほかを悪くせずには良くできない」解…。<em>どれを採るか</em>は、AIは決めてくれないんだ。'],['s','一番燃費が良い点は、制約の<em>境界ぎりぎり</em>にあるの。上限ぎりぎりの解を別の日に5回測り直したら、制約OKは<em>1/5回</em>だけ。'],['y','だから「測り直してから、理由を書いて ✅ 採用する」。<em>採用の判断</em>（問い4）は人なんだね。'],['src','demo_spcci/検証ガイド.md（③ の期待結果）より']]}
+]},
+{h:['その5','生成AI：LLMにプロンプトを改善させる'],p:[
+ {w:1,c:{y:'think',s:'normal'},i:[['y','生成AIのほうは、プロンプトを探すんだよね。プロンプトって、数字じゃないから格子もランダムも無理じゃない？'],['s','だから、<em>候補を作る役をLLM自身</em>にやらせるの。']]},
+ {w:1,i:[['f',`<div class="flow" style="grid-template-columns:repeat(4,minmax(0,1fr))">
+   <div><b>これまでの記録</b>試したプロンプトと、そのスコアの一覧</div>
+   <div class="hl"><b>最適化役のLLM</b>一覧を読み、もっと良さそうな案を書く</div>
+   <div><b>新しいプロンプト</b>候補をいくつか生成</div>
+   <div><b>採点して一覧へ</b>評価データで正答率を測り、記録に追加</div></div>`],['n','OPRO（Chengrun Yang ほか、Googleの研究者ら, 2023）']]},
+ {w:1,i:[['f',`<div class="bars">
+   <div class="bar"><span class="bn">GSM8K</span><span class="bt"><span class="bf" style="width:16%"></span></span><span class="bv">最大 8%</span><span class="bd">算数の文章題</span></div>
+   <div class="bar"><span class="bn">BBH</span><span class="bt"><span class="bf r" style="width:100%"></span></span><span class="bv">最大 50%</span><span class="bd">Big-Bench Hard（難しい推論課題）</span></div></div>`],['n','見つかったプロンプトが、人が設計したプロンプトを上回った幅'],['src','出典：Yang ほか “Large Language Models as Optimizers”（arXiv:2309.03409）']]},
+ {c:{y:'surprised'},i:[['Y','最大50%も上がるの!?']]},
+ {c:{s:'think'},i:[['s','ただし気をつけること。<em>評価データにだけ合った</em>プロンプトになりうるし、人には意外な言い回しが選ばれることもあるの。']]},
+ {w:1,c:{s:'normal'},i:[['S','採用前に、別のデータで確かめる'],['l','気をつけること：評価データにだけ合ったプロンプトになりうる／人には意外な言い回しが選ばれることもある']]},
+ {w:1,tone:1,c:{y:'surprised',s:'happy'},i:[['n','自動適合ラボの ⑤：最初の指示文は人が書き、その先を LLM に書かせる'],['f',`<div class="flow" style="grid-template-columns:repeat(3,minmax(0,1fr))">
+   <div><b>v1 素朴（人）</b>「燃費がもっと小さくなりそうな次の条件を1つ」</div>
+   <div><b>v2（人）</b>＋ 技報・特許の知識（希薄は λ≥2.2 付近、騒音が上限に近いなら EGR を増やす…）</div>
+   <div class="hl"><b>LLM 案</b>最適化役の LLM が、指示文と点数の一覧を読んで書く</div></div>`],['y','第5回の台上試験ラボでは、v1→v2→v3 をぼくが手で書いて比べた。今回は「✍️ OPRO を回す」で、<em>「次の指示文を書く」役</em>をLLMに任せる。点数は「最適との差＋0.3×制約違反」で、小さいほど良い！'],['s','そう。しかもLLMの提案者自身も、これまでの試験結果の表を読んで次の点を書いている。それ自体が「LLMが最適化役」の形だね。最後は<em>学習に使っていない運転点</em>で、v1・v2・一番良いLLM案をもう一度採点するのがポイント。'],['y','ミニカーのAIコーチでは、コーチが注視距離を縮め続けて 12.10 → 12.30 秒・接触1回に<em>悪化</em>したこともあった。直しすぎ！'],['s','だから「一番よかった設定を残す」。それに、simや台上シミュレータで良くなっても、実機では違うかもしれない。<em>評価に使った環境にだけ合った改善</em>かもしれないから、採用前に別のデータで確かめる、だね。'],['src','demo_spcci/llm.py・README.md、demo_coach/README.md より。LLMの成績は呼ぶたびに変わるので、② の Optuna（同じ予算）と並べて比べる']]}
+]},
+{h:['その6','Hugging Faceでは、学習と探索がつながっている'],p:[
+ {w:1,c:{y:'think',s:'normal'},i:[['y','Hugging Faceのモデルで探索したいときは、自分でループを書くの？'],['s','transformers の <code>Trainer</code> から、Optunaなどを使ったParameter探索を<em>呼び出せる</em>の。']]},
+ {w:1,i:[['f',`<pre>from transformers import Trainer
+trainer = Trainer(model_init=model_init, args=args,
+                  train_dataset=train_ds, eval_dataset=eval_ds)
+best = trainer.hyperparameter_search(
+    direction="maximize", backend="optuna", n_trials=10)</pre>`],['src','参考：Hugging Face transformers ドキュメント（Trainer の hyperparameter_search）']]},
+ {w:1,i:[['f',`<div class="hf">
+   <div><h3>model_init</h3><span class="q">毎回作り直す</span><ul><li>試行のたびにモデルを作り直す関数</li></ul></div>
+   <div><h3>direction</h3><span class="q">向き</span><ul><li>評価指標を大きく／小さくする向き</li></ul></div>
+   <div><h3>n_trials</h3><span class="q">回数</span><ul><li>何回試すか。時間とGPUの予算で決める</li></ul></div></div>`]]},
+ {c:{y:'surprised'},i:[['Y','人が書いてるのは、たった3つ!?']]},
+ {c:{s:'happy'},i:[['s','人が決めているのは<em>「指標」「向き」「回数」</em>。残りの探索は任せているの。']]},
+ {w:1,tone:1,c:{y:'think',s:'normal'},i:[['n','第5回の台上試験ラボでも：指標の決め方で、選ばれるものが変わる'],['y','点火マップ v1.2 は、燃費だけ見ると一番良かった。でも高出力でノックと筒内圧、低出力でEGRのデポジット上限を破ってた。<code>direction="minimize"</code> で燃費だけ渡したら、AIは迷わず v1.2 を選んじゃう…。'],['s','そこが人の判断。制約を<em>条件</em>にするか、<em>罰</em>として足すか。ミニカーのAIコーチは「接触が少ない → 速い」の<em>順番</em>で決めた。指標の決め方は、任せる前に人が書く<em>羅針盤</em>だよ。'],['l','回数（n_trials）も同じ。v1.0 と v1.1 の差（約0.9%）は、交互に3回ずつ測ると「差がある」と言えたのは200回中89回。予算の決め方で、探索の結論の確かさも変わる。']]}
+]},
+{h:['その7','AIシステムの改善を支えるOSS'],p:[
+ {c:{y:'think'},i:[['n','困りごと①'],['y','「プロンプトを手で直し続けている」言い回しの調整に終わりがなく、モデルを替えるたびに書き直しになる…。'],['S','→ DSPy']]},
+ {c:{y:'think'},i:[['n','困りごと②'],['y','「評価・観測・改善がばらばら」本番の記録を、評価と改善にそのまま回す流れを一つにしたい…。'],['S','→ Future AGI']]},
+ {w:1,i:[['f',`<div class="hf" style="grid-template-columns:repeat(2,minmax(0,1fr))">
+   <div><h3>DSPy</h3><span class="q">プロンプトを書かずに宣言する</span><ul><li>入力と出力を宣言し、評価指標に向けてプロンプトや例示を自動で最適化</li><li>Omar Khattab ほか（2023）。Stanford NLP発</li></ul></div>
+   <div><h3>Future AGI</h3><span class="q">評価・観測・改善を一つに</span><ul><li>50以上の評価指標、OpenTelemetryベースのTracing、6種のプロンプト最適化</li><li>Future AGI が開発（Apache-2.0）</li></ul></div></div>`]]},
+ {w:1,c:{s:'normal'},i:[['n','入力と出力だけを宣言して、評価指標に向けて自動で最適化する（講義資料の例）'],['f',`<pre>import dspy
+<span class="c"># ① 入力と出力だけを宣言する</span>
+extract = dspy.Predict("email -> event_name, date")
+<span class="c"># 評価指標（accuracy）に向けて、学習用データで自動的に最適化する</span>
+optimized = dspy.GEPA(metric=accuracy, auto="medium").compile(
+    extract, trainset=labeled_emails)</pre>`],['src','出典：Khattab ほか arXiv:2310.03714・dspy.ai／github.com/future-agi/future-agi']]},
+ {w:1,tone:1,c:{y:'happy',s:'happy'},i:[['n','自動適合ラボなら、こう書ける（イメージ）'],['f',`<pre>advisor = dspy.Predict(
+    "history -> mode, spark_btdc, lam, egr_pct, split, reason")
+def bench_score(example, pred, trace=None, *_):
+    r = bench(example.op, pred)                    <span class="c"># 台上で確かめる</span>
+    return r.ok and r.gap_to_optimum_pct < 1.0     <span class="c"># 制約OK かつ 最適との差 1% 未満</span>
+better_advisor = dspy.GEPA(metric=bench_score, auto="medium").compile(
+    advisor, trainset=search_states)</pre>`],['y','⑤ の v1・v2 を手で書く代わりに、OPROの点数に使った「最適との差」と「制約違反」をそのまま指標にすればいいんだ！ READMEの「今後探索したい技術」にも書いたやつだ。'],['s','そう。そして第4回のTracing、第5回のLangfuseのscore、今日のプロンプト最適化を一つの流れにしたのが、Future AGIの考え方に近いよ。ただ、最適化に使った運転点にだけ合わないよう、<em>使っていない運転点</em>でも確かめてね。'],['src','bench・search_states・gap_to_optimum_pct は説明用の名前。ミニカーのAIコーチでも、simのスコアを指標に同じことができる（demo_coach/README.md の「今後」）']]}
+]},
+{h:['その8','その先：どこまで自動化するか'],p:[
+ {w:1,c:{y:'think',s:'normal'},i:[['s','最後に、その先の世界をのぞいてみよう。']]},
+ {c:{s:'normal'},i:[['n','AutoML'],['S','モデルの構造まで探索する'],['s','Parameterだけでなく、ネットワークの<em>構造そのもの</em>を探索で決める研究もあるの。'],['src','Neural Architecture Search（Barret Zoph・Quoc V. Le, ICLR 2017）など']]},
+ {c:{y:'surprised'},i:[['n','ぼくのデモなら'],['Y','探し方そのものも探せる!?'],['y','TPE・NSGA-II・GPSampler・BoTorch…どの探し方を使うかも、探索に入れられるのか。']]},
+ {w:1,c:{y:'think',s:'normal'},i:[['n','でも、AIが出した答えを、そのまま信じていい？ 自動適合ラボの ④「AI は特許を再発見するか」'],['s','特許には「目標SI率は負荷が高いほど高い」、技報には「負荷が上がると燃焼位相を遅らせる」とあるの。負荷ごとにOptunaで最適化して、同じ傾向が出るかを見たよね。'],['f',`<div class="scroll"><table class="stack"><thead><tr><th>負荷</th><th>20%</th><th>35%</th><th>50%</th><th>65%</th><th>80%</th></tr></thead><tbody>
+   <tr><td data-l="">SI率</td><td data-l="20%">0.35</td><td data-l="35%">0.31</td><td data-l="50%">0.28</td><td data-l="65%"><em>0.36</em></td><td data-l="80%"><em>0.40</em></td></tr>
+   <tr><td data-l="">モード</td><td data-l="20%">希薄</td><td data-l="35%">希薄</td><td data-l="50%">希薄</td><td data-l="65%">希薄</td><td data-l="80%"><em>λ=1＋EGR</em></td></tr></tbody></table></div>`],['y','50%から上では特許と同じ！ でも20〜50%ではSI率がむしろ下がってる。seedや回数を変えても変わった…。<em>AIが出した傾向を、そのまま「法則」と読まない</em>。読むのは人だ。'],['src','demo_spcci/検証ガイド.md（④、150回・seed 0）より。シミュレータ上の値']]},
+ {w:1,c:{y:'happy',s:'normal'},i:[['n','Human-in-the-loop：人はどこに残るのか'],['s','人は、<em>目的と指標を決め、結果を採用するかを判断</em>する。自動化が進むほど、この判断の重みが増すの。'],['y','探す範囲を決めるのも、制約の上限を決めるのも、パレート解からどれを採るか決めるのも、人。採用するときに<em>理由</em>を書いて残しておくのは、そのためなんだね。']]},
+ {w:1,tone:1,c:{y:'think',s:'happy'},i:[['s','<em>自動最適化を実装する必要はない</em>よ。「この試行錯誤は任せられるか」と一度考えてみるだけで十分。'],['n','次回へ：良くなったモデルを、使い続けるには？ 記録・版管理・監視・再学習を、仕組みとして回す → 第7回「MLOpsと継続的な機械学習」'],['y','Optunaで見つけて採用した設定、どの版をECUに入れたか、どう管理すればいいんだろう？ READMEにも「MLflow Model Registry で版管理」って書いたけど。']]}
+]},
+{h:['その9','振り返りと、今日の問い'],p:[
+ {w:1,c:{y:'happy',s:'normal'},i:[['s','今日のまとめ。'],['f',`<div class="eq">
+   <div><i>回す</i><span>候補→実行→採点→次へ</span>この繰り返しをプログラムやLLMに任せる</div>
+   <div><i>決める</i><span class="r">目的・指標・範囲・採用</span>ループの外側は人が決める</div>
+   <div><i>ML</i><span>ランダム／Optuna／NSGA-II</span>格子よりランダム。有望な候補を選ぶ。丸投げより、人が範囲を絞る</div>
+   <div><i>生成AI</i><span>OPRO／DSPy</span>LLMが候補を書く。指標に向けてプロンプトや例示を最適化</div>
+   <div><i>HF</i><span>hyperparameter_search</span>人が書くのは「指標」「向き」「回数」</div>
+   <div><i>疑う</i><span>別のデータで確かめる</span>評価に使った環境にだけ合った改善かもしれない</div></div>`]]},
+ {w:1,tone:1,c:{y:'think',s:'normal'},i:[['l','振り返り：資料を閉じて、覚えていることを書き出そう。<br>・気になった技術（今日紹介されたものの中から）<br>・どの部分を自動化できそうか（任せられる部分・任せたくない部分）<br>・自分なら何を改善したいか（自分のデモの中で）<br>・次に試したいこと（別のモデル・別の評価・別の探索）'],['S','今日の問い：あなたのデモで、AIに任せられる試行錯誤はどこですか？'],['y','ぼくは、点火時期・λ・EGRの探索はOptunaとLLMに任せて、指示文はOPROやDSPyに直させたい。でも探す範囲と制約の上限、パレート解からどれを採るか、測り直してから採用するかは、自分で決める！'],['s','正解・不正解はないよ。自分の記憶と言葉で書いて、共有してね。気になったものは自分の探索にも持ち込んでみて。']]}
+]}
+];
+
+document.getElementById('book').innerHTML=
+ `<section class="sheet"><div class="grid">${COVER}</div></section>`+
+ PAGES.map((pg,k)=>`<section class="sheet"><div class="ch"><b>${pg.h[0]}</b><h2>${pg.h[1]}</h2></div><div class="grid">${pg.p.map(panel).join('')}</div>${k===PAGES.length-1?'<div class="fin">第7回につづく！</div>':''}</section>`).join('')+
+ `<p class="src" style="text-align:center">講義資料「第6回 AIにAIを改善させる」をもとにしたマンガ解説。登場人物はオリジナルです。SKYACTIV-X 自動適合ラボ（第6回）・台上試験ラボ（第5回）・ミニカーの数値は各デモのREADME・検証ガイド（作成時の試走、合成の簡易シミュレータ）より。自動適合ラボはマツダ技報 No.36・特許 US10641161B2 から考え方だけを借りています。DSPyのデモ版コードは説明用のイメージです。<br>音声：Irodori-TTS v4.1 Small（Aratako、MIT License）で合成。声はテキストの説明から作った架空の声で、実在の人物の声は使っていません。</p>`;
+}
+</script>
+
+<style>
+/* audio: one play button per chapter header (and the cover); panels play in order and the current one is outlined */
+.wrap{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
+.p,.cover{scroll-margin-block:72px 110px}
+.chplay{margin-left:auto;align-self:center;display:flex;align-items:center;gap:6px;font:700 13px "Zen Maru Gothic",sans-serif;border:2px solid var(--paper);background:var(--paper);color:var(--ink);border-radius:99px;padding:5px 12px 5px 10px;cursor:pointer}
+.chplay svg{width:11px;height:11px;fill:currentColor}
+.chplay:hover{background:var(--soft)}
+.chplay.on{background:var(--red);border-color:var(--red);color:#fff}
+.cover .chplay{position:absolute;bottom:14px;right:14px;border-color:var(--ink);font-size:14px;padding:7px 14px 7px 12px}
+.chplay:focus-visible,.vbar button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.p.on,.cover.on{outline:4px solid var(--red);outline-offset:-1px}
+.vbar{position:fixed;left:0;right:0;bottom:0;z-index:5;background:var(--ink);color:var(--paper);padding:10px max(16px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+.vbar .in{max-width:760px;margin:0 auto;display:flex;align-items:center;gap:12px}
+.vbar button{font:400 15px "Dela Gothic One",sans-serif;border:2px solid var(--paper);background:var(--paper);color:var(--ink);padding:8px 14px;cursor:pointer;display:flex;align-items:center;gap:8px;flex:none}
+.vbar button svg{width:13px;height:13px;fill:currentColor}
+.vbar button[hidden]{display:none}
+.vbar button.ghost{background:transparent;color:var(--paper)}
+.vbar .st{flex:1;font-size:13px;line-height:1.35;font-weight:700;overflow:hidden}
+.vbar .st b{font:400 14px "Dela Gothic One",sans-serif;color:var(--red);margin-right:6px}
+.vbar .prog{height:4px;background:color-mix(in srgb,var(--paper) 25%,transparent);margin-top:5px}
+.vbar .prog i{display:block;height:100%;width:0;background:var(--red)}
+@media(max-width:560px){.vbar button{padding:8px 10px;font-size:14px}.vbar .hide{display:none}.cover .chplay{position:static;width:max-content;margin:12px 14px 14px auto}}
+</style>
+<div class="vbar" id="vbar"><div class="in">
+<button id="all" type="button"></button>
+<div class="st"><span id="where"></span><div class="prog"><i id="prog"></i></div></div>
+<button id="stop" class="ghost" type="button" hidden>止める</button>
+</div></div>
+<script>
+{
+const PLAY='<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1 L11 6 L2 11Z"/></svg>';
+const PAUSE='<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1h3v10H2zM7 1h3v10H7z"/></svg>';
+const panels=[...document.querySelectorAll('#book .cover, #book .p')];
+const N=panels.length;
+const sheets=[...document.querySelectorAll('#book .sheet')];
+/* each chapter: its title and the range of panel numbers it holds */
+const parts=sheets.map(s=>{const ks=[...s.querySelectorAll('.cover, .p')].map(el=>panels.indexOf(el));const b=s.querySelector('.ch b');return {s,from:ks[0],to:ks[ks.length-1],name:b?b.textContent:'表紙'}});
+const partOf=k=>parts.findIndex(p=>k>=p.from&&k<=p.to);
+const label=k=>{const p=parts[partOf(k)];return k===0?'表紙':p.name+' '+(k-p.from+1)+'/'+(p.to-p.from+1)+'コマ'};
+const audio=new Audio(); audio.preload='none';
+let cur=-1, end=-1;   /* end: last panel to play before stopping */
+const all=document.getElementById('all'), stop=document.getElementById('stop'), where=document.getElementById('where'), prog=document.getElementById('prog');
+parts.forEach((p,i)=>{
+  const b=document.createElement('button');
+  b.type='button';b.className='chplay';
+  const whole=i===0;
+  b.dataset.txt=whole?'最初から聞く':'このパートを聞く';
+  b.onclick=()=>{
+    const inside=cur>=p.from&&cur<=p.to;
+    if(inside&&!audio.paused){audio.pause();return}
+    if(inside&&audio.currentTime>0&&!audio.ended){audio.play();return}
+    go(p.from, whole?N-1:p.to);
+  };
+  (p.s.querySelector('.cover')||p.s.querySelector('.ch')).appendChild(b);
+  p.btn=b;
+});
+function mark(){
+  const playing=!audio.paused, pi=cur<0?-1:partOf(cur);
+  panels.forEach((el,k)=>el.classList.toggle('on',k===cur));
+  parts.forEach((p,i)=>{const on=i===pi&&playing;p.btn.classList.toggle('on',i===pi&&cur>=0);p.btn.innerHTML=(on?PAUSE+'一時停止':PLAY+p.btn.dataset.txt)});
+  all.innerHTML=(playing?PAUSE+'一時停止':PLAY+(cur<0?'通して再生':'続きを再生'));
+  stop.hidden=cur<0;
+  where.innerHTML=cur<0?'<b>音声つき</b><span class="hide">全'+N+'コマ・約'+MIN+'分。各パートの見出しの ▶ で、そのパートだけ聞けます</span>':'<b>'+(cur+1)+'/'+N+'</b>'+label(cur);
+}
+function go(k,e){
+  cur=k; end=e;
+  audio.src='audio/p'+String(k+1).padStart(2,'0')+'.mp3';
+  audio.play().catch(()=>{});
+  panels[k].scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'nearest'});
+  mark();
+}
+audio.onplay=audio.onpause=mark;
+audio.ontimeupdate=()=>{prog.style.width=cur<0?0:((cur+(audio.duration?audio.currentTime/audio.duration:0))/N*100)+'%'};
+audio.onended=()=>{ if(cur<end) go(cur+1,end); else mark(); };
+all.onclick=()=>{ if(!audio.paused){audio.pause();return} if(cur>=0&&audio.currentTime>0&&!audio.ended){end=N-1;audio.play();return} go(cur<0||cur>=N-1?0:cur+1,N-1) };
+stop.onclick=()=>{audio.pause();audio.removeAttribute('src');audio.load();cur=-1;end=-1;prog.style.width=0;mark()};
+const MIN=19;
+mark();
+}
+</script>
+</body></html>
