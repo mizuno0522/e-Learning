@@ -94,3 +94,6 @@ main.is-lab>.goals{margin:20px 0}.goals ol{list-style:none;padding:0;margin:8px 
 .why6{margin:18px 0;padding:14px 0;border-top:2px solid var(--line);border-bottom:2px solid var(--line)}.why6 h3:first-child{margin-top:0}
 @media(max-width:860px){.road ol{grid-template-columns:repeat(2,minmax(0,1fr))}.road .end{grid-column:1/-1}}@media(max-width:600px){.goals ol{grid-template-columns:minmax(0,1fr)}.labdic div{grid-template-columns:minmax(0,1fr);gap:2px}#ed a{padding-left:2px;padding-right:2px;white-space:nowrap}}
 .block li a>span{white-space:nowrap}
+
+.looplog{margin:8px 0 0;padding-left:1.4em;font-size:.95em;line-height:1.7}.chk8{list-style:none;padding:0;margin:8px 0}.road>p{margin:4px 0 6px}.road>h3{margin:22px 0 0;font-size:20px}
+@media(min-width:901px){.road ol{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}}
