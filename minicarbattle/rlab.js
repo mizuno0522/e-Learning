@@ -50,7 +50,7 @@ function rlab(root){const $=s=>root.querySelector(s),R=rosNew();let st={done:[]}
     else{no('ros2: その使い方は、このラボにはありません');say('（help で、使える命令が出ます）','cm')}}
   $('#f').onsubmit=e=>{e.preventDefault();const s=inp.value;inp.value='';run(s)};inp.onkeydown=e=>{const d={ArrowUp:-1,ArrowDown:1}[e.key];if(d&&hist.length){e.preventDefault();hp=clamp(hp+d,0,hist.length);inp.value=hist[hp]||''}};
   const c=canvas($('#cv'),960,540,'コースを走る車'),now=$('#now');let nt=0;go(cur);
-  fetch('mini.json').then(r=>r.json()).then(J=>{$('#src').innerHTML=Object.entries(J).map(([n,s])=>`<h3>${n}</h3><pre class="term">${s.replace(/&/g,'&amp;').replace(/</g,'&lt;')}</pre>`).join('')}).catch(()=>{$('#src').textContent='読みこめませんでした。mini.zip の中にあります。'});
+  fetch('mini.json').then(r=>r.json()).then(J=>{if(location.hash!=='#rlab')return; /* 読み終わる前にほかのページへ移ったとき */$('#src').innerHTML=Object.entries(J).map(([n,s])=>`<h3>${n}</h3><pre class="term">${s.replace(/&/g,'&amp;').replace(/</g,'&lt;')}</pre>`).join('')}).catch(()=>{$('#src').textContent='読みこめませんでした。mini.zip の中にあります。'});
   const off=anim(c,g=>{const n=performance.now(),dt=Math.min(.06,(n-last)/1000);last=n;for(let k=Math.round(dt/.02)||1;k--;){const L=R.m.laps.length,h=R.m.hits;R.step(.02);if(R.m.laps.length>L){R.lap=R.lapHit?null:R.m.laps.at(-1);R.lapHit=false;if(cur===6)say(`（1 周 ${R.m.laps.at(-1).toFixed(1)} 秒）`,'cm')}if(R.m.hits>h)R.lapHit=true;
       R.still=R.box&&R.run&&R.n.guard&&R.m.v<.05&&R.m.hits===0&&R.odo>1&&Math.hypot(R.m.x-RBOX[0],R.m.y-RBOX[1])<1.1?R.still+.02:0;if(R.box&&R.m.hits&&R.t-R.hit0>1.6){R.reset();say('（箱に当たりました。スタートからやり直します）','er')}}
     if(job){job.t+=dt;if(job.t>job.e){job.t=0;job.f()}}
