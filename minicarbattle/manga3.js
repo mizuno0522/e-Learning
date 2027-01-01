@@ -1,4 +1,4 @@
-// ROS 2 編の 4 コマ
+// ROS2編の 4 コマ
 const chip=(x,y,s,c=W,w=118)=>`<rect x="${x}" y="${y}" width="${w}" height="44" rx="8" fill="${c}" class="l"/><text x="${x+w/2}" y="${y+30}" text-anchor="middle" font-size="20" fill="${c===RD||c===K?W:K}">${s}</text>`;
 Object.assign(MANGA,{
 '5-1':[{bg:'plain',who:[['n',110,'sad'],['g',370,'ok',1]],say:[['部品がみんな、\n違う言葉を話す…',160,60,'l']]},{bg:'tone',who:[['g',350,'joy',1]],say:[['共通の言葉を\n使ってみない？\nROS 2 っていうの',190,85,'r']]},{bg:'plain',who:[['n',120,'think'],['r',340,'ok',1]],say:[['ろす？ 難しそう',150,55,'d'],['ぼくも毎日\n使ってるよ',375,95,'d']]},{bg:'rush',who:[['n',120,'joy'],['g',370,'joy',1]],say:[['じゃあ、最初から\n一緒にやろう！',250,60,'r']]}],

@@ -57,7 +57,7 @@ main.is-unit{padding:14px 16px 110px}.unit{display:block;max-width:880px;margin:
 article>section.pane{margin:0}
 @media(max-width:600px){.ulist{flex-wrap:nowrap}.ulist a{flex:1 1 0;min-width:0;padding:0 4px}}
 @media(min-width:601px){#toc a{padding:0 11px}.bar0>div:first-child{gap:14px}}@media(min-width:601px) and (max-width:1240px){.brand span{display:none}}
-/* ROS 2 編 */
+/* ROS2編 */
 #ed{display:flex;gap:0!important;flex:none}#ed a{min-height:44px;display:flex;align-items:center;justify-content:center;padding:0 12px;border:2px solid #6b757b;font-size:14px;font-weight:700}#ed a:first-child{border-radius:6px 0 0 6px;border-right:0}#ed a+a{border-left:0}#ed a:nth-child(2):not(:last-child){border-right:0}#ed a:last-child{border-left:2px solid #6b757b;border-radius:0 6px 6px 0}#ed a[aria-current]{background:#fff;color:#14171a;border-color:#fff;box-shadow:none}
 .term{background:#101315;color:#e8ecee;font:500 14.5px/1.65 ui-monospace,Menlo,Consolas,"M PLUS 1",monospace;padding:12px 14px;border-radius:6px;overflow-x:auto;margin:12px 0;white-space:pre}.term mark{background:var(--yel);color:#14171a;padding:0 3px;border-radius:3px}
 .tbl{overflow-x:auto}.tbl table{border-collapse:collapse;margin:0 0 10px}.tbl th,.tbl td{border-bottom:2px solid var(--line);padding:8px 18px 8px 0;text-align:left}.tbl td{font-weight:700}
