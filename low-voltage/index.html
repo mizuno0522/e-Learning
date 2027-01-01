@@ -1,0 +1,826 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>マンガで学ぶ低圧電気取扱業務特別教育（音声付き）</title>
+<meta name="description" content="低圧電気の危険と安全な作業の基本を、マンガと音声で学ぶ教材。全8章、確認クイズと修了テスト付き。特別教育（学科）の理解を助けるためのものです。">
+<link rel="icon" href="icon.svg"><link rel="canonical" href="https://mizuno0522.github.io/e-Learning/low-voltage/">
+<meta property="og:type" content="website"><meta property="og:title" content="マンガで学ぶ低圧電気取扱業務特別教育（音声付き）"><meta property="og:description" content="低圧電気の危険と安全な作業の基本を、マンガと音声で学ぶ教材。全8章、確認クイズと修了テスト付き。特別教育（学科）の理解を助けるためのものです。"><meta property="og:url" content="https://mizuno0522.github.io/e-Learning/low-voltage/"><meta property="og:image" content="https://mizuno0522.github.io/e-Learning/low-voltage/og.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+/* 漫画原稿の世界：紙・墨・スクリーントーン、警告色の黄と赤。左に章ナビ、右に原稿。 */
+:root{
+  --paper:#fbfaf5;
+  --ink:#151515;
+  --tone:#d8d5ca;
+  --volt:#ffd21f;
+  --danger:#d9311c;
+  --blue:#24508f;
+  --ok:#1f7a4a;
+  --muted:#5d5a52;
+  --display:"Dela Gothic One","Hiragino Kaku Gothic StdN","Yu Gothic",sans-serif;
+  --body:"Zen Kaku Gothic New","Hiragino Kaku Gothic ProN","Yu Gothic","Meiryo",sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);line-height:1.7}
+body{background-image:radial-gradient(rgba(0,0,0,.05) 1px,transparent 1.2px);background-size:6px 6px}
+h1,h2,h3{font-family:var(--display);font-weight:400;text-wrap:balance;line-height:1.3;margin:0}
+button{font-family:inherit}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+
+.app{display:grid;grid-template-columns:250px 1fr;min-height:100%}
+nav.side{position:sticky;top:0;height:100vh;overflow:auto;border-right:3px solid var(--ink);background:var(--paper);padding:18px 14px;display:flex;flex-direction:column;gap:14px}
+.logo{font-family:var(--display);font-size:19px;line-height:1.25}
+.logo small{display:block;font-family:var(--body);font-size:12px;font-weight:700;color:var(--muted);letter-spacing:.05em}
+.bolt{display:inline-block;background:var(--volt);border:2px solid var(--ink);padding:0 6px;transform:skew(-8deg);margin-bottom:4px;font-size:12px}
+.prog{font-size:12px;font-weight:700}
+.bar{height:10px;border:2px solid var(--ink);background:#fff;margin-top:4px}
+.bar i{display:block;height:100%;background:var(--volt);width:0;transition:width .3s}
+.toc{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px}
+.toc a{display:flex;gap:8px;align-items:center;padding:7px 8px;color:var(--ink);text-decoration:none;font-size:14px;font-weight:700;border:2px solid transparent;line-height:1.35}
+.toc a:hover{border-color:var(--ink)}
+.toc a.on{background:var(--ink);color:#fff}
+.toc .no{flex:0 0 26px;height:26px;display:grid;place-items:center;border:2px solid currentColor;font-family:var(--display);font-size:12px}
+.toc .done .no{background:var(--ok);color:#fff;border-color:var(--ok)}
+
+main{padding:28px clamp(16px,4vw,48px) 80px;max-width:1040px;width:100%}
+.chap-head{display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px 18px;margin-bottom:18px;border-bottom:4px solid var(--ink);padding-bottom:12px}
+.chap-head .num{font-family:var(--display);font-size:15px;background:var(--ink);color:var(--volt);padding:2px 10px}
+.chap-head h2{font-size:clamp(24px,3.4vw,34px)}
+.chap-head .src{font-size:12px;color:var(--muted);font-weight:700;width:100%}
+
+/* ===== 漫画パネル ===== */
+.page{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;background:var(--ink);padding:10px;border:3px solid var(--ink)}
+.panel{position:relative;background:#fff;padding:14px;display:flex;flex-direction:column;gap:10px;min-height:250px;overflow:hidden}
+.panel.w{grid-column:span 2}
+.panel.tone{background:#fff radial-gradient(#cfcbbf 1.4px,transparent 1.6px) 0 0/7px 7px}
+.panel.flash{background:#fff repeating-conic-gradient(from 0deg at 50% 70%,#fff 0 4deg,#eee9d6 4deg 8deg)}
+.panel.dark{background:#232323;color:#fff}
+.narr{align-self:flex-start;background:var(--paper);border:2px solid var(--ink);padding:4px 10px;font-size:13px;font-weight:700;color:var(--ink);max-width:90%}
+.bubbles{display:flex;flex-direction:column;gap:10px;z-index:2}
+.bub{position:relative;background:#fff;color:var(--ink);border:2.5px solid var(--ink);border-radius:22px;padding:8px 14px;font-size:15px;font-weight:700;max-width:88%;line-height:1.55}
+.bub.L{align-self:flex-start}
+.bub.R{align-self:flex-end}
+.bub::after{content:"";position:absolute;bottom:-12px;width:16px;height:16px;background:#fff;border-right:2.5px solid var(--ink);border-bottom:2.5px solid var(--ink)}
+.bub.L::after{left:28px;transform:skewX(30deg) rotate(45deg)}
+.bub.R::after{right:28px;transform:skewX(-30deg) rotate(45deg)}
+.bub.shout{border-radius:6px;border-width:3px;background:#fff;font-size:17px}
+.bub .who{display:block;font-size:11px;color:var(--muted);letter-spacing:.06em}
+.bub em{font-style:normal;background:linear-gradient(transparent 55%,var(--volt) 55%)}
+.stage{margin-top:auto;display:flex;justify-content:space-between;align-items:flex-end;gap:8px}
+.stage.one{justify-content:center}
+.chr{width:118px;height:auto;display:block}
+.fx{position:absolute;right:12px;top:8px;font-family:var(--display);font-size:clamp(28px,4vw,42px);color:var(--volt);-webkit-text-stroke:2px var(--ink);paint-order:stroke fill;transform:rotate(-10deg);z-index:3;letter-spacing:-.04em;pointer-events:none}
+.fx.red{color:var(--danger)}
+.fig{background:#fff;border:2px solid var(--ink);padding:10px;color:var(--ink)}
+.fig svg{width:100%;max-width:580px;height:auto;display:block;margin:0 auto}
+.fig h4{margin:0 0 6px;font-size:14px;font-weight:900}
+.fig ul,.fig ol{margin:0;padding-left:1.3em;font-size:14px}
+.fig li{margin:2px 0}
+.fig table{border-collapse:collapse;width:100%;font-size:13.5px}
+.fig td,.fig th{border:1.5px solid var(--ink);padding:5px 7px;text-align:left;vertical-align:top}
+.fig th{background:var(--tone);font-weight:900;white-space:nowrap}
+.tbl{overflow-x:auto}
+
+/* ===== ポイント・クイズ ===== */
+.points{margin-top:22px;border:3px solid var(--ink);background:#fff;box-shadow:6px 6px 0 var(--ink)}
+.points h3{background:var(--volt);border-bottom:3px solid var(--ink);padding:8px 14px;font-size:18px}
+.points ul{margin:0;padding:12px 16px 14px 34px}
+.points li{margin:4px 0;max-width:68ch}
+.points b{background:linear-gradient(transparent 60%,var(--volt) 60%)}
+.quiz{margin-top:26px}
+.quiz>h3{font-size:20px;margin-bottom:10px}
+.quiz>h3 span{font-family:var(--body);font-size:13px;font-weight:700;color:var(--muted);margin-left:8px}
+.q{border:2.5px solid var(--ink);background:#fff;padding:14px 16px;margin-bottom:12px}
+.q p.qt{margin:0 0 10px;font-weight:900;max-width:70ch}
+.q p.qt .qn{font-family:var(--display);font-weight:400;margin-right:6px}
+.opts{display:grid;gap:6px}
+.opt{text-align:left;background:var(--paper);border:2px solid var(--ink);padding:8px 12px;font-size:15px;cursor:pointer;color:var(--ink)}
+.opt:hover:not([disabled]){background:#fff6c7}
+.opt[disabled]{cursor:default}
+.opt.sel{background:#fff1a6;box-shadow:inset 4px 0 0 var(--ink)}
+.opt.right{background:#dff1e5;border-color:var(--ok);box-shadow:inset 6px 0 0 var(--ok)}
+.opt.wrong{background:#fbe1dc;border-color:var(--danger);box-shadow:inset 6px 0 0 var(--danger)}
+.exp{margin-top:10px;font-size:14px;padding:8px 12px;border-left:5px solid var(--ok);background:#f1f8f3}
+.exp.ng{border-color:var(--danger);background:#fdf1ee}
+.exp b{display:block}
+.nav-btns{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;margin-top:28px}
+.btn{display:inline-flex;align-items:center;gap:8px;font-weight:900;font-size:15px;padding:11px 20px;border:3px solid var(--ink);background:#fff;color:var(--ink);cursor:pointer;text-decoration:none;box-shadow:4px 4px 0 var(--ink)}
+.btn:hover{transform:translate(-1px,-1px);box-shadow:5px 5px 0 var(--ink)}
+.btn:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--ink)}
+.btn.pri{background:var(--volt)}
+.btn[disabled]{opacity:.5;cursor:not-allowed;transform:none}
+
+/* ===== 表紙 ===== */
+.cover{display:grid;grid-template-columns:1.25fr 1fr;gap:22px;align-items:stretch}
+.cover-hero{border:3px solid var(--ink);background:var(--ink);color:#fff;padding:24px;position:relative;overflow:hidden}
+.cover-hero::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(-45deg,var(--volt) 0 18px,var(--ink) 18px 36px);height:22px}
+.cover-hero h1{font-size:clamp(28px,4.4vw,44px);margin-top:26px;color:#fff}
+.cover-hero h1 span{color:var(--volt)}
+.cover-hero p{max-width:46ch;margin:12px 0 0;color:#e9e6dc}
+.cover-cast{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+.cast{background:#fff;color:var(--ink);border:2px solid var(--volt);padding:8px;display:flex;gap:8px;align-items:center;flex:1 1 200px}
+.cast .chr{width:72px}
+.cast b{display:block;font-size:15px}
+.cast span{font-size:12.5px;line-height:1.5;display:block}
+.card{border:3px solid var(--ink);background:#fff;padding:16px 18px}
+.card h3{font-size:17px;margin-bottom:8px}
+.card table{border-collapse:collapse;width:100%;font-size:13.5px}
+.card td{border-bottom:1.5px solid var(--tone);padding:5px 4px;vertical-align:top}
+.card td:last-child{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;font-weight:700}
+.note{font-size:12.5px;color:var(--muted);margin:10px 0 0;line-height:1.6}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:22px}
+.step{border:2.5px solid var(--ink);background:#fff;padding:12px 14px}
+.step b{font-family:var(--display);font-weight:400;font-size:22px;color:var(--danger);display:block;line-height:1}
+.step span{font-size:14px;font-weight:700}
+
+/* ===== テスト結果・修了記録 ===== */
+.result{border:3px solid var(--ink);background:#fff;padding:18px;margin-top:18px;box-shadow:6px 6px 0 var(--ink)}
+.score{font-family:var(--display);font-size:46px;line-height:1}
+.score small{font-size:18px}
+.pass{color:var(--ok)}.fail{color:var(--danger)}
+.cert{margin-top:18px;border:6px double var(--ink);padding:22px;background:#fff;text-align:center}
+.cert h3{font-size:24px;margin-bottom:6px}
+.cert .nm{font-size:26px;font-weight:900;border-bottom:2px solid var(--ink);display:inline-block;min-width:240px;padding:0 10px;margin:10px 0}
+.cert p{margin:4px 0}
+.field{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:14px}
+.field label{font-weight:900}
+.field input{font:inherit;padding:8px 10px;border:2.5px solid var(--ink);min-width:220px}
+.copied{font-size:13px;color:var(--ok);font-weight:700}
+
+@media (max-width:860px){
+  .app{grid-template-columns:1fr}
+  nav.side{position:static;height:auto;border-right:0;border-bottom:3px solid var(--ink)}
+  .toc{flex-direction:row;overflow-x:auto;padding-bottom:4px}
+  .toc a{white-space:nowrap}
+  .toc .lbl{display:none}
+  .cover{grid-template-columns:1fr}
+}
+@media (max-width:560px){
+  .page{grid-template-columns:1fr}
+  .panel.w{grid-column:span 1}
+  .chr{width:92px}
+  .steps{grid-template-columns:1fr}
+  .bub{font-size:14px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+@media print{nav.side{display:none}.app{display:block}}
+
+/* ---------- 音声プレーヤー（音声付き版で追加） ---------- */
+main{padding-bottom:170px}
+nav.side{padding-bottom:110px}
+.vbar{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--ink);color:#fff;border-top:4px solid var(--volt)}
+.vbar[hidden]{display:none}
+.vin{max-width:1100px;margin:0 auto;padding:8px 16px 10px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px 16px;align-items:center}
+.vbtns,.vopts{display:flex;gap:6px;align-items:center}
+.vbar button{min-width:44px;height:44px;border:2px solid #fff;background:#2b2b2b;color:#fff;font-weight:900;font-size:14px;padding:0 10px;cursor:pointer}
+.vbar button svg{width:18px;height:18px;fill:currentColor;display:block;margin:auto}
+.vbar #vplay{background:var(--volt);color:var(--ink);border-color:var(--volt);min-width:60px}
+.vbar button[aria-pressed=true]{background:var(--volt);color:var(--ink);border-color:var(--volt)}
+.vbar button[disabled]{opacity:.4;cursor:default}
+.vbar button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.vcap{min-height:48px;display:flex;flex-direction:column;justify-content:center;font-size:14px;line-height:1.5;font-weight:700}
+.vcap b{color:var(--volt);font-size:12px}
+.vcap span{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.vseek{grid-column:1/-1;height:5px;background:#444}.vseek i{display:block;height:100%;width:0;background:var(--volt)}
+.vstart{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;border:3px solid var(--ink);background:#fff6c7;padding:12px 14px;margin:0 0 18px}
+.vstart span{flex:1 1 260px;font-size:14px;font-weight:700}
+.page .bub,.page .narr{cursor:pointer}
+.page .bub.speaking,.page .narr.speaking{background:#fff1a6;box-shadow:0 0 0 4px var(--volt),0 0 0 6px var(--ink);z-index:4}
+.page .bub.speaking::after{background:#fff1a6}
+.chap-head.speaking h2,.points h3.speaking,.points li.speaking,.cover-hero h1.speaking,.q .qt.speaking,.q .opts.speaking,.q .exp.speaking,.step.speaking,.card.speaking{outline:4px solid var(--volt);outline-offset:4px;box-shadow:0 0 0 10px rgba(21,21,21,.9)}
+.points li.speaking{background:#fff1a6;box-shadow:none;outline-offset:1px}
+.cast.speaking{outline:5px solid var(--volt);outline-offset:2px}
+.qv{font-weight:900;font-size:13px;min-height:40px;padding:4px 12px;margin:0 0 18px;border:2px solid var(--ink);background:#fff6c7;color:var(--ink);cursor:pointer}
+.credit{margin-top:26px;border-top:2px solid var(--tone);padding-top:10px}
+.credit a{color:var(--blue)}
+@media (max-width:760px){
+  .vin{grid-template-columns:minmax(0,1fr) auto;gap:6px 8px;padding:6px 10px 8px}
+  .vcap{grid-column:1/-1;grid-row:1;min-height:44px;font-size:13px}.vcap span{-webkit-line-clamp:2}
+  .vseek{grid-row:3}
+}
+@media (max-width:860px){nav.side{padding-bottom:14px}}
+@media print{.vbar,.vstart,.qv{display:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+  <nav class="side" aria-label="章の目次">
+    <div class="logo"><span class="bolt">特別教育 学科</span>マンガで学ぶ<br>低圧電気取扱業務<small>労働安全衛生規則 第36条第4号</small></div>
+    <div class="prog">学習の進み具合 <span id="progTxt">0 / 8 章</span><div class="bar"><i id="progBar"></i></div></div>
+    <ul class="toc" id="toc"></ul>
+  </nav>
+  <main id="main"></main>
+</div>
+
+<script>
+/* ---------- キャラクター（オリジナル）---------- */
+const INK="#151515";
+function chr(who, ex){
+  const s = who==="s";
+  const helm = s ? "#ffffff" : "#ffd21f";
+  const uni  = s ? "#24508f" : "#5b8fd1";
+  let eyes="", brows="", mouth="", extra="";
+  const eyeBig=(x,y)=>`<ellipse cx="${x}" cy="${y}" rx="5.2" ry="7" fill="${INK}"/><circle cx="${x+1.6}" cy="${y-2.6}" r="1.9" fill="#fff"/>`;
+  const eyeSmall=(x,y)=>`<path d="M${x-6} ${y} Q${x} ${y-3} ${x+6} ${y}" stroke="${INK}" stroke-width="3.2" fill="none" stroke-linecap="round"/>`;
+  const eyeShock=(x,y)=>`<circle cx="${x}" cy="${y}" r="7" fill="#fff" stroke="${INK}" stroke-width="2.5"/><circle cx="${x}" cy="${y}" r="1.8" fill="${INK}"/>`;
+  const eyeSmile=(x,y)=>`<path d="M${x-6} ${y+2} Q${x} ${y-6} ${x+6} ${y+2}" stroke="${INK}" stroke-width="3" fill="none" stroke-linecap="round"/>`;
+  const L=48,R=72,Y=68;
+  if(ex==="shock"){
+    eyes=eyeShock(L,Y)+eyeShock(R,Y);
+    brows=`<path d="M40 54 L54 50 M66 50 L80 54" stroke="${INK}" stroke-width="3" stroke-linecap="round"/>`;
+    mouth=`<ellipse cx="60" cy="86" rx="6" ry="7.5" fill="${INK}"/>`;
+    extra=`<path d="M93 60 q5 8 0 12 q-5 -4 0 -12z" fill="#9fd3ff" stroke="${INK}" stroke-width="1.8"/><path d="M98 44 L108 38 M100 52 L112 50 M20 44 L10 38 M18 52 L6 50" stroke="${INK}" stroke-width="2.5" stroke-linecap="round"/>`;
+  }else if(ex==="smile"){
+    eyes=eyeSmile(L,Y)+eyeSmile(R,Y);
+    brows=s?`<path d="M38 55 L56 53 M64 53 L82 55" stroke="${INK}" stroke-width="5" stroke-linecap="round"/>`:`<path d="M42 55 Q48 52 54 55 M66 55 Q72 52 78 55" stroke="${INK}" stroke-width="2.2" fill="none" stroke-linecap="round"/>`;
+    mouth=`<path d="M49 80 Q60 94 71 80 Z" fill="${INK}"/><path d="M53 86 Q60 91 67 86" fill="#e46b5d"/>`;
+    extra=s?"":`<ellipse cx="40" cy="78" rx="5" ry="2.6" fill="#f6a6a0"/><ellipse cx="80" cy="78" rx="5" ry="2.6" fill="#f6a6a0"/>`;
+  }else if(ex==="serious"){
+    eyes=s?`<path d="M42 68 L55 66 M65 66 L78 68" stroke="${INK}" stroke-width="3.5" stroke-linecap="round"/>`:eyeBig(L,Y)+eyeBig(R,Y);
+    brows=`<path d="M38 52 L56 59 M64 59 L82 52" stroke="${INK}" stroke-width="${s?5.5:3}" stroke-linecap="round"/>`;
+    mouth=`<path d="M51 86 L69 86" stroke="${INK}" stroke-width="3" stroke-linecap="round"/>`;
+    extra=s?`<path d="M30 74 l6 4 M32 82 l6 2 M90 74 l-6 4 M88 82 l-6 2" stroke="${INK}" stroke-width="1.6"/>`:"";
+  }else if(ex==="think"){
+    eyes=s?eyeSmall(L,Y)+eyeSmall(R,Y):`<ellipse cx="${L+1}" cy="${Y-1}" rx="4.6" ry="6.4" fill="${INK}"/><ellipse cx="${R+1}" cy="${Y-1}" rx="4.6" ry="6.4" fill="${INK}"/>`;
+    brows=`<path d="M42 54 Q48 50 55 54 M65 52 L78 56" stroke="${INK}" stroke-width="${s?4.5:2.2}" fill="none" stroke-linecap="round"/>`;
+    mouth=`<path d="M54 87 Q60 84 66 87" stroke="${INK}" stroke-width="2.6" fill="none" stroke-linecap="round"/>`;
+    extra=`<text x="94" y="40" font-family="Dela Gothic One,sans-serif" font-size="22" fill="${INK}">?</text>`;
+  }else{ // normal
+    eyes=s?eyeSmall(L,Y)+eyeSmall(R,Y):eyeBig(L,Y)+eyeBig(R,Y);
+    brows=s?`<path d="M38 55 L56 54 M64 54 L82 55" stroke="${INK}" stroke-width="5" stroke-linecap="round"/>`:`<path d="M42 54 Q48 51 54 54 M66 54 Q72 51 78 54" stroke="${INK}" stroke-width="2.2" fill="none" stroke-linecap="round"/>`;
+    mouth=`<path d="M52 84 Q60 89 68 84" stroke="${INK}" stroke-width="2.8" fill="none" stroke-linecap="round"/>`;
+  }
+  const hair = s ? `<path d="M50 92 Q60 97 70 92" stroke="${INK}" stroke-width="1.4" fill="none" stroke-dasharray="1.5 2.5"/>`
+                 : `<path d="M27 54 Q24 80 33 92 L38 70 Z M93 54 Q96 80 87 92 L82 70 Z" fill="${INK}"/>`;
+  const mark = s ? `<rect x="54" y="25" width="12" height="4" fill="#1f7a4a"/><rect x="58" y="21" width="4" height="12" fill="#1f7a4a"/>`
+                 : `<path d="M62 20 L55 32 L61 32 L57 42 L67 28 L61 28 Z" fill="${INK}"/>`;
+  const stache = s && ex!=="shock" ? `<path d="M50 79 Q55 75 60 78 Q65 75 70 79" stroke="${INK}" stroke-width="3" fill="none" stroke-linecap="round"/>` : "";
+  return `<svg class="chr" viewBox="0 0 120 135" role="img" aria-label="${s?"雷堂先輩":"ひかり"}">
+  <path d="M14 135 Q18 102 60 100 Q102 102 106 135Z" fill="${uni}" stroke="${INK}" stroke-width="3"/>
+  <path d="M46 101 L60 116 L74 101" fill="#fff" stroke="${INK}" stroke-width="2.5"/>
+  ${s?`<rect x="74" y="112" width="18" height="10" fill="#fff" stroke="${INK}" stroke-width="2"/>`:`<rect x="72" y="111" width="20" height="11" fill="#ffd21f" stroke="${INK}" stroke-width="2"/><text x="82" y="120" text-anchor="middle" font-size="8" font-weight="900" fill="${INK}">新人</text>`}
+  <circle cx="27" cy="71" r="6" fill="#fff" stroke="${INK}" stroke-width="2.5"/><circle cx="93" cy="71" r="6" fill="#fff" stroke="${INK}" stroke-width="2.5"/>
+  <ellipse cx="60" cy="68" rx="33" ry="34" fill="#fff" stroke="${INK}" stroke-width="3"/>
+  ${hair}
+  <path d="M25 52 Q25 14 60 14 Q95 14 95 52 Z" fill="${helm}" stroke="${INK}" stroke-width="3"/>
+  <path d="M17 52 L103 52" stroke="${INK}" stroke-width="6" stroke-linecap="round"/>
+  ${mark}${brows}${eyes}${stache}${mouth}${extra}
+  </svg>`;
+}
+
+/* ---------- 図版 ---------- */
+const FIG = {
+voltage:`<h4>電圧の区分</h4><svg viewBox="0 0 420 150" role="img" aria-label="電圧区分の図">
+<rect x="10" y="20" width="130" height="64" fill="#ffd21f" stroke="${INK}" stroke-width="2.5"/>
+<rect x="140" y="20" width="150" height="64" fill="#f3b33d" stroke="${INK}" stroke-width="2.5"/>
+<rect x="290" y="20" width="120" height="64" fill="#d9311c" stroke="${INK}" stroke-width="2.5"/>
+<text x="75" y="48" text-anchor="middle" font-size="18" font-weight="900">低圧</text>
+<text x="75" y="70" text-anchor="middle" font-size="12" font-weight="700">今回の対象</text>
+<text x="215" y="56" text-anchor="middle" font-size="18" font-weight="900">高圧</text>
+<text x="350" y="56" text-anchor="middle" font-size="18" font-weight="900" fill="#fff">特別高圧</text>
+<text x="10" y="106" font-size="12.5" font-weight="700">交流 600V以下</text>
+<text x="10" y="124" font-size="12.5" font-weight="700">直流 750V以下</text>
+<text x="146" y="106" font-size="12.5" font-weight="700">交流 600V超〜7,000V</text>
+<text x="146" y="124" font-size="12.5" font-weight="700">直流 750V超〜7,000V</text>
+<text x="296" y="106" font-size="12.5" font-weight="700">7,000V を</text>
+<text x="296" y="124" font-size="12.5" font-weight="700">超えるもの</text>
+</svg>`,
+law:`<h4>労働安全衛生法 第59条</h4><ul>
+<li>①雇入れ時、②作業内容の変更時：安全衛生教育</li>
+<li>③<b>危険・有害な業務</b>につかせるとき：<b>特別教育</b>が事業者の義務</li></ul>`,
+target:`<h4>対象になる業務（規則 第36条第4号）</h4><ul>
+<li>低圧の<b>充電電路の敷設・修理</b></li>
+<li>配電盤室・変電室など区画された場所の、<b>充電部分が露出している開閉器の操作</b></li></ul>
+<p style="margin:6px 0 0;font-size:13px">除外：対地電圧50V以下のもの、電信用・電話用など感電の危害のおそれがないもの</p>`,
+factors:`<h4>電撃（感電）の4つの危険因子</h4><svg viewBox="0 0 420 120" role="img" aria-label="4つの危険因子">
+${[["①","電流の大きさ"],["②","通電時間"],["③","通電経路"],["④","電流の種類"]].map((t,i)=>`<g transform="translate(${8+i*103},10)"><rect width="96" height="96" fill="${i===0?"#ffd21f":"#fff"}" stroke="${INK}" stroke-width="2.5"/><text x="48" y="38" text-anchor="middle" font-family="Dela Gothic One,sans-serif" font-size="24">${t[0]}</text><text x="48" y="70" text-anchor="middle" font-size="13" font-weight="900">${t[1]}</text></g>`).join("")}
+</svg><p style="margin:4px 0 0;font-size:13px">大きな電流が、重要な部分を、長く流れるほど危険。電圧の大小とは直接関係しない。</p>`,
+ladder:`<h4>電流の大きさと人体反応</h4><svg viewBox="0 0 420 170" role="img" aria-label="電流と人体反応">
+<defs><linearGradient id="gd" x1="0" x2="1"><stop offset="0" stop-color="#fff6c7"/><stop offset=".5" stop-color="#ffd21f"/><stop offset="1" stop-color="#d9311c"/></linearGradient></defs>
+<rect x="10" y="70" width="400" height="26" fill="url(#gd)" stroke="${INK}" stroke-width="2.5"/>
+<g font-size="12.5" font-weight="900">
+<line x1="40" y1="60" x2="40" y2="100" stroke="${INK}" stroke-width="2"/><text x="40" y="52" text-anchor="middle">0.5mA</text><text x="40" y="118" text-anchor="middle">感知電流</text><text x="40" y="134" text-anchor="middle" font-weight="700" font-size="11">ピリッと感じる</text>
+<line x1="150" y1="60" x2="150" y2="100" stroke="${INK}" stroke-width="2"/><text x="150" y="52" text-anchor="middle">5mA（成人男子10mA）</text><text x="150" y="118" text-anchor="middle">離脱電流</text><text x="150" y="134" text-anchor="middle" font-weight="700" font-size="11">自力で離せる限界</text>
+<line x1="330" y1="60" x2="330" y2="100" stroke="${INK}" stroke-width="2"/><text x="330" y="52" text-anchor="middle">40〜500mA</text><text x="330" y="118" text-anchor="middle">心室細動電流</text><text x="330" y="134" text-anchor="middle" font-weight="700" font-size="11">死に至る（時間で変わる）</text>
+</g><text x="210" y="162" text-anchor="middle" font-size="11" fill="#5d5a52">※目盛りは等間隔ではありません</text></svg>`,
+vf:`<h4>心室細動が起きる電流（通電時間別）</h4><svg viewBox="0 0 420 175" role="img" aria-label="心室細動電流のグラフ">
+<g stroke="#d8d5ca" stroke-width="1"><line x1="80" y1="20" x2="80" y2="140"/><line x1="145" y1="20" x2="145" y2="140"/><line x1="210" y1="20" x2="210" y2="140"/><line x1="275" y1="20" x2="275" y2="140"/><line x1="340" y1="20" x2="340" y2="140"/></g>
+${[["10ms",500],["500ms",100],["1秒",50],["10秒",40]].map((d,i)=>{const w=d[1]/500*260;return `<text x="72" y="${42+i*28}" text-anchor="end" font-size="13" font-weight="900">${d[0]}</text><rect x="80" y="${28+i*28}" width="${w}" height="20" fill="${i>=2?"#d9311c":"#ffd21f"}" stroke="${INK}" stroke-width="2"/><text x="${86+w}" y="${43+i*28}" font-size="13" font-weight="900">${d[1]}mA</text>`}).join("")}
+<line x1="80" y1="140" x2="340" y2="140" stroke="${INK}" stroke-width="2"/>
+<g font-size="11" fill="#5d5a52" text-anchor="middle"><text x="80" y="156">0</text><text x="145" y="156">125</text><text x="210" y="156">250</text><text x="275" y="156">375</text><text x="340" y="156">500mA</text></g>
+<text x="80" y="172" font-size="11" fill="#5d5a52">通電時間が長いほど、小さな電流で心室細動が起きる</text></svg>`,
+ohm:`<h4>計算してみよう（オームの法則 I = V ÷ R）</h4>
+<svg viewBox="0 0 420 128" role="img" aria-label="100Vで200mAの計算">
+<rect x="10" y="22" width="110" height="56" fill="#fff" stroke="${INK}" stroke-width="2.5"/><text x="65" y="47" text-anchor="middle" font-size="22" font-family="Dela Gothic One,sans-serif">100V</text><text x="65" y="68" text-anchor="middle" font-size="11" font-weight="700">コンセント</text>
+<text x="135" y="58" font-size="26" font-weight="900">÷</text>
+<rect x="160" y="22" width="110" height="56" fill="#fff" stroke="${INK}" stroke-width="2.5"/><text x="215" y="47" text-anchor="middle" font-size="22" font-family="Dela Gothic One,sans-serif">500Ω</text><text x="215" y="68" text-anchor="middle" font-size="11" font-weight="700">人体内部（手〜足）</text>
+<text x="285" y="58" font-size="26" font-weight="900">=</text>
+<rect x="306" y="22" width="106" height="56" fill="#d9311c" stroke="${INK}" stroke-width="2.5"/><text x="359" y="56" text-anchor="middle" font-size="24" font-family="Dela Gothic One,sans-serif" fill="#fff">200mA</text>
+<text x="10" y="100" font-size="11.5" fill="#5d5a52">皮膚の抵抗がほとんど無い（濡れている等）最悪の場合の目安。</text><text x="10" y="118" font-size="11.5" fill="#5d5a52">1秒の心室細動電流50mAの4倍にあたる。</text></svg>`,
+short:`<h4>短絡（ショート）</h4><svg viewBox="0 0 420 150" role="img" aria-label="短絡の回路図">
+<circle cx="60" cy="75" r="26" fill="#fff" stroke="${INK}" stroke-width="2.5"/><path d="M44 75 q8 -14 16 0 t16 0" fill="none" stroke="${INK}" stroke-width="2.5"/>
+<path d="M60 49 V22 H360 V60 M60 101 V128 H360 V90" fill="none" stroke="${INK}" stroke-width="3"/>
+<rect x="340" y="60" width="40" height="30" fill="#fff" stroke="${INK}" stroke-width="2.5"/><text x="360" y="80" text-anchor="middle" font-size="11" font-weight="900">負荷</text>
+<circle cx="230" cy="22" r="5" fill="${INK}"/><circle cx="230" cy="128" r="5" fill="${INK}"/><text x="240" y="16" font-size="14" font-weight="900">a</text><text x="240" y="146" font-size="14" font-weight="900">b</text>
+<path d="M230 22 L222 60 L238 72 L222 90 L230 128" stroke="#d9311c" stroke-width="5" fill="none" stroke-linejoin="round"/>
+<path d="M120 40 L180 40" stroke="#d9311c" stroke-width="4" marker-end="url(#ar)"/><defs><marker id="ar" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8Z" fill="#d9311c"/></marker></defs>
+<text x="120" y="62" font-size="13" font-weight="900" fill="#d9311c">短絡電流 I</text><text x="120" y="80" font-size="12" font-weight="700">数千〜数万A</text>
+<text x="214" y="112" text-anchor="end" font-size="12" font-weight="900">a-b間が</text><text x="214" y="127" text-anchor="end" font-size="12" font-weight="900">抵抗ほぼゼロで接触</text></svg>`,
+leak:`<h4>漏電と接地のしくみ</h4><svg viewBox="0 0 420 200" role="img" aria-label="漏電と接地の図">
+<rect x="10" y="30" width="70" height="80" fill="#fff" stroke="${INK}" stroke-width="2.5"/><text x="45" y="65" text-anchor="middle" font-size="12" font-weight="900">変圧器</text><text x="45" y="82" text-anchor="middle" font-size="11" font-weight="700">（低圧側）</text>
+<path d="M80 50 H250 M80 90 H250" stroke="${INK}" stroke-width="3"/>
+<path d="M45 110 V160" stroke="${INK}" stroke-width="3"/><path d="M33 160 H57 M37 166 H53 M41 172 H49" stroke="${INK}" stroke-width="2.5"/><text x="62" y="152" font-size="11" font-weight="900">B種接地（系統接地）</text>
+<rect x="250" y="34" width="80" height="72" rx="6" fill="#d8d5ca" stroke="${INK}" stroke-width="2.5"/><text x="290" y="64" text-anchor="middle" font-size="12" font-weight="900">電動機</text><text x="290" y="82" text-anchor="middle" font-size="11" font-weight="700">金属ケース</text>
+<path d="M262 50 l8 6 l-6 4 l10 6" stroke="#d9311c" stroke-width="3" fill="none"/><text x="236" y="28" font-size="11" font-weight="900" fill="#d9311c">絶縁劣化→ケースに電圧</text>
+<path d="M300 106 V160" stroke="#1f7a4a" stroke-width="3" stroke-dasharray="0"/><path d="M288 160 H312 M292 166 H308 M296 172 H304" stroke="#1f7a4a" stroke-width="2.5"/><text x="292" y="124" text-anchor="end" font-size="11" font-weight="900" fill="#1f7a4a">保護接地（D種など）で</text><text x="292" y="140" text-anchor="end" font-size="11" font-weight="900" fill="#1f7a4a">大地へ逃がす</text>
+<circle cx="372" cy="70" r="11" fill="#fff" stroke="${INK}" stroke-width="2.5"/><path d="M372 81 V130 M372 130 L360 160 M372 130 L384 160 M372 96 L330 80" stroke="${INK}" stroke-width="3" fill="none"/>
+<path d="M374 100 V150" stroke="#d9311c" stroke-width="2.5" stroke-dasharray="4 3"/><text x="384" y="120" font-size="10.5" font-weight="900" fill="#d9311c">人体</text><text x="384" y="134" font-size="10.5" font-weight="900" fill="#d9311c">を通る</text>
+<path d="M10 176 H410" stroke="${INK}" stroke-width="2" stroke-dasharray="6 4"/><text x="120" y="196" font-size="11" fill="#5d5a52">大地（漏れ電流・地絡電流が流れる）</text></svg>`,
+leakfix:`<h4>漏電による感電を防ぐ5つの対策</h4><ol>
+<li>漏電遮断器の設置</li><li>保護接地（アース）</li><li>非接地電路の採用</li><li>二重絶縁構造の器具を使う</li><li>低電圧電源の採用（DC24V、42Vなど）</li></ol>`,
+ground:`<h4>接地工事の種類（電気設備技術基準の解釈）</h4><div class="tbl"><table>
+<tr><th>B種</th><td>系統接地：変圧器の低圧側（中性点など）を接地</td></tr>
+<tr><th>A・C・D種</th><td>機器接地：機器の金属ケース等を接地。種類ごとに設置箇所・接地抵抗値・接地線が決まっている</td></tr></table></div>`,
+insul:`<h4>導体と絶縁体</h4><div class="tbl"><table>
+<tr><th>良導体</th><td>銅、アルミニウム、鉄</td></tr>
+<tr><th>絶縁体</th><td>空気、磁器、ゴム、ビニル</td></tr>
+<tr><th>半導体</th><td>シリコン、セレン、ゲルマニウム</td></tr>
+<tr><th>絶縁抵抗</th><td>電気を通すまいとする程度。単位は <b>MΩ（メガオーム＝10⁶Ω）</b></td></tr></table></div>`,
+dist:`<h4>電気が工場に届くまで</h4><svg viewBox="0 0 420 110" role="img" aria-label="配電の流れ">
+${[["発電所",""],["送電線・変電所",""],["高圧 6,600V",""],["工場 低圧","200V・100V"]].map((t,i)=>`<g transform="translate(${6+i*104},20)"><rect width="92" height="54" fill="${i===3?"#ffd21f":"#fff"}" stroke="${INK}" stroke-width="2.5"/><text x="46" y="${t[1]?24:32}" text-anchor="middle" font-size="12" font-weight="900">${t[0]}</text>${t[1]?`<text x="46" y="42" text-anchor="middle" font-size="11" font-weight="700">${t[1]}</text>`:""}</g>${i<3?`<path d="M${100+i*104} 47 h8" stroke="${INK}" stroke-width="3"/>`:""}`).join("")}
+<text x="6" y="100" font-size="11.5" font-weight="700">工場内の使用電圧の例：3相220V、単相3線式100V/200V、3相440V</text></svg>`,
+wiring:`<h4>配線のルール</h4><ul>
+<li>移動電線は<b>キャブタイヤケーブル</b>（耐摩耗・耐衝撃・耐屈曲・耐水）</li>
+<li><b>裸電線は使用禁止</b></li>
+<li>被覆の損傷・絶縁抵抗の低下に注意。電線には<b>許容電流</b>がある</li>
+<li>絶縁電線どうしの接続：絶縁被覆と同等以上になるよう<b>絶縁テープ</b>で被覆</li>
+<li>ケーブルどうしの接続：<b>ケーブルコネクタ・接続箱</b>を使う</li>
+<li>通路や重量物を扱う床：<b>鉄板をかぶせる</b>などして保護</li></ul>`,
+devices:`<h4>配線器具</h4><div class="tbl"><table>
+<tr><th>開閉器</th><td>充電部が露出したものは使わない。カバー付きナイフスイッチ、配線用遮断器、箱開閉器、電磁開閉器を使う</td></tr>
+<tr><th>ヒューズ</th><td>短絡時に瞬時に遮断し、機器や配線を守る</td></tr>
+<tr><th>コンセント等</th><td>コンセント・プラグ、ケーブルコネクタ、テーブルタップ</td></tr>
+<tr><th>端子接続</th><td>座金・スプリングワッシャーでゆるみ防止。素線をはねさせない。被覆を剥き過ぎて心線を露出させない</td></tr></table></div>`,
+weld:`<h4>交流アーク溶接機</h4><ul>
+<li>一次側（入力）：<b>200V</b></li>
+<li>二次側の無負荷電圧：最高 <b>85〜95V</b></li></ul>
+<h4 style="margin-top:8px">点検ポイント</h4><ul>
+<li>溶接棒ホルダーのスパッタ付着・絶縁カバーの割れ</li>
+<li>自動電撃防止装置の設置と保守点検</li>
+<li>アークによる絶縁部の損傷</li></ul>`,
+tools:`<h4>移動式・可搬式の電動機器（ドリル、グラインダ等）の漏電対策</h4><ul>
+<li>漏電遮断器の設置</li><li>二重絶縁電気機器の使用</li><li>アース付きコンセント等で確実に接地</li><li>電線・接続部の絶縁抵抗の測定、点検、補修</li></ul>`,
+lamp:`<h4>ハンドランプ（100Vが多い）</h4><ul>
+<li><b>口金が露出しない</b>構造のものを使う</li>
+<li>口金側への電線は<b>接地側電線</b>にする</li>
+<li>電球破損に備え、丈夫で目の細かい<b>ガード</b>を付ける</li></ul>`,
+inspect:`<h4>点検に備えておきたい測定器</h4><div class="tbl"><table>
+<tr><th>絶縁抵抗計</th><td>メガー。絶縁の良否</td></tr>
+<tr><th>クランプ式電流計</th><td>電線を挟んで電流測定</td></tr>
+<tr><th>接地抵抗計</th><td>接地の良否</td></tr>
+<tr><th>表面温度計</th><td>接続部の過熱</td></tr>
+<tr><th>回路計</th><td>テスター</td></tr>
+<tr><th>低圧検電器</th><td>停電の確認</td></tr></table></div>`,
+prevent:`<h4>予防保全：過去の災害から明らかにすること</h4><ol>
+<li>災害の原因となった設備は何か</li><li>どんな物的・人的状態から災害になったか</li><li>災害頻度の高い設備は何か</li><li>災害に至らないための技術的対策は何か</li></ol>`,
+ppe:`<h4>絶縁用保護具（身体に着ける）</h4><div class="tbl"><table>
+<tr><th>電気用ゴム手袋</th><td>高圧用と低圧用がある。使用前に、ひび・割れ・破れを目視確認、内側と外側の乾燥を手で確認</td></tr>
+<tr><th>電気用保護帽</th><td>感電と落下物から頭部を守る</td></tr>
+<tr><th>絶縁衣・電気用長靴</th><td><b>低圧用は無い</b>。必要に応じて高圧用を着用</td></tr></table></div>`,
+guards:`<h4>似た名前に注意</h4><div class="tbl"><table>
+<tr><th>絶縁用防具</th><td>活線作業・活線近接作業で、作業者が<b>扱っていない周囲の充電電路</b>に装着</td></tr>
+<tr><th>活線作業用器具</th><td>持ち手が絶縁材料の棒状工具。先端のアタッチメントでボルト締め等を行う</td></tr>
+<tr><th>絶縁用防護具</th><td>架空電線などの近くで、足場の組立・解体やくい打機・移動式クレーン作業をするとき充電電路に装着</td></tr></table></div>`,
+detector:`<h4>検電は「全部の線」で</h4><svg viewBox="0 0 420 168" role="img" aria-label="検電の注意">
+<rect x="10" y="20" width="80" height="100" fill="#fff" stroke="${INK}" stroke-width="2.5"/><text x="50" y="66" text-anchor="middle" font-size="12" font-weight="900">変圧器</text>
+<path d="M90 45 H330 M90 95 H330" stroke="${INK}" stroke-width="3"/>
+<path d="M50 120 V140 M38 140 H62" stroke="${INK}" stroke-width="2.5"/>
+<path d="M90 95 Q70 110 50 120" stroke="${INK}" stroke-width="2" fill="none"/>
+<text x="340" y="50" font-size="13" font-weight="900" fill="#d9311c">電圧線 → 検電器が反応</text>
+<text x="340" y="100" font-size="13" font-weight="900">接地側 → 0V</text>
+<rect x="250" y="20" width="16" height="22" fill="#ffd21f" stroke="${INK}" stroke-width="2"/><path d="M258 42 V45" stroke="${INK}" stroke-width="2"/>
+<rect x="250" y="70" width="16" height="22" fill="#fff" stroke="${INK}" stroke-width="2"/><path d="M258 92 V95" stroke="${INK}" stroke-width="2"/>
+<text x="110" y="140" font-size="11.5" font-weight="700">一線が接地されているので、1本だけ測って</text><text x="110" y="158" font-size="11.5" font-weight="700">「0V＝停電」と判断すると誤る</text></svg>`,
+manage:`<h4>保護具・検電器の管理</h4><ul>
+<li>ゴム製の保護具・防具は<b>オゾン・熱・油</b>で劣化する → 使用開始時に損傷を点検、<b>定期的に絶縁性能を電気的に検査</b></li>
+<li>検電器は放電管・電池の不良で検電不能になる → <b>使用前に性能を確認</b></li>
+<li>検電器の外筒が濡れている・ほこりが付いていると表面抵抗が下がり危険 → よく清掃</li>
+<li>その他の用具：短絡接地器具、墜落制止用器具（<b>フルハーネス型が原則</b>）</li></ul>`,
+cpr:`<h4>一次救命処置の流れ</h4><svg viewBox="0 0 420 200" role="img" aria-label="心肺蘇生の流れ">
+${[["1","意識（反応）を確認"],["2","助けを呼ぶ：119番・AED手配"],["3","気道確保・呼吸の確認"],["4","胸骨圧迫30回＋人工呼吸2回をくり返す"],["5","AEDが届いたら装着"]].map((t,i)=>`<g transform="translate(10,${6+i*38})"><rect width="30" height="30" fill="${i===3?"#d9311c":INK}"/><text x="15" y="21" text-anchor="middle" font-family="Dela Gothic One,sans-serif" font-size="16" fill="#fff">${t[0]}</text><rect x="36" width="364" height="30" fill="${i===3?"#ffd21f":"#fff"}" stroke="${INK}" stroke-width="2"/><text x="46" y="20" font-size="13.5" font-weight="900">${t[1]}</text></g>`).join("")}
+</svg>`,
+aed:`<h4>AEDの判定のあと</h4><div class="tbl"><table>
+<tr><th>ショック必要あり</th><td>電気ショック1回 → すぐ胸骨圧迫と人工呼吸を再開</td></tr>
+<tr><th>ショック不要</th><td>すぐ胸骨圧迫と人工呼吸を再開</td></tr></table></div>
+<p style="margin:6px 0 0;font-size:13px">意識が回復するか、救急車が到着するまで続ける。</p>`,
+laws1:`<h4>労働安全衛生規則 第5章「電気による危険の防止」（抜粋）</h4><div class="tbl"><table>
+<tr><th>第330条</th><td>手持ち型電灯等にガードを付ける</td></tr>
+<tr><th>第331条</th><td>溶接棒ホルダーはJIS規格に合ったものを使う</td></tr>
+<tr><th>第332条</th><td>導電体に囲まれた狭い場所や導電性の高い接地物に触れるおそれのある場所での交流アーク溶接等には<b>自動電撃防止装置</b></td></tr>
+<tr><th>第333条</th><td>対地電圧150V超の移動式・可搬式電動機器、または水などで湿った場所・鉄板上・鉄骨上・定盤上など導電性の高い場所で使う移動式・可搬式電動機器には<b>感電防止用漏電しゃ断装置</b></td></tr>
+<tr><th>第335条</th><td>操作部分には感電や誤操作を防ぐ<b>照度</b>を保つ</td></tr>
+<tr><th>第338条</th><td>仮設の配線・移動電線を<b>通路面で使わない</b>（被覆損傷のおそれがない状態なら可）</td></tr></table></div>`,
+laws2:`<h4>作業と保護具に関する条文（抜粋）</h4><div class="tbl"><table>
+<tr><th>第339条</th><td>停電作業：開路した開閉器に<b>施錠・通電禁止の表示・監視人</b>。ケーブルやコンデンサ等の<b>残留電荷は確実に放電</b></td></tr>
+<tr><th>第346条</th><td>低圧活線作業：<b>絶縁用保護具の着用</b>または<b>活線作業用器具の使用</b>。命じられた労働者も着用・使用の義務</td></tr>
+<tr><th>第347条</th><td>低圧活線近接作業：充電電路に<b>絶縁用防具を装着</b>（保護具を着けた部分以外が触れるおそれがなければ不要）</td></tr>
+<tr><th>第348条</th><td>使用目的に適応する種別・材質・寸法のものを使う</td></tr>
+<tr><th>第351条</th><td>絶縁用保護具等は<b>6か月以内ごとに1回</b>、絶縁性の定期自主検査。記録を<b>3年間保存</b></td></tr>
+<tr><th>第352条</th><td>その日の使用開始前に点検し、異常があれば直ちに補修・交換</td></tr></table></div>`
+};
+
+/* ---------- 章データ ---------- */
+// panel: {w:幅広, t:"tone|flash|dark", n:ナレーション, b:[[話者,セリフ,"shout"]], c:[[話者,表情]], fx, fxr(赤), fig}
+const CH = [
+{id:"intro", t:"なぜ特別教育を受けるのか", src:"労働安全衛生法 第59条／労働安全衛生規則 第36条",
+ panels:[
+  {w:1, t:"tone", n:"とある工場、設備保全課の朝――", b:[["k","今日から配属になりました、ひかりです！よろしくお願いします！"],["s","雷堂だ。まずは分電盤まわりの仕事を覚えてもらう。……が、その前に<em>特別教育</em>だな"]], c:[["k","smile"],["s","normal"]]},
+  {b:[["k","特別教育？　コンセントの電気なんて、家で毎日使ってますよ？"]], c:[["k","think"]]},
+  {t:"dark", fx:"ゴゴゴ", b:[["s","その<em>毎日の電気</em>で、人は亡くなるんだ","shout"]], c:[["s","serious"]]},
+  {fig:"law", b:[["s","危ない仕事をさせる前には、会社が教育をする。法律で決まっているんだ"]], c:[["s","normal"]]},
+  {fig:"target", b:[["k","配電盤室の開閉器の操作も入るんですね"],["s","対地電圧50Vを超える蓄電池を積んだ<em>EVなどの整備</em>は、別の特別教育（第36条第4号の2）だぞ"]]}
+ ],
+ points:["事業者は、危険・有害な業務につかせるとき<b>特別教育</b>を行う義務がある（安衛法 第59条第3項）","対象：低圧の<b>充電電路の敷設・修理</b>、区画された場所での<b>充電部露出の開閉器の操作</b>","対地電圧50V以下や電信・電話用など、感電の危害のおそれがないものは除外","対地電圧50V超の蓄電池を内蔵する自動車の整備は、別区分（第36条第4号の2）"],
+ quiz:[0,1]},
+{id:"danger", t:"低圧電気の危険性", src:"第1編 第1章 低圧電気の危険性",
+ panels:[
+  {w:1, fig:"voltage", b:[["s","まず電圧の区分だ。わしらが扱うのは<em>低圧</em>"],["k","交流600V以下、直流750V以下……っと"]]},
+  {t:"flash", fx:"ビリッ!!", n:"感電災害は、ほかの労働災害に比べて死亡につながりやすい", b:[["k","でも低圧なら、ちょっとビリッとするくらいじゃ……"]], c:[["k","shock"]]},
+  {b:[["s","甘い！ 危険を決めるのは電圧より<em>電流</em>だ","shout"]], c:[["s","serious"]]},
+  {w:1, fig:"factors", b:[["s","大きな電流が、心臓のような重要な場所を、長く流れるほど危ない"]]},
+  {w:1, fig:"ladder", b:[["k","0.5mAで感じて、5mAを超えると手が離せなくなる……"],["s","成人男子でも10mAが限界。つかんだ電線を<em>自分では離せなくなる</em>んだ"]]},
+  {w:1, fig:"vf", b:[["s","<em>心室細動</em>は、一度起きると電源から引き離しても治まらない。死に至る状態だ"],["k","1秒なら50mAで……！"]], c:[["k","shock"],["s","serious"]]},
+  {w:1, fig:"ohm", fx:"!!", fxr:true, b:[["s","人体内部の抵抗は、手から足までおよそ<em>500Ω</em>。皮膚の抵抗は濡れ具合や電圧で変わるし、1,000V以上では皮膚が破れて内部抵抗だけになる"],["k","100Vでも、条件しだいで心室細動の電流を軽く超えちゃう……"]]},
+  {n:"感電のほかにも", b:[["s","<em>アークやスパーク</em>の数千度の熱による火傷、電流が体の中を流れるときの<em>ジュール熱</em>による火傷もある"]], c:[["s","normal"]]},
+  {b:[["k","じゃあ電圧を低くすれば安全なんですか？"],["s","回路の抵抗が同じなら、電圧が低いほど電流は小さくなる。だから危険な場所では<em>低電圧の電源</em>を使うんだ"]], c:[["k","think"],["s","smile"]]}
+ ],
+ points:["低圧：<b>交流600V以下・直流750V以下</b>。高圧：〜7,000V。特別高圧：7,000V超","感電の危険因子：<b>電流の大きさ・通電時間・通電経路・電流の種類</b>。電圧の大小とは直接関係しない","感知電流 <b>0.5mA</b>／離脱電流 <b>5mA（成人男子10mA）</b>","心室細動電流：10ms→500mA、500ms→100mA、<b>1秒→50mA</b>、10秒→40mA","人体内部抵抗は手〜足で<b>約500Ω</b>。1,000V以上で皮膚が破壊される","電気火傷：アーク・スパークの高熱による熱傷と、ジュール熱によるもの"],
+ quiz:[2,3,4,5,6]},
+{id:"short", t:"短絡・漏電・接地・絶縁", src:"第1編 第2〜5章",
+ panels:[
+  {w:1, fig:"short", fx:"バチッ!", b:[["s","故障や取扱いミスで、線と線が抵抗ほぼゼロで触れる。これが<em>短絡</em>だ"]]},
+  {t:"tone", b:[["k","数万Aって……どうなっちゃうんですか？"],["s","電線が溶ける、被覆が燃える、油入りの遮断器が<em>爆発</em>することもある。激しいアークで火傷もするぞ"]], c:[["k","shock"],["s","serious"]]},
+  {b:[["k","「漏電」はショートとは違うんですか？"],["s","絶縁が傷んだり古くなったりして、電流が本来の回路から外れて<em>大地へ流れる</em>のが漏電だ"]], c:[["k","think"],["s","normal"]]},
+  {w:1, fig:"leak", b:[["s","低圧の電路は変圧器の低圧側が<em>B種接地</em>されている。だから漏電した機械の金属ケースに触れると、体を通って大地に電流が流れる"],["k","それを防ぐのが<em>接地（アース）</em>なんですね！"]]},
+  {fig:"ground", b:[["s","ケースを導線で大地につなげば、漏れ電流は大地へ流れ、ケースの対地電圧も抑えられる"]]},
+  {fig:"leakfix", b:[["k","漏電対策は5つ、と"]], c:[["k","smile"]]},
+  {w:1, fig:"insul", b:[["s","電気を回路の外へ漏らさないのが<em>電気絶縁</em>だ。絶縁抵抗が下がると、地絡や短絡、感電や火災の原因になる"]]}
+ ],
+ points:["<b>短絡</b>：線間が抵抗ほぼゼロで接触。数千〜数万Aの短絡電流 → 電線の溶断、被覆の焼損、遮断器の爆発、アークによる火傷","<b>漏電</b>：絶縁劣化で電流が大地へ流れる（漏れ電流・地絡電流）。触れると人体を通って流れる","漏電対策：<b>漏電遮断器・保護接地・非接地電路・二重絶縁・低電圧電源</b>","<b>B種接地</b>＝系統接地（変圧器低圧側）、<b>A・C・D種</b>＝機器接地","絶縁抵抗の単位は <b>MΩ（メガオーム）</b>"],
+ quiz:[7,8,9]},
+{id:"equip", t:"低圧の電気設備", src:"第2編 第1〜3章 配電設備・変電設備・配線",
+ panels:[
+  {w:1, fig:"dist", b:[["s","電気は発電所から高圧で届き、工場で200Vや100Vに下げて使う"]]},
+  {t:"dark", fx:"注水禁止", fxr:true, n:"変電設備", b:[["s","変電設備には<em>勝手に立ち入るな</em>。そして<em>水をかけるな</em>","shout"],["k","火事でも水はダメ……覚えました！"]], c:[["k","shock"],["s","serious"]]},
+  {w:1, fig:"wiring", b:[["k","通路を横切る延長コード、よく見かけます……"],["s","車や台車に踏まれて被覆が傷む。<em>鉄板をかぶせる</em>などして守るんだ"]]},
+  {w:1, fig:"devices", b:[["s","端子のゆるみは<em>過熱</em>のもとだ。振動でゆるまないよう、座金やスプリングワッシャーで確実に締めろ"],["k","被覆の剥き過ぎもNG、ですね"]]}
+ ],
+ points:["工場内の電圧例：3相220V、単相3線式100V/200V、3相440V","変電設備：<b>無断で立ち入らない・注水禁止</b>","移動電線は<b>キャブタイヤケーブル</b>。<b>裸電線は禁止</b>","接続部：絶縁テープで同等以上の絶縁、ケーブル同士はコネクタ・接続箱","開閉器は<b>充電部が露出しないもの</b>。ヒューズは短絡時に瞬時に遮断","端子は座金・スプリングワッシャーでゆるみ防止、心線を露出させない"],
+ quiz:[10,11,12]},
+{id:"use", t:"電気使用設備と保守点検", src:"第2編 第4〜5章",
+ panels:[
+  {w:1, t:"tone", n:"感電災害が起きやすい3つの設備", b:[["s","交流アーク溶接機、移動式の電動工具、ハンドランプ。使う場所も条件も過酷になりがちだ"]], c:[["s","serious"],["k","normal"]]},
+  {fig:"weld", b:[["k","溶接機の二次側って、最高95Vもあるんですね"]]},
+  {fig:"tools", b:[["s","ドリルやグラインダは、使い方や場所しだいで漏電しやすい"]]},
+  {fig:"lamp", b:[["s","ハンドランプは100Vだからと油断されがちだが、<em>口金に触れて感電</em>した例が意外に多い"]], c:[["s","normal"]]},
+  {t:"tone", b:[["k","電球を交換するとき、割れた電球で感電なんてことも……"],["s","そうだ。だからガードを付ける。条文にもあるぞ（第330条）"]], c:[["k","think"],["s","smile"]]},
+  {fig:"prevent", b:[["s","過去の災害をよく調べて、先に手を打つ。これが<em>予防保全</em>だ"]]},
+  {fig:"inspect", b:[["k","電気は目に見えないから、<em>測って確かめる</em>んですね！"]], c:[["k","smile"]]}
+ ],
+ points:["交流アーク溶接機：一次側200V、<b>二次側無負荷電圧 最高85〜95V</b>。ホルダー・自動電撃防止装置を点検","移動式・可搬式電動機器：漏電遮断器、二重絶縁、確実な接地、絶縁抵抗の測定","ハンドランプ：<b>口金が露出しない構造</b>、口金側は<b>接地側電線</b>、<b>ガード</b>を付ける","点検は外観と測定。電気は目に見えないので<b>測定器による点検</b>が特に重要"],
+ quiz:[13,14,15]},
+{id:"ppe", t:"安全作業用具", src:"第3編 第1〜5章",
+ panels:[
+  {w:1, fig:"ppe", b:[["s","充電部を扱うときに<em>身体に着ける</em>のが絶縁用保護具だ"],["k","絶縁衣と長靴には低圧用が無いんですね"]]},
+  {t:"tone", fx:"チェック", b:[["s","ゴム手袋は使う前に、ひび・割れ・破れを目で見て、内側外側が乾いているか手で触って確かめろ"]], c:[["s","serious"],["k","normal"]]},
+  {fig:"guards", b:[["k","防具、器具、防護具……名前がそっくり！"]], c:[["k","think"]]},
+  {w:1, fig:"detector", b:[["s","日本の低圧電路は一線が接地されていて、その線の対地電圧は0Vだ"],["k","1本だけ測って「止まってる」と思ったら……"],["s","<em>大間違い</em>だ。必ず全部の線を検電しろ","shout"]]},
+  {w:1, fig:"manage", b:[["s","道具は劣化する。検電器は<em>使う前に</em>ちゃんと反応するか確かめるんだ"]], c:[["s","smile"],["k","smile"]]}
+ ],
+ points:["<b>絶縁用保護具</b>（身体に着用）：電気用ゴム手袋、電気用保護帽、絶縁衣、電気用長靴","絶縁衣・電気用長靴は<b>低圧用が無い</b> → 必要に応じ高圧用","<b>絶縁用防具</b>：周囲の充電電路に装着／<b>活線作業用器具</b>：絶縁棒状の工具／<b>絶縁用防護具</b>：架空電線付近の工事で装着","検電器：一線が接地されているので<b>全ての線を検電</b>","ゴム製品はオゾン・熱・油で劣化。検電器は<b>使用前に性能確認</b>、濡れ・ほこりは清掃","墜落制止用器具は<b>フルハーネス型が原則</b>"],
+ quiz:[16,17,18]},
+{id:"aid", t:"救急処置", src:"第4編 第5章 救急処置",
+ panels:[
+  {w:1, t:"flash", fx:"ドサッ", fxr:true, n:"もしも、仲間が感電して倒れたら――", b:[["k","先輩っ！ 人が倒れてます！"],["s","落ち着け！ まず<em>電源を切る</em>。むやみに触ると、おまえも感電するぞ","shout"]], c:[["k","shock"],["s","serious"]]},
+  {w:1, fig:"cpr", b:[["s","呼吸と心臓の動きを、すみやかに取り戻すのが目的だ"]]},
+  {fig:"aed", b:[["k","AEDはショックの後も、すぐ胸骨圧迫に戻るんですね"]]},
+  {t:"tone", b:[["s","意識が戻るか、救急車が来るまで<em>続ける</em>。迷っている時間が一番もったいない"],["k","はい！"]], c:[["k","serious"],["s","serious"]]}
+ ],
+ points:["感電で意識を失った人には、すみやかに<b>心肺蘇生などの一次救命処置</b>","①意識の確認 ②助けを呼ぶ（<b>119番・AED</b>）③気道確保・呼吸確認 ④<b>胸骨圧迫30回＋人工呼吸2回</b>をくり返す ⑤AEDを装着","AED：ショック1回の後、またはショック不要のときも、<b>すぐCPRを再開</b>","意識回復または救急車到着まで続ける"],
+ quiz:[19,20]},
+{id:"law", t:"関係法令", src:"第5編 労働安全衛生規則 第5章 電気による危険の防止",
+ panels:[
+  {t:"tone", b:[["k","条文……多いですね……"],["s","丸暗記より「なぜ決まっているか」を思い浮かべろ。ぜんぶ、これまでの章の話だ"]], c:[["k","think"],["s","smile"]]},
+  {fig:"laws1", b:[["s","道具と設備のルールだ"]]},
+  {w:1, fig:"laws2", b:[["s","停電作業では、誰かがうっかりスイッチを入れないよう<em>施錠・表示・監視人</em>。コンデンサの<em>残留電荷</em>も忘れるな"],["k","保護具は<em>6か月以内ごとに1回</em>の自主検査、記録は<em>3年</em>保存！"]]},
+  {w:1, t:"tone", n:"修了テストへ", b:[["s","よし、ひと通り終わったな。最後にテストだ"],["k","がんばります！"]], c:[["k","smile"],["s","smile"]]}
+ ],
+ points:["第330条 手持ち型電灯の<b>ガード</b>／第331条 溶接棒ホルダーは<b>JIS適合品</b>","第332条 狭い場所等の交流アーク溶接に<b>自動電撃防止装置</b>","第333条 対地電圧<b>150V超</b>の移動式・可搬式電動機器や湿潤・導電性の高い場所では<b>漏電しゃ断装置</b>","第338条 仮設配線・移動電線を<b>通路面で使わない</b>","第339条 停電作業：<b>施錠・表示・監視人</b>、<b>残留電荷の放電</b>","第346・347条 低圧活線作業は<b>保護具または活線作業用器具</b>、近接作業は<b>絶縁用防具</b>","第351条 絶縁用保護具等は<b>6か月以内ごとに1回</b>定期自主検査、記録<b>3年保存</b>"],
+ quiz:[21,22,23,24]}
+];
+
+/* ---------- 問題バンク ---------- */
+const Q = [
+ {q:"危険・有害な業務につかせる労働者に、特別教育を行う義務があるのは誰ですか。",o:["労働者本人","事業者","電力会社","労働基準監督署"],a:1,e:"労働安全衛生法第59条第3項で、事業者に特別教育の実施が義務づけられています。"},
+ {q:"低圧電気取扱業務の特別教育の対象から除外されるものはどれですか。",o:["配電盤室で充電部が露出した開閉器を操作する","低圧の充電電路を修理する","対地電圧が50V以下の電路を扱う","低圧の充電電路を敷設する"],a:2,e:"対地電圧50V以下のものや、電信用・電話用など感電の危害のおそれがないものは除外されます。"},
+ {q:"「低圧」の範囲として正しいものはどれですか。",o:["交流600V以下、直流750V以下","交流750V以下、直流600V以下","交流・直流とも7,000V以下","交流・直流とも100V以下"],a:0,e:"低圧は交流600V以下、直流750V以下。これを超え7,000V以下が高圧、7,000V超が特別高圧です。"},
+ {q:"感電の危険度を決める最も重要な要素はどれですか。",o:["電圧の大きさ","人体に流れた電流の大きさ","電線の太さ","電気料金の契約"],a:1,e:"危険度は電流で決まり、電圧は二次的な要素です。危険因子は電流の大きさ・通電時間・通電経路・電流の種類の4つ。"},
+ {q:"誤って充電部をつかんでも、自分の意志で離すことができる最大の電流（離脱電流）は、一般にどれくらいですか。",o:["0.5mA","5mA（成人男子では10mA）","50mA","500mA"],a:1,e:"感知電流が0.5mA、離脱電流が5mA（成人男子10mA）です。"},
+ {q:"通電時間が1秒のとき、心室細動が起きる電流の目安はどれですか。",o:["5mA","50mA","500mA","5A"],a:1,e:"10ms→500mA、500ms→100mA、1秒→50mA、10秒→40mA。通電時間が長いほど小さな電流で起こります。"},
+ {q:"人体内部の抵抗（手〜足）はおよそどれくらいですか。",o:["約5Ω","約500Ω","約5,000Ω","約5MΩ"],a:1,e:"人体内部の抵抗は印加電圧に関係なく、手〜足間でほぼ500Ωです。"},
+ {q:"短絡（ショート）したときに流れる短絡電流の大きさとして、資料に示されているものはどれですか。",o:["数mA程度","数A程度","数千〜数万A","電流は流れない"],a:2,e:"回路の抵抗がほとんどゼロになるため、数千A、場合によっては数万Aにもなります。"},
+ {q:"漏電による感電を防ぐ対策として誤っているものはどれですか。",o:["漏電遮断器を設置する","二重絶縁構造の器具を使う","裸電線で配線する","低電圧電源（DC24Vなど）を採用する"],a:2,e:"裸電線は感電のおそれがあるため使用禁止です。"},
+ {q:"変圧器の低圧側の中性点などに施す接地（系統接地）はどれですか。",o:["A種接地","B種接地","C種接地","D種接地"],a:1,e:"B種接地が系統接地、A・C・D種接地は機器の金属ケース等に施す機器接地です。"},
+ {q:"変電設備について正しいものはどれですか。",o:["火災のときは水をかけて消す","勝手に立ち入らない","点検は誰でも自由に行ってよい","扉は常に開けておく"],a:1,e:"変電設備には勝手に立ち入らないこと。また注水禁止です。"},
+ {q:"移動電線として使われる、耐摩耗・耐衝撃・耐屈曲・耐水性に優れたケーブルはどれですか。",o:["裸電線","キャブタイヤケーブル","電話線","光ファイバー"],a:1,e:"移動電線にはキャブタイヤケーブルが使われます。"},
+ {q:"端子と電線の接続で正しいものはどれですか。",o:["被覆は長めに剥いて心線を見せておく","座金やスプリングワッシャーでゆるみを防ぐ","振動する場所でも軽く締めれば十分","素線がはねていても問題ない"],a:1,e:"ゆるみや締め付け不良は過熱の原因。座金・スプリングワッシャーで確実に接続し、心線を露出させないようにします。"},
+ {q:"一般的な交流アーク溶接機の二次側無負荷電圧（最高）はどれくらいですか。",o:["12〜24V","85〜95V","200V","440V"],a:1,e:"一次側は200V、二次側の無負荷電圧は最高85〜95Vです。"},
+ {q:"ハンドランプの安全対策として正しいものはどれですか。",o:["口金が露出した構造のものを使う","口金側の電線は電圧側にする","目の細かい丈夫なガードを付ける","100Vなので対策は不要"],a:2,e:"口金が露出しない構造、口金側は接地側電線、ガードの取り付けが必要です。"},
+ {q:"電気設備の点検について、資料で特に重要とされているのはどれですか。",o:["においで確認する","測定器具による点検","目視だけで十分","年に一度の清掃"],a:1,e:"電気は目に見えないため、絶縁抵抗計（メガー）や検電器などの測定器具による点検が特に重要です。"},
+ {q:"絶縁衣・電気用長靴について正しいものはどれですか。",o:["低圧用のものを着用する","低圧用は無く、必要に応じ高圧用を着用する","低圧作業では使用禁止","作業服で代用できる"],a:1,e:"絶縁衣と電気用長靴は高圧用で、低圧用に作られたものはありません。"},
+ {q:"低圧電路の検電で正しい方法はどれですか。",o:["1本の線だけ測れば十分","電路のすべての線を検電する","検電器は使用後に性能を確認する","濡れた検電器でも問題ない"],a:1,e:"低圧電路は一線が接地され対地電圧0Vのため、すべての線を検電しないと停電と誤る危険があります。"},
+ {q:"作業者が直接扱っていない周囲の充電電路に装着して感電を防ぐものはどれですか。",o:["絶縁用保護具","絶縁用防具","墜落制止用器具","クランプ式電流計"],a:1,e:"絶縁用防具は周囲の充電電路に装着します。身体に着けるのが絶縁用保護具です。"},
+ {q:"心肺蘇生で、胸骨圧迫と人工呼吸をくり返す回数の組み合わせはどれですか。",o:["圧迫15回・人工呼吸1回","圧迫30回・人工呼吸2回","圧迫50回・人工呼吸5回","圧迫のみ10回"],a:1,e:"胸骨圧迫30回と人工呼吸2回をくり返します。"},
+ {q:"AEDで電気ショックを1回行った後の対応として正しいものはどれですか。",o:["AEDの判断を待って何もしない","すぐに胸骨圧迫と人工呼吸を再開する","AEDを外して救急車を待つ","傷病者を移動させる"],a:1,e:"ショック後はすぐに胸骨圧迫と人工呼吸を再開し、意識回復または救急車到着まで続けます。"},
+ {q:"感電防止用漏電しゃ断装置の接続が必要なものはどれですか（第333条）。",o:["対地電圧150Vを超える移動式・可搬式の電動機器","乾いた事務所の卓上ライト","電池式の懐中電灯","電話機"],a:0,e:"対地電圧150V超の移動式・可搬式、または湿潤・鉄板上など導電性の高い場所で使う移動式・可搬式の電動機械器具が対象です。"},
+ {q:"停電作業で行う措置として正しいものはどれですか（第339条）。",o:["開閉器は開けたままにし、表示は不要","開閉器に施錠・通電禁止の表示・監視人を置き、残留電荷を放電する","コンデンサの残留電荷は放置してよい","作業中は開閉器を誰でも操作してよい"],a:1,e:"開路した開閉器への施錠・表示・監視人の配置と、残留電荷の確実な放電が必要です。"},
+ {q:"絶縁用保護具等の定期自主検査の頻度と記録の保存期間はどれですか（第351条）。",o:["1年以内ごとに1回・1年保存","6か月以内ごとに1回・3年保存","3か月以内ごとに1回・5年保存","検査は不要"],a:1,e:"6か月以内ごとに1回、定期に絶縁性を自主検査し、記録を3年間保存します。"},
+ {q:"仮設の配線や移動電線の扱いとして正しいものはどれですか（第338条）。",o:["通路面で自由に使ってよい","原則として通路面で使用しない","車両が通過する場所に置くのが望ましい","被覆が傷んでもテープなしで使ってよい"],a:1,e:"通路面での使用は禁止。ただし車両などの通過で被覆が損傷するおそれがない状態なら使用できます。"}
+];
+
+/* ---------- 状態 ---------- */
+let state={done:{},name:""};
+try{const s=JSON.parse(localStorage.getItem("lv-elearn")||"null");if(s&&typeof s==="object")state=Object.assign(state,s);}catch(e){}
+function save(){try{localStorage.setItem("lv-elearn",JSON.stringify(state));}catch(e){}}
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+/* ---------- 描画 ---------- */
+const main=document.getElementById("main");
+function renderToc(cur){
+  const items=[{h:"top",no:"表",l:"はじめに・受講の流れ"}].concat(CH.map((c,i)=>({h:c.id,no:i+1,l:c.t,d:state.done[c.id]}))).concat([{h:"test",no:"試",l:"修了テスト",d:state.done.test}]);
+  document.getElementById("toc").innerHTML=items.map(it=>`<li class="${it.d?"done":""}"><a href="#${it.h}" class="${cur===it.h?"on":""}"><span class="no">${it.d?"✓":it.no}</span><span class="lbl">${esc(it.l)}</span></a></li>`).join("");
+  const n=CH.filter(c=>state.done[c.id]).length;
+  document.getElementById("progTxt").textContent=`${n} / ${CH.length} 章${state.done.test?"・テスト合格":""}`;
+  document.getElementById("progBar").style.width=(n/CH.length*100)+"%";
+}
+function panelHTML(p){
+  const order=(p.c||[]).map(x=>x[0]);
+  let alt=0;
+  const bub=(p.b||[]).map(([w,t,f])=>{
+    let side;
+    if(order.length>=2) side=order.indexOf(w)===0?"L":"R";
+    else if(order.length===1) side=order[0]===w?"L":"R";
+    else side=(alt++%2===0)?"L":"R";
+    if(order.length===1 && order[0]===w) side="L";
+    return `<div class="bub ${side} ${f||""}"><span class="who">${w==="s"?"雷堂":"ひかり"}</span>${t}</div>`;
+  }).join("");
+  const stage=p.c?`<div class="stage ${p.c.length===1?"one":""}">${p.c.map(([w,e])=>chr(w,e)).join("")}</div>`:"";
+  return `<div class="panel ${p.w?"w":""} ${p.t||""}">${p.fx?`<div class="fx ${p.fxr?"red":""}" aria-hidden="true">${p.fx}</div>`:""}${p.n?`<div class="narr">${p.n}</div>`:""}<div class="bubbles">${bub}</div>${p.fig?`<div class="fig">${FIG[p.fig]}</div>`:""}${stage}</div>`;
+}
+function qHTML(qi,idx,prefix,instant){
+  const q=Q[qi];
+  return `<div class="q" data-q="${qi}" id="${prefix}${idx}"><p class="qt"><span class="qn">Q${idx+1}</span>${q.q}</p><div class="opts">${q.o.map((o,j)=>`<button type="button" class="opt" data-j="${j}">${String.fromCharCode(65+j)}. ${o}</button>`).join("")}</div><div class="fb"></div></div>`;
+}
+function showFeedback(card,j){
+  const q=Q[+card.dataset.q];
+  card.querySelectorAll(".opt").forEach(b=>{b.disabled=true;const k=+b.dataset.j;if(k===q.a)b.classList.add("right");else if(k===j)b.classList.add("wrong");});
+  const ok=j===q.a;
+  card.querySelector(".fb").innerHTML=`<div class="exp ${ok?"":"ng"}"><b>${ok?"正解！":"残念、正解は "+String.fromCharCode(65+q.a)+" です。"}</b>${q.e}</div>`;
+  return ok;
+}
+
+function renderTop(){
+  main.innerHTML=`
+  <div class="cover">
+    <div class="cover-hero">
+      <h1>マンガで学ぶ<br><span>低圧電気</span>取扱業務<br>特別教育</h1>
+      <p>新人のひかりと、ベテラン保全マンの雷堂先輩といっしょに、低圧電気の危険と安全な作業の基本を学びます。各章の最後に確認クイズ、全章のあとに修了テストがあります。</p>
+      <div class="cover-cast">
+        <div class="cast">${chr("k","smile")}<div><b>ひかり</b><span>設備保全課に配属された新人。前向きだけど電気はちょっと甘く見がち。</span></div></div>
+        <div class="cast">${chr("s","normal")}<div><b>雷堂（らいどう）先輩</b><span>保全歴30年。口ぐせは「電気は目に見えん。だから測れ」。</span></div></div>
+      </div>
+    </div>
+    <div class="card">
+      <h3>特別教育（学科）の科目と時間</h3>
+      <table>
+        <tr><td>低圧の電気に関する基礎知識</td><td>1時間</td></tr>
+        <tr><td>低圧の電気設備に関する基礎知識</td><td>2時間</td></tr>
+        <tr><td>低圧用の安全作業用具に関する基礎知識</td><td>1時間</td></tr>
+        <tr><td>低圧の活線作業及び活線近接作業の方法</td><td>2時間</td></tr>
+        <tr><td>関係法令</td><td>1時間</td></tr>
+      </table>
+      <p class="note">安全衛生特別教育規程による学科の時間です。この教材は学科の理解を助けるためのもので、実技（開閉器の操作のみの場合1時間、それ以外は7時間）は別途必要です。教育の実施記録は事業者が3年間保存します（安衛則 第38条）。</p>
+    </div>
+  </div>
+  <div class="steps">
+    <div class="step"><b>1</b><span>マンガを読む（全8章）</span></div>
+    <div class="step"><b>2</b><span>各章の確認クイズに全問答える</span></div>
+    <div class="step"><b>3</b><span>修了テスト15問で12問以上正解</span></div>
+  </div>
+  <div class="nav-btns"><span></span><a class="btn pri" href="#${CH[0].id}">第1章から始める ▶</a></div>
+  <p class="note credit">音声：Irodori-TTS（MITライセンス）による合成音声です。実在の人物の声は使っていません。学習の進み具合と氏名は、お使いのブラウザの中だけに保存し、外へは送りません。<br><a href="../">教材の一覧</a>　<a href="https://github.com/mizuno0522/e-Learning/tree/main/low-voltage">利用条件（GitHub）</a></p>`;
+}
+
+function renderChapter(i){
+  const c=CH[i];
+  main.innerHTML=`
+  <div class="chap-head"><span class="num">第${i+1}章</span><h2>${c.t}</h2><span class="src">受講者用メモ：${c.src}</span></div>
+  <div class="page">${c.panels.map(panelHTML).join("")}</div>
+  <section class="points"><h3>この章のポイント</h3><ul>${c.points.map(p=>`<li>${p}</li>`).join("")}</ul></section>
+  <section class="quiz"><h3>確認クイズ<span>全問に答えるとこの章が完了になります</span></h3>${c.quiz.map((qi,k)=>qHTML(qi,k,"cq",true)).join("")}<p id="chDone" class="copied">${state.done[c.id]?"この章は完了しています。":""}</p></section>
+  <div class="nav-btns">
+    <a class="btn" href="#${i===0?"top":CH[i-1].id}">◀ ${i===0?"表紙":"第"+i+"章"}</a>
+    <a class="btn pri" href="#${i===CH.length-1?"test":CH[i+1].id}">${i===CH.length-1?"修了テストへ":"第"+(i+2)+"章へ"} ▶</a>
+  </div>`;
+  let answered=0;
+  main.querySelectorAll(".quiz .q").forEach(card=>{
+    card.addEventListener("click",ev=>{
+      const b=ev.target.closest(".opt"); if(!b||b.disabled) return;
+      showFeedback(card,+b.dataset.j); answered++; vAnswered(+card.id.slice(2));
+      if(answered===c.quiz.length){state.done[c.id]=true;save();renderToc(c.id);document.getElementById("chDone").textContent="この章は完了しました。次の章へ進みましょう。";}
+    });
+  });
+}
+
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function renderTest(){
+  const n=CH.filter(c=>state.done[c.id]).length;
+  const picks=shuffle(Q.map((_,i)=>i)).slice(0,15);
+  const answers={};
+  main.innerHTML=`
+  <div class="chap-head"><span class="num">修了テスト</span><h2>全15問・12問以上で合格</h2><span class="src">問題は毎回ランダムに出題されます。${n<CH.length?`まだ完了していない章があります（${n}/${CH.length}章）。先に全章を学習するのがおすすめです。`:""}</span></div>
+  <div id="tq">${picks.map((qi,k)=>qHTML(qi,k,"tq",false)).join("")}</div>
+  <div class="nav-btns"><a class="btn" href="#${CH[CH.length-1].id}">◀ 第${CH.length}章</a><button class="btn pri" id="grade" type="button" disabled>採点する（<span id="cnt">0</span>/15）</button></div>
+  <div id="res"></div>`;
+  main.querySelectorAll("#tq .q").forEach(card=>{
+    card.addEventListener("click",ev=>{
+      const b=ev.target.closest(".opt"); if(!b||b.disabled) return;
+      card.querySelectorAll(".opt").forEach(x=>x.classList.remove("sel")); b.classList.add("sel");
+      answers[card.dataset.q]=+b.dataset.j;
+      const c=Object.keys(answers).length; document.getElementById("cnt").textContent=c;
+      document.getElementById("grade").disabled=c<15;
+    });
+  });
+  document.getElementById("grade").addEventListener("click",()=>{
+    let score=0;
+    main.querySelectorAll("#tq .q").forEach(card=>{ if(showFeedback(card,answers[card.dataset.q])) score++; card.querySelectorAll(".opt").forEach(x=>x.classList.remove("sel")); });
+    document.getElementById("grade").disabled=true;
+    const pass=score>=12;
+    if(pass){state.done.test=true;state.testDate=new Date().toLocaleDateString("sv-SE");state.score=score;save();renderToc("test");}
+    const res=document.getElementById("res");
+    res.innerHTML=`<div class="result"><div class="score ${pass?"pass":"fail"}">${score}<small> / 15 問正解　${pass?"合格":"不合格"}</small></div>
+      <p>${pass?"おめでとうございます。学科の確認テストに合格しました。下に氏名を入れると学習修了記録が表示されます。":"合格まであと "+(12-score)+" 問。解説を確認し、もう一度挑戦しましょう。"}</p>
+      ${pass?"":`<button class="btn pri" type="button" id="retry">もう一度テストを受ける</button>`}</div>
+      ${pass?certHTML():""}`;
+    if(pass){bindCert();V.cont=V.used;vEnter("test");} else document.getElementById("retry").addEventListener("click",()=>{renderTest();window.scrollTo(0,0);});
+    res.scrollIntoView({behavior:"smooth",block:"start"});
+  });
+  if(state.done.test){
+    const res=document.getElementById("res");
+    res.innerHTML=`<div class="result"><p style="margin:0">前回の修了テストに合格済みです（${esc(state.testDate||"")}・${state.score||""}/15問）。記録は下に表示されています。再受験もできます。</p></div>${certHTML()}`;
+    bindCert();
+  }
+}
+function certHTML(){
+  return `<div class="field"><label for="nm">受講者氏名</label><input id="nm" type="text" autocomplete="name" value="${esc(state.name||"")}" placeholder="例：山田 太郎"><button class="btn" type="button" id="cp">記録をコピー</button><span class="copied" id="cpm" aria-live="polite"></span></div>
+  <div class="cert"><h3>学習修了記録</h3><p>低圧電気取扱業務特別教育（学科）e-Learning</p><div class="nm" id="certName">${esc(state.name||"　")}</div><p>上記の者は、全8章の学習と修了テスト（${state.score||""}/15問正解）を終えたことを記録します。</p><p>修了日：${esc(state.testDate||"")}</p><p class="note">社内の受講記録用です。特別教育の修了証は、実技を含む教育の実施後に事業者が発行してください。</p></div>`;
+}
+function bindCert(){
+  const nm=document.getElementById("nm");
+  nm.addEventListener("input",()=>{state.name=nm.value;save();document.getElementById("certName").textContent=nm.value||"　";});
+  document.getElementById("cp").addEventListener("click",async()=>{
+    const txt=`低圧電気取扱業務特別教育（学科）e-Learning 学習修了記録\n氏名：${state.name||""}\n修了日：${state.testDate||""}\n修了テスト：${state.score||""}/15問正解`;
+    try{await navigator.clipboard.writeText(txt);document.getElementById("cpm").textContent="コピーしました";}catch(e){document.getElementById("cpm").textContent="コピーできませんでした。記録を画面で確認してください";}
+  });
+}
+
+function route(){
+  const h=(location.hash||"#top").slice(1);
+  const i=CH.findIndex(c=>c.id===h);
+  if(h==="test") renderTest(); else if(i>=0) renderChapter(i); else renderTop();
+  const id=i>=0||h==="test"?h:"top";renderToc(id);
+  window.scrollTo(0,0);vEnter(id);
+}
+const VOICE={"top":[{"k":"top_a0","w":"n","t":"マンガで学ぶ、低圧電気取扱業務特別教育。","d":5.7},{"k":"top_a1","w":"k","t":"こんにちは！ 設備保全課の新人、ひかりです。","d":4.0},{"k":"top_a2","w":"s","t":"保全一筋30年の雷堂だ。","d":3.2},{"k":"top_a3","w":"s","t":"低圧電気の危険と、安全な作業の基本を、一緒に学んでいこう。","d":5.8},{"k":"top_b0","w":"n","t":"この教材は、特別教育の学科の理解を助けるためのものです。","d":4.9},{"k":"top_b1","w":"n","t":"全8章のマンガと、各章のポイント、確認問題で構成されています。","d":6.2},{"k":"top_b2","w":"n","t":"実技の教育は、別に行います。","d":3.1}],"intro":[{"k":"intro_t","w":"n","t":"第1章。なぜ特別教育を受けるのか。","d":3.7},{"k":"intro_p0_n","w":"n","t":"とある工場、設備保全課の朝――","d":3.3},{"k":"intro_p0_b0","w":"k","t":"今日から配属になりました、ひかりです！よろしくお願いします！","d":4.5},{"k":"intro_p0_b1","w":"s","t":"雷堂だ。まずは分電盤まわりの仕事を覚えてもらう。……が、その前に特別教育だな","d":7.4},{"k":"intro_p1_b0","w":"k","t":"特別教育？　コンセントの電気なんて、家で毎日使ってますよ？","d":5.8},{"k":"intro_p2_b0","w":"s","t":"その毎日の電気で、人は亡くなるんだ","d":3.7},{"k":"intro_p3_b0","w":"s","t":"危ない仕事をさせる前には、会社が教育をする。法律で決まっているんだ","d":6.1},{"k":"intro_p4_b0","w":"k","t":"配電盤室の開閉器の操作も入るんですね","d":3.5},{"k":"intro_p4_b1","w":"s","t":"対地電圧50Vを超える蓄電池を積んだEVなどの整備は、別の特別教育（第36条第4号の2）だぞ","d":11.8},{"k":"intro_l","w":"n","t":"この章のポイントを確認しよう。","d":3.0},{"k":"intro_l0","w":"n","t":"事業者は、危険・有害な業務につかせるとき特別教育を行う義務がある（安衛法 第59条第3項）。","d":11.6},{"k":"intro_l1","w":"n","t":"対象：低圧の充電電路の敷設・修理、区画された場所での充電部露出の開閉器の操作。","d":9.8},{"k":"intro_l2","w":"n","t":"対地電圧50V以下や電信・電話用など、感電の危害のおそれがないものは除外。","d":8.3},{"k":"intro_l3","w":"n","t":"対地電圧50V超の蓄電池を内蔵する自動車の整備は、別区分（第36条第4号の2）。","d":9.9},{"k":"intro_q0_q","w":"n","t":"確認問題1。危険・有害な業務につかせる労働者に、特別教育を行う義務があるのは誰ですか。","d":9.5},{"k":"intro_q0_o","w":"n","t":"A、労働者本人。B、事業者。C、電力会社。D、労働基準監督署。","d":9.7},{"k":"intro_q0_w","w":"n","t":"答えを考えてみよう。","d":4.0},{"k":"intro_q0_a","w":"n","t":"正解はB。事業者。","d":2.7},{"k":"intro_q0_e","w":"n","t":"労働安全衛生法第59条第3項で、事業者に特別教育の実施が義務づけられています。","d":10.1},{"k":"intro_q1_q","w":"n","t":"確認問題2。低圧電気取扱業務の特別教育の対象から除外されるものはどれですか。","d":8.5},{"k":"intro_q1_o","w":"n","t":"A、配電盤室で充電部が露出した開閉器を操作する。B、低圧の充電電路を修理する。C、対地電圧が50V以下の電路を扱う。D、低圧の充電電路を敷設する。","d":18.8},{"k":"intro_q1_w","w":"n","t":"答えを考えてみよう。","d":4.0},{"k":"intro_q1_a","w":"n","t":"正解はC。対地電圧が50V以下の電路を扱う。","d":5.6},{"k":"intro_q1_e","w":"n","t":"対地電圧50V以下のものや、電信用・電話用など感電の危害のおそれがないものは除外されます。","d":9.9}],"danger":[{"k":"danger_t","w":"n","t":"第2章。低圧電気の危険性。","d":3.2},{"k":"danger_p0_b0","w":"s","t":"まず電圧の区分だ。わしらが扱うのは低圧","d":4.2},{"k":"danger_p0_b1","w":"k","t":"交流600V以下、直流750V以下……っと","d":6.0},{"k":"danger_p1_n","w":"n","t":"感電災害は、ほかの労働災害に比べて死亡につながりやすい","d":5.8},{"k":"danger_p1_b0","w":"k","t":"でも低圧なら、ちょっとビリッとするくらいじゃ……","d":3.5},{"k":"danger_p2_b0","w":"s","t":"甘い！ 危険を決めるのは電圧より電流だ","d":4.4},{"k":"danger_p3_b0","w":"s","t":"大きな電流が、心臓のような重要な場所を、長く流れるほど危ない","d":6.2},{"k":"danger_p4_b0","w":"k","t":"0.5mAで感じて、5mAを超えると手が離せなくなる……","d":5.9},{"k":"danger_p4_b1","w":"s","t":"成人男子でも10mAが限界。つかんだ電線を自分では離せなくなるんだ","d":6.6},{"k":"danger_p5_b0","w":"s","t":"心室細動は、一度起きると電源から引き離しても治まらない。死に至る状態だ","d":6.9},{"k":"danger_p5_b1","w":"k","t":"1秒なら50mAで……！","d":2.6},{"k":"danger_p6_b0","w":"s","t":"人体内部の抵抗は、手から足までおよそ500Ω。皮膚の抵抗は濡れ具合や電圧で変わるし、1,000V以上では皮膚が破れて内部抵抗だけになる","d":13.3},{"k":"danger_p6_b1","w":"k","t":"100Vでも、条件しだいで心室細動の電流を軽く超えちゃう……","d":5.6},{"k":"danger_p7_n","w":"n","t":"感電のほかにも","d":2.9},{"k":"danger_p7_b0","w":"s","t":"アークやスパークの数千度の熱による火傷、電流が体の中を流れるときのジュール熱による火傷もある","d":8.6},{"k":"danger_p8_b0","w":"k","t":"じゃあ電圧を低くすれば安全なんですか？","d":3.6},{"k":"danger_p8_b1","w":"s","t":"回路の抵抗が同じなら、電圧が低いほど電流は小さくなる。だから危険な場所では低電圧の電源を使うんだ","d":9.3},{"k":"danger_l","w":"n","t":"この章のポイントを確認しよう。","d":3.0},{"k":"danger_l0","w":"n","t":"低圧：交流600V以下・直流750V以下。高圧：〜7,000V。特別高圧：7,000V超。","d":12.1},{"k":"danger_l1","w":"n","t":"感電の危険因子：電流の大きさ・通電時間・通電経路・電流の種類。電圧の大小とは直接関係しない。","d":11.3},{"k":"danger_l2","w":"n","t":"感知電流 0.5mA／離脱電流 5mA（成人男子10mA）。","d":9.7},{"k":"danger_l3","w":"n","t":"心室細動電流：10ms→500mA、500ms→100mA、1秒→50mA、10秒→40mA。","d":15.4},{"k":"danger_l4","w":"n","t":"人体内部抵抗は手〜足で約500Ω。1,000V以上で皮膚が破壊される。","d":8.2},{"k":"danger_l5","w":"n","t":"電気火傷：アーク・スパークの高熱による熱傷と、ジュール熱によるもの。","d":5.9},{"k":"danger_q0_q","w":"n","t":"確認問題1。「低圧」の範囲として正しいものはどれですか。","d":5.9},{"k":"danger_q0_o","w":"n","t":"A、交流600V以下、直流750V以下。B、交流750V以下、直流600V以下。C、交流・直流とも7,000V以下。D、交流・直流とも100V以下。","d":20.1},{"k":"danger_q0_w","w":"n","t":"答えを考えてみよう。","d":4.0},{"k":"danger_q0_a","w":"n","t":"正解はA。交流600V以下、直流750V以下。","d":6.7},{"k":"danger_q0_e","w":"n","t":"低圧は交流600V以下、直流750V以下。これを超え7,000V以下が高圧、7,000V超が特別高圧です。","d":14.1},{"k":"danger_q1_q","w":"n","t":"確認問題2。感電の危険度を決める最も重要な要素はどれですか。","d":6.4},{"k":"danger_q1_o","w":"n","t":"A、電圧の大きさ。B、人体に流れた電流の大きさ。C、電線の太さ。D、電気料金の契約。","d":12.1},{"k":"danger_q1_w","w":"n","t":"答えを考えてみよう。","d":4.0},{"k":"danger_q1_a","w":"n","t":"正解はB。人体に流れた電流の大きさ。","d":4.5},{"k":"danger_q1_e","w":"n","t":"危険度は電流で決まり、電圧は二次的な要素です。危険因子は電流の大きさ・通電時間・通電経路・電流の種類の4つ。","d":12.7},{"k":"danger_q2_q","w":"n","t":"確認問題3。誤って充電部をつかんでも、自分の意志で離すことができる最大の電流（離脱電流）は、一般にどれくらいですか。","d":12.5},{"k":"danger_q2_o","w":"n","t":"A、0.5mA。B、5mA（成人男子では10mA）。C、50mA。D、500mA。","d":13.9},{"k":"danger_q2_w","w":"n","t":"答えを考えてみよう。","d":4.0},{"k":"danger_q2_a","w":"n","t":"正解はB。5mA（成人男子では10mA）。","d":5.9},{"k":"danger_q2_e","w":"n","t":"感知電流が0.5mA、離脱電流が5mA（成人男子10mA）です。","d":10.1},{"k":"danger_q3_q","w":"n","t":"確認問題4。通電時間が1秒のとき、心室細動が起きる電流の目安はどれですか。","d":8.6},{"k":"danger_q3_o","w":"n","t":"A、5mA。B、50mA。C、500mA。D、5A。","d":9.5},{"k":"danger_q3_w","w":"n","t":"答えを考えてみよう。","d":4.0},{"k":"danger_q3_a","w":"n","t":"正解はB。50mA。","d":3.1},{"k":"danger_q3_e","w":"n","t":"10ms→500mA、500ms→100mA、1秒→50mA、10秒→40mA。通電時間が長いほど小さな電流で起こります。","d":17.0},{"k":"danger_q4_q","w":"n","t":"確認問題5。人体内部の抵抗（手〜足）はおよそどれくらいですか。","d":7.5},{"k":"danger_q4_o","w":"n","t":"A、約5Ω。B、約500Ω。C、約5,000Ω。D、約5MΩ。","d":10.6},{"k":"danger_q4_w","w":"n","t":"答えを考えてみよう。","d":4.0},{"k":"danger_q4_a","w":"n","t":"正解はB。約500Ω。","d":3.2},{"k":"danger_q4_e","w":"n","t":"人体内部の抵抗は印加電圧に関係なく、手〜足間でほぼ500Ωです。","d":7.3}],"short":[{"k":"short_t","w":"n","t":"第3章。短絡、漏電、接地、絶縁。","d":5.3},{"k":"short_p0_b0","w":"s","t":"故障や取扱いミスで、線と線が抵抗ほぼゼロで触れる。これが短絡だ","d":6.6},{"k":"short_p1_b0","w":"k","t":"数万Aって……どうなっちゃうんですか？","d":3.4},{"k":"short_p1_b1","w":"s","t":"電線が溶ける、被覆が燃える、油入りの遮断器が爆発することもある。激しいアークで火傷もするぞ","d":8.8},{"k":"short_p2_b0","w":"k","t":"「漏電」はショートとは違うんですか？","d":2.5},{"k":"short_p2_b1","w":"s","t":"絶縁が傷んだり古くなったりして、電流が本来の回路から外れて大地へ流れるのが漏電だ","d":7.9},{"k":"short_p3_b0","w":"s","t":"低圧の電路は変圧器の低圧側がB種接地されている。だから漏電した機械の金属ケースに触れると、体を通って大地に電流が流れる","d":11.6},{"k":"short_p3_b1","w":"k","t":"それを防ぐのが接地（アース）なんですね！","d":4.1},{"k":"short_p4_b0","w":"s","t":"ケースを導線で大地につなげば、漏れ電流は大地へ流れ、ケースの対地電圧も抑えられる","d":7.4},{"k":"short_p5_b0","w":"k","t":"漏電対策は5つ、と","d":2.9},{"k":"short_p6_b0","w":"s","t":"電気を回路の外へ漏らさないのが電気絶縁だ。絶縁抵抗が下がると、地絡や短絡、感電や火災の原因になる","d":10.3},{"k":"short_l","w":"n","t":"この章のポイントを確認しよう。","d":3.0},{"k":"short_l0","w":"n","t":"短絡：線間が抵抗ほぼゼロで接触。数千〜数万Aの短絡電流 → 電線の溶断、被覆の焼損、遮断器の爆発、アークによる火傷。","d":15.0},{"k":"short_l1","w":"n","t":"漏電：絶縁劣化で電流が大地へ流れる（漏れ電流・地絡電流）。触れると人体を通って流れる。","d":10.7},{"k":"short_l2","w":"n","t":"漏電対策：漏電遮断器・保護接地・非接地電路・二重絶縁・低電圧電源。","d":8.8},{"k":"short_l3","w":"n","t":"B種接地＝系統接地（変圧器低圧側）、A・C・D種＝機器接地。","d":8.7},{"k":"short_l4","w":"n","t":"絶縁抵抗の単位は MΩ（メガオーム）。","d":3.5},{"k":"short_q0_q","w":"n","t":"確認問題1。短絡（ショート）したときに流れる短絡電流の大きさとして、資料に示されているものはどれですか。","d":11.4},{"k":"short_q0_o","w":"n","t":"A、数mA程度。B、数A程度。C、数千〜数万A。D、電流は流れない。","d":11.6},{"k":"short_q0_w","w":"n","t":"答えを考えてみよう。","d":4.0},{"k":"short_q0_a","w":"n","t":"正解はC。数千〜数万A。","d":4.5},{"k":"short_q0_e","w":"n","t":"回路の抵抗がほとんどゼロになるため、数千A、場合によっては数万Aにもなります。","d":8.2},{"k":"short_q1_q","w":"n","t":"確認問題2。漏電による感電を防ぐ対策として誤っているものはどれですか。","d":7.2},{"k":"short_q1_o","w":"n","t":"A、漏電遮断器を設置する。B、二重絶縁構造の器具を使う。C、裸電線で配線する。D、低電圧電源（DC24Vなど）を採用する。","d":16.2},{"k":"short_q1_w","w":"n","t":"答えを考えてみよう。","d":4.0},{"k":"short_q1_a","w":"n","t":"正解はC。裸電線で配線する。","d":4.0},{"k":"short_q1_e","w":"n","t":"裸電線は感電のおそれがあるため使用禁止です。","d":4.8},{"k":"short_q2_q","w":"n","t":"確認問題3。変圧器の低圧側の中性点などに施す接地（系統接地）はどれですか。","d":9.0},{"k":"short_q2_o","w":"n","t":"A、A種接地。B、B種接地。C、C種接地。D、D種接地。","d":9.5},{"k":"short_q2_w","w":"n","t":"答えを考えてみよう。","d":4.0},{"k":"short_q2_a","w":"n","t":"正解はB。B種接地。","d":2.9},{"k":"short_q2_e","w":"n","t":"B種接地が系統接地、A・C・D種接地は機器の金属ケース等に施す機器接地です。","d":9.7}],"equip":[{"k":"equip_t","w":"n","t":"第4章。低圧の電気設備。","d":3.4},{"k":"equip_p0_b0","w":"s","t":"電気は発電所から高圧で届き、工場で200Vや100Vに下げて使う","d":6.7},{"k":"equip_p1_n","w":"n","t":"変電設備","d":3.9},{"k":"equip_p1_b0","w":"s","t":"変電設備には勝手に立ち入るな。そして水をかけるな","d":4.4},{"k":"equip_p1_b1","w":"k","t":"火事でも水はダメ……覚えました！","d":3.0},{"k":"equip_p2_b0","w":"k","t":"通路を横切る延長コード、よく見かけます……","d":3.7},{"k":"equip_p2_b1","w":"s","t":"車や台車に踏まれて被覆が傷む。鉄板をかぶせるなどして守るんだ","d":5.7},{"k":"equip_p3_b0","w":"s","t":"端子のゆるみは過熱のもとだ。振動でゆるまないよう、座金やスプリングワッシャーで確実に締めろ","d":7.4},{"k":"equip_p3_b1","w":"k","t":"被覆の剥き過ぎもNG、ですね","d":3.4},{"k":"equip_l","w":"n","t":"この章のポイントを確認しよう。","d":3.0},{"k":"equip_l0","w":"n","t":"工場内の電圧例：3相220V、単相3線式100V/200V、3相440V。","d":11.9},{"k":"equip_l1","w":"n","t":"変電設備：無断で立ち入らない・注水禁止。","d":4.6},{"k":"equip_l2","w":"n","t":"移動電線はキャブタイヤケーブル。裸電線は禁止。","d":5.0},{"k":"equip_l3","w":"n","t":"接続部：絶縁テープで同等以上の絶縁、ケーブル同士はコネクタ・接続箱。","d":8.5},{"k":"equip_l4","w":"n","t":"開閉器は充電部が露出しないもの。ヒューズは短絡時に瞬時に遮断。","d":7.3},{"k":"equip_l5","w":"n","t":"端子は座金・スプリングワッシャーでゆるみ防止、心線を露出させない。","d":6.0},{"k":"equip_q0_q","w":"n","t":"確認問題1。変電設備について正しいものはどれですか。","d":6.2},{"k":"equip_q0_o","w":"n","t":"A、火災のときは水をかけて消す。B、勝手に立ち入らない。C、点検は誰でも自由に行ってよい。D、扉は常に開けておく。","d":14.1},{"k":"equip_q0_w","w":"n","t":"答えを考えてみよう。","d":4.0},{"k":"equip_q0_a","w":"n","t":"正解はB。勝手に立ち入らない。","d":3.3},{"k":"equip_q0_e","w":"n","t":"変電設備には勝手に立ち入らないこと。また注水禁止です。","d":5.5},{"k":"equip_q1_q","w":"n","t":"確認問題2。移動電線として使われる、耐摩耗・耐衝撃・耐屈曲・耐水性に優れたケーブルはどれですか。","d":11.1},{"k":"equip_q1_o","w":"n","t":"A、裸電線。B、キャブタイヤケーブル。C、電話線。D、光ファイバー。","d":9.2},{"k":"equip_q1_w","w":"n","t":"答えを考えてみよう。","d":4.0},{"k":"equip_q1_a","w":"n","t":"正解はB。キャブタイヤケーブル。","d":3.1},{"k":"equip_q1_e","w":"n","t":"移動電線にはキャブタイヤケーブルが使われます。","d":4.1},{"k":"equip_q2_q","w":"n","t":"確認問題3。端子と電線の接続で正しいものはどれですか。","d":6.1},{"k":"equip_q2_o","w":"n","t":"A、被覆は長めに剥いて心線を見せておく。B、座金やスプリングワッシャーでゆるみを防ぐ。C、振動する場所でも軽く締めれば十分。D、素線がはねていても問題ない。","d":16.2},{"k":"equip_q2_w","w":"n","t":"答えを考えてみよう。","d":4.0},{"k":"equip_q2_a","w":"n","t":"正解はB。座金やスプリングワッシャーでゆるみを防ぐ。","d":4.8},{"k":"equip_q2_e","w":"n","t":"ゆるみや締め付け不良は過熱の原因。座金・スプリングワッシャーで確実に接続し、心線を露出させないようにします。","d":10.2}],"use":[{"k":"use_t","w":"n","t":"第5章。電気使用設備と保守点検。","d":4.1},{"k":"use_p0_n","w":"n","t":"感電災害が起きやすい3つの設備","d":3.8},{"k":"use_p0_b0","w":"s","t":"交流アーク溶接機、移動式の電動工具、ハンドランプ。使う場所も条件も過酷になりがちだ","d":8.2},{"k":"use_p1_b0","w":"k","t":"溶接機の二次側って、最高95Vもあるんですね","d":5.3},{"k":"use_p2_b0","w":"s","t":"ドリルやグラインダは、使い方や場所しだいで漏電しやすい","d":4.4},{"k":"use_p3_b0","w":"s","t":"ハンドランプは100Vだからと油断されがちだが、口金に触れて感電した例が意外に多い","d":7.2},{"k":"use_p4_b0","w":"k","t":"電球を交換するとき、割れた電球で感電なんてことも……","d":4.9},{"k":"use_p4_b1","w":"s","t":"そうだ。だからガードを付ける。条文にもあるぞ（第330条）","d":6.6},{"k":"use_p5_b0","w":"s","t":"過去の災害をよく調べて、先に手を打つ。これが予防保全だ","d":5.5},{"k":"use_p6_b0","w":"k","t":"電気は目に見えないから、測って確かめるんですね！","d":4.0},{"k":"use_l","w":"n","t":"この章のポイントを確認しよう。","d":3.0},{"k":"use_l0","w":"n","t":"交流アーク溶接機：一次側200V、二次側無負荷電圧 最高85〜95V。ホルダー・自動電撃防止装置を点検。","d":13.5},{"k":"use_l1","w":"n","t":"移動式・可搬式電動機器：漏電遮断器、二重絶縁、確実な接地、絶縁抵抗の測定。","d":9.7},{"k":"use_l2","w":"n","t":"ハンドランプ：口金が露出しない構造、口金側は接地側電線、ガードを付ける。","d":8.0},{"k":"use_l3","w":"n","t":"点検は外観と測定。電気は目に見えないので測定器による点検が特に重要。","d":7.8},{"k":"use_q0_q","w":"n","t":"確認問題1。一般的な交流アーク溶接機の二次側無負荷電圧（最高）はどれくらいですか。","d":10.0},{"k":"use_q0_o","w":"n","t":"A、12〜24V。B、85〜95V。C、200V。D、440V。","d":12.8},{"k":"use_q0_w","w":"n","t":"答えを考えてみよう。","d":4.0},{"k":"use_q0_a","w":"n","t":"正解はB。85〜95V。","d":4.8},{"k":"use_q0_e","w":"n","t":"一次側は200V、二次側の無負荷電圧は最高85〜95Vです。","d":8.3},{"k":"use_q1_q","w":"n","t":"確認問題2。ハンドランプの安全対策として正しいものはどれですか。","d":6.4},{"k":"use_q1_o","w":"n","t":"A、口金が露出した構造のものを使う。B、口金側の電線は電圧側にする。C、目の細かい丈夫なガードを付ける。D、100Vなので対策は不要。","d":16.3},{"k":"use_q1_w","w":"n","t":"答えを考えてみよう。","d":4.0},{"k":"use_q1_a","w":"n","t":"正解はC。目の細かい丈夫なガードを付ける。","d":4.5},{"k":"use_q1_e","w":"n","t":"口金が露出しない構造、口金側は接地側電線、ガードの取り付けが必要です。","d":7.7},{"k":"use_q2_q","w":"n","t":"確認問題3。電気設備の点検について、資料で特に重要とされているのはどれですか。","d":8.6},{"k":"use_q2_o","w":"n","t":"A、においで確認する。B、測定器具による点検。C、目視だけで十分。D、年に一度の清掃。","d":11.5},{"k":"use_q2_w","w":"n","t":"答えを考えてみよう。","d":4.0},{"k":"use_q2_a","w":"n","t":"正解はB。測定器具による点検。","d":3.7},{"k":"use_q2_e","w":"n","t":"電気は目に見えないため、絶縁抵抗計（メガー）や検電器などの測定器具による点検が特に重要です。","d":10.1}],"ppe":[{"k":"ppe_t","w":"n","t":"第6章。安全作業用具。","d":3.6},{"k":"ppe_p0_b0","w":"s","t":"充電部を扱うときに身体に着けるのが絶縁用保護具だ","d":4.7},{"k":"ppe_p0_b1","w":"k","t":"絶縁衣と長靴には低圧用が無いんですね","d":4.1},{"k":"ppe_p1_b0","w":"s","t":"ゴム手袋は使う前に、ひび・割れ・破れを目で見て、内側外側が乾いているか手で触って確かめろ","d":9.5},{"k":"ppe_p2_b0","w":"k","t":"防具、器具、防護具……名前がそっくり！","d":4.6},{"k":"ppe_p3_b0","w":"s","t":"日本の低圧電路は一線が接地されていて、その線の対地電圧は0Vだ","d":7.0},{"k":"ppe_p3_b1","w":"k","t":"1本だけ測って「止まってる」と思ったら……","d":3.0},{"k":"ppe_p3_b2","w":"s","t":"大間違いだ。必ず全部の線を検電しろ","d":3.9},{"k":"ppe_p4_b0","w":"s","t":"道具は劣化する。検電器は使う前にちゃんと反応するか確かめるんだ","d":5.7},{"k":"ppe_l","w":"n","t":"この章のポイントを確認しよう。","d":3.0},{"k":"ppe_l0","w":"n","t":"絶縁用保護具（身体に着用）：電気用ゴム手袋、電気用保護帽、絶縁衣、電気用長靴。","d":10.9},{"k":"ppe_l1","w":"n","t":"絶縁衣・電気用長靴は低圧用が無い → 必要に応じ高圧用。","d":6.5},{"k":"ppe_l2","w":"n","t":"絶縁用防具：周囲の充電電路に装着／活線作業用器具：絶縁棒状の工具／絶縁用防護具：架空電線付近の工事で装着。","d":13.9},{"k":"ppe_l3","w":"n","t":"検電器：一線が接地されているので全ての線を検電。","d":5.4},{"k":"ppe_l4","w":"n","t":"ゴム製品はオゾン・熱・油で劣化。検電器は使用前に性能確認、濡れ・ほこりは清掃。","d":10.2},{"k":"ppe_l5","w":"n","t":"墜落制止用器具はフルハーネス型が原則。","d":4.4},{"k":"ppe_q0_q","w":"n","t":"確認問題1。絶縁衣・電気用長靴について正しいものはどれですか。","d":7.4},{"k":"ppe_q0_o","w":"n","t":"A、低圧用のものを着用する。B、低圧用は無く、必要に応じ高圧用を着用する。C、低圧作業では使用禁止。D、作業服で代用できる。","d":15.7},{"k":"ppe_q0_w","w":"n","t":"答えを考えてみよう。","d":4.0},{"k":"ppe_q0_a","w":"n","t":"正解はB。低圧用は無く、必要に応じ高圧用を着用する。","d":6.4},{"k":"ppe_q0_e","w":"n","t":"絶縁衣と電気用長靴は高圧用で、低圧用に作られたものはありません。","d":7.3},{"k":"ppe_q1_q","w":"n","t":"確認問題2。低圧電路の検電で正しい方法はどれですか。","d":6.1},{"k":"ppe_q1_o","w":"n","t":"A、1本の線だけ測れば十分。B、電路のすべての線を検電する。C、検電器は使用後に性能を確認する。D、濡れた検電器でも問題ない。","d":15.1},{"k":"ppe_q1_w","w":"n","t":"答えを考えてみよう。","d":4.0},{"k":"ppe_q1_a","w":"n","t":"正解はB。電路のすべての線を検電する。","d":4.2},{"k":"ppe_q1_e","w":"n","t":"低圧電路は一線が接地され対地電圧0Vのため、すべての線を検電しないと停電と誤る危険があります。","d":10.9},{"k":"ppe_q2_q","w":"n","t":"確認問題3。作業者が直接扱っていない周囲の充電電路に装着して感電を防ぐものはどれですか。","d":10.2},{"k":"ppe_q2_o","w":"n","t":"A、絶縁用保護具。B、絶縁用防具。C、墜落制止用器具。D、クランプ式電流計。","d":11.3},{"k":"ppe_q2_w","w":"n","t":"答えを考えてみよう。","d":4.0},{"k":"ppe_q2_a","w":"n","t":"正解はB。絶縁用防具。","d":3.4},{"k":"ppe_q2_e","w":"n","t":"絶縁用防具は周囲の充電電路に装着します。身体に着けるのが絶縁用保護具です。","d":8.3}],"aid":[{"k":"aid_t","w":"n","t":"第7章。救急処置。","d":2.6},{"k":"aid_p0_n","w":"n","t":"もしも、仲間が感電して倒れたら――","d":3.5},{"k":"aid_p0_b0","w":"k","t":"先輩っ！ 人が倒れてます！","d":2.6},{"k":"aid_p0_b1","w":"s","t":"落ち着け！ まず電源を切る。むやみに触ると、おまえも感電するぞ","d":6.1},{"k":"aid_p1_b0","w":"s","t":"呼吸と心臓の動きを、すみやかに取り戻すのが目的だ","d":4.5},{"k":"aid_p2_b0","w":"k","t":"AEDはショックの後も、すぐ胸骨圧迫に戻るんですね","d":4.8},{"k":"aid_p3_b0","w":"s","t":"意識が戻るか、救急車が来るまで続ける。迷っている時間が一番もったいない","d":6.5},{"k":"aid_p3_b1","w":"k","t":"はい！","d":0.6},{"k":"aid_l","w":"n","t":"この章のポイントを確認しよう。","d":3.0},{"k":"aid_l0","w":"n","t":"感電で意識を失った人には、すみやかに心肺蘇生などの一次救命処置。","d":7.5},{"k":"aid_l1","w":"n","t":"①意識の確認 ②助けを呼ぶ（119番・AED）③気道確保・呼吸確認 ④胸骨圧迫30回＋人工呼吸2回をくり返す ⑤AEDを装着。","d":22.3},{"k":"aid_l2","w":"n","t":"AED：ショック1回の後、またはショック不要のときも、すぐCPRを再開。","d":7.9},{"k":"aid_l3","w":"n","t":"意識回復または救急車到着まで続ける。","d":4.6},{"k":"aid_q0_q","w":"n","t":"確認問題1。心肺蘇生で、胸骨圧迫と人工呼吸をくり返す回数の組み合わせはどれですか。","d":10.0},{"k":"aid_q0_o","w":"n","t":"A、圧迫15回・人工呼吸1回。B、圧迫30回・人工呼吸2回。C、圧迫50回・人工呼吸5回。D、圧迫のみ10回。","d":17.2},{"k":"aid_q0_w","w":"n","t":"答えを考えてみよう。","d":4.0},{"k":"aid_q0_a","w":"n","t":"正解はB。圧迫30回・人工呼吸2回。","d":4.8},{"k":"aid_q0_e","w":"n","t":"胸骨圧迫30回と人工呼吸2回をくり返します。","d":5.5},{"k":"aid_q1_q","w":"n","t":"確認問題2。AEDで電気ショックを1回行った後の対応として正しいものはどれですか。","d":8.1},{"k":"aid_q1_o","w":"n","t":"A、AEDの判断を待って何もしない。B、すぐに胸骨圧迫と人工呼吸を再開する。C、AEDを外して救急車を待つ。D、傷病者を移動させる。","d":16.5},{"k":"aid_q1_w","w":"n","t":"答えを考えてみよう。","d":4.0},{"k":"aid_q1_a","w":"n","t":"正解はB。すぐに胸骨圧迫と人工呼吸を再開する。","d":6.2},{"k":"aid_q1_e","w":"n","t":"ショック後はすぐに胸骨圧迫と人工呼吸を再開し、意識回復または救急車到着まで続けます。","d":10.2}],"law":[{"k":"law_t","w":"n","t":"第8章。関係法令。","d":2.9},{"k":"law_p0_b0","w":"k","t":"条文……多いですね……","d":2.2},{"k":"law_p0_b1","w":"s","t":"丸暗記より「なぜ決まっているか」を思い浮かべろ。ぜんぶ、これまでの章の話だ","d":6.2},{"k":"law_p1_b0","w":"s","t":"道具と設備のルールだ","d":2.9},{"k":"law_p2_b0","w":"s","t":"停電作業では、誰かがうっかりスイッチを入れないよう施錠・表示・監視人。コンデンサの残留電荷も忘れるな","d":8.9},{"k":"law_p2_b1","w":"k","t":"保護具は6か月以内ごとに1回の自主検査、記録は3年保存！","d":6.0},{"k":"law_p3_n","w":"n","t":"修了テストへ","d":3.8},{"k":"law_p3_b0","w":"s","t":"よし、ひと通り終わったな。最後にテストだ","d":4.1},{"k":"law_p3_b1","w":"k","t":"がんばります！","d":1.0},{"k":"law_l","w":"n","t":"この章のポイントを確認しよう。","d":3.0},{"k":"law_l0","w":"n","t":"第330条 手持ち型電灯のガード／第331条 溶接棒ホルダーはJIS適合品。","d":9.9},{"k":"law_l1","w":"n","t":"第332条 狭い場所等の交流アーク溶接に自動電撃防止装置。","d":8.3},{"k":"law_l2","w":"n","t":"第333条 対地電圧150V超の移動式・可搬式電動機器や湿潤・導電性の高い場所では漏電しゃ断装置。","d":13.3},{"k":"law_l3","w":"n","t":"第338条 仮設配線・移動電線を通路面で使わない。","d":6.6},{"k":"law_l4","w":"n","t":"第339条 停電作業：施錠・表示・監視人、残留電荷の放電。","d":8.4},{"k":"law_l5","w":"n","t":"第346・347条 低圧活線作業は保護具または活線作業用器具、近接作業は絶縁用防具。","d":14.4},{"k":"law_l6","w":"n","t":"第351条 絶縁用保護具等は6か月以内ごとに1回定期自主検査、記録3年保存。","d":10.4},{"k":"law_q0_q","w":"n","t":"確認問題1。感電防止用漏電しゃ断装置の接続が必要なものはどれですか（第333条）。","d":11.3},{"k":"law_q0_o","w":"n","t":"A、対地電圧150Vを超える移動式・可搬式の電動機器。B、乾いた事務所の卓上ライト。C、電池式の懐中電灯。D、電話機。","d":15.1},{"k":"law_q0_w","w":"n","t":"答えを考えてみよう。","d":4.0},{"k":"law_q0_a","w":"n","t":"正解はA。対地電圧150Vを超える移動式・可搬式の電動機器。","d":8.1},{"k":"law_q0_e","w":"n","t":"対地電圧150V超の移動式・可搬式、または湿潤・鉄板上など導電性の高い場所で使う移動式・可搬式の電動機械器具が対象です。","d":15.5},{"k":"law_q1_q","w":"n","t":"確認問題2。停電作業で行う措置として正しいものはどれですか（第339条）。","d":8.9},{"k":"law_q1_o","w":"n","t":"A、開閉器は開けたままにし、表示は不要。B、開閉器に施錠・通電禁止の表示・監視人を置き、残留電荷を放電する。C、コンデンサの残留電荷は放置してよい。D、作業中は開閉器を誰でも操作してよい。","d":21.5},{"k":"law_q1_w","w":"n","t":"答えを考えてみよう。","d":4.0},{"k":"law_q1_a","w":"n","t":"正解はB。開閉器に施錠・通電禁止の表示・監視人を置き、残留電荷を放電する。","d":8.8},{"k":"law_q1_e","w":"n","t":"開路した開閉器への施錠・表示・監視人の配置と、残留電荷の確実な放電が必要です。","d":8.8},{"k":"law_q2_q","w":"n","t":"確認問題3。絶縁用保護具等の定期自主検査の頻度と記録の保存期間はどれですか（第351条）。","d":11.8},{"k":"law_q2_o","w":"n","t":"A、1年以内ごとに1回・1年保存。B、6か月以内ごとに1回・3年保存。C、3か月以内ごとに1回・5年保存。D、検査は不要。","d":15.3},{"k":"law_q2_w","w":"n","t":"答えを考えてみよう。","d":4.0},{"k":"law_q2_a","w":"n","t":"正解はB。6か月以内ごとに1回・3年保存。","d":5.0},{"k":"law_q2_e","w":"n","t":"6か月以内ごとに1回、定期に絶縁性を自主検査し、記録を3年間保存します。","d":7.4},{"k":"law_q3_q","w":"n","t":"確認問題4。仮設の配線や移動電線の扱いとして正しいものはどれですか（第338条）。","d":10.6},{"k":"law_q3_o","w":"n","t":"A、通路面で自由に使ってよい。B、原則として通路面で使用しない。C、車両が通過する場所に置くのが望ましい。D、被覆が傷んでもテープなしで使ってよい。","d":15.7},{"k":"law_q3_w","w":"n","t":"答えを考えてみよう。","d":4.0},{"k":"law_q3_a","w":"n","t":"正解はB。原則として通路面で使用しない。","d":4.8},{"k":"law_q3_e","w":"n","t":"通路面での使用は禁止。ただし車両などの通過で被覆が損傷するおそれがない状態なら使用できます。","d":8.9}],"test":[{"k":"test_z0","w":"n","t":"全8章、おつかれさまでした。","d":2.5},{"k":"test_z1","w":"s","t":"電気は目に見えん。だから、測って、確かめて、守る。現場でも忘れるなよ。","d":7.3}]};
+/* ---------- 音声プレーヤー（音声付き版で追加） ----------
+   VOICE[章id] = [{k:キー, w:話者, t:字幕, d:秒}]   音声は audio/<キー>.mp3
+   確認クイズは「問題→選択肢→考える時間」で止まり、答えを選ぶと正解と解説を読む。答える前に正解は再生・表示しない */
+const VNAME={n:"ナレーション",k:"ひかり",s:"雷堂先輩"};
+const VP={speed:1,auto:true,pos:{}};
+try{Object.assign(VP,JSON.parse(localStorage.getItem("lv-elearn-voice")||"{}"));}catch(e){}
+const vSave=()=>{try{localStorage.setItem("lv-elearn-voice",JSON.stringify(VP));}catch(e){}};
+const VI={play:'<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 2l14 8-14 8z"/></svg>',pause:'<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 2h5v16H3zM12 2h5v16h-5z"/></svg>',
+  prev:'<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 2h3v16H2zM18 2v16L6 10z"/></svg>',next:'<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M15 2h3v16h-3zM2 2v16l12-8z"/></svg>'};
+document.body.insertAdjacentHTML("beforeend",`<div class="vbar" id="vbar" role="region" aria-label="音声プレーヤー" hidden><div class="vin">
+ <div class="vbtns"><button type="button" id="vprev" aria-label="前のセリフ">${VI.prev}</button><button type="button" id="vplay" aria-label="再生">${VI.play}</button><button type="button" id="vnext" aria-label="次のセリフ">${VI.next}</button></div>
+ <div class="vcap"><b id="vwho"></b><span id="vtext"></span></div>
+ <div class="vopts"><button type="button" id="vspd"></button><button type="button" id="vauto">自動で次の章へ</button></div>
+ <div class="vseek"><i id="vfill"></i></div></div></div>`);
+const ve=id=>document.getElementById(id);
+const V={ch:null,key:null,playing:false,wait:null,ans:new Set(),used:false,tm:0,au:new Audio()};
+V.au.preload="auto";
+const vq=k=>{const m=k.match(/_q(\d+)_([qowae])$/);return m?{n:+m[1],p:m[2]}:null;};
+/* いま再生してよい行。答える前は正解と解説を、答えた後は「考えてみよう」を除く */
+function vList(){return (VOICE[V.ch]||[]).filter(x=>{const q=vq(x.k);return !q||(V.ans.has(q.n)?q.p!=="w":q.p!=="a"&&q.p!=="e");});}
+const vIdx=L=>Math.max(0,L.findIndex(x=>x.k===V.key));
+function vTarget(k){
+  const s=k.slice(V.ch.length+1),$=x=>main.querySelector(x);let m;
+  if(V.ch==="top"){if(s==="a1")return main.querySelectorAll(".cast")[0];if(s==="a2"||s==="a3")return main.querySelectorAll(".cast")[1];if(s==="b1")return $(".step");if(s==="b2")return $(".card");return $(".cover-hero h1");}
+  if(s==="t")return $(".chap-head");
+  if(m=s.match(/^p(\d+)_(n|b(\d+))$/)){const p=main.querySelectorAll(".panel")[+m[1]];return m[2]==="n"?p.querySelector(".narr"):p.querySelectorAll(".bub")[+m[3]];}
+  if(s==="l")return $(".points h3");
+  if(m=s.match(/^l(\d+)$/))return main.querySelectorAll(".points li")[+m[1]];
+  if(m=vq(k)){const c=ve("cq"+m.n);return c.querySelector({q:".qt",o:".opts",w:".opts",a:".exp",e:".exp"}[m.p]);}
+  return $(".cert");
+}
+function vShow(scroll){
+  const L=vList(),i=vIdx(L),x=L[i];ve("vbar").hidden=!x;
+  main.querySelectorAll(".speaking").forEach(e=>e.classList.remove("speaking"));if(!x)return;
+  ve("vwho").textContent=`${VNAME[x.w]}　${i+1} / ${L.length}`;ve("vtext").textContent=x.t;
+  ve("vplay").innerHTML=V.playing?VI.pause:VI.play;ve("vplay").setAttribute("aria-label",V.playing?"一時停止":"再生");
+  ve("vprev").disabled=i===0;ve("vnext").disabled=i===L.length-1;
+  ve("vspd").textContent=VP.speed+"倍";ve("vspd").setAttribute("aria-label",`再生の速さ ${VP.speed}倍`);ve("vauto").setAttribute("aria-pressed",VP.auto);
+  const sb=ve("vstartb");if(sb)sb.textContent=V.playing?"一時停止":i?"続きから聞く":"音声で聞く";
+  if(!V.playing)return;
+  const t=vTarget(x.k);if(!t)return;t.classList.add("speaking");
+  if(!scroll)return;
+  const top=16,bot=innerHeight-ve("vbar").offsetHeight-16,box=t.closest(".panel")||t.closest(".q")||t;
+  const el=box.getBoundingClientRect().height<=bot-top?box:t,r=el.getBoundingClientRect();
+  if(r.top<top||r.bottom>bot)scrollTo({top:scrollY+(r.height>bot-top?r.top-top:r.top-(top+(bot-top-r.height)/2)),behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"instant":"smooth"});
+}
+const vMsg=t=>{ve("vtext").textContent=t;};
+function vLoad(){V.au.src="audio/"+V.key+".mp3";V.au.defaultPlaybackRate=V.au.playbackRate=VP.speed;ve("vfill").style.width="0";}
+function vPause(){clearTimeout(V.tm);V.playing=false;V.au.pause();vShow();}
+function vPlay(){
+  const L=vList();if(!L.length)return;clearTimeout(V.tm);
+  // 答えを待っている問題で再生を押したら、その問題をもう一度読む
+  if(V.wait!==null){const k=`${V.ch}_q${V.wait}_q`;V.wait=null;V.key=k;vLoad();}
+  if(!V.au.src.endsWith("/"+V.key+".mp3"))vLoad();
+  V.playing=V.used=true;vShow(true);
+  V.au.play().catch(e=>{if(e.name==="AbortError")return;V.playing=false;vShow();vMsg(e.name==="NotAllowedError"?"再生ボタンを押すと、音声が始まります。":"音声を読み込めませんでした。もう一度、再生ボタンを押してください。");});
+  const n=L[vIdx(L)+1];if(n){V.pre=new Audio();V.pre.preload="auto";V.pre.src="audio/"+n.k+".mp3";}
+}
+function vGo(key,play){
+  clearTimeout(V.tm);V.wait=null;V.key=key;VP.pos[V.ch]=key;vSave();V.au.pause();vLoad();
+  if(play)vPlay();else{V.playing=false;vShow();}
+}
+V.au.addEventListener("timeupdate",()=>{if(V.au.duration)ve("vfill").style.width=V.au.currentTime/V.au.duration*100+"%";});
+V.au.addEventListener("ended",()=>{
+  if(!V.playing)return;
+  const L=vList(),i=vIdx(L),q=vq(V.key),n=L[i+1];
+  if(q&&q.p==="w"){vPause();V.wait=q.n;vMsg("答えを選んでください。選ぶと、正解と解説を読み上げます。");return;}
+  if(n){V.tm=setTimeout(()=>vGo(n.k,true),n.w===L[i].w?350:550);return;}
+  const ci=CH.findIndex(c=>c.id===V.ch),next=V.ch==="top"?CH[0]:CH[ci+1],left=ci>=0&&V.ans.size<CH[ci].quiz.length;
+  delete VP.pos[V.ch];vSave();vPause();V.key=L[0].k;vLoad();
+  if(V.ch==="test")vMsg("音声は終わりです。");
+  else if(left)vMsg("この章の音声は終わりです。まだ答えていない問題があります。");
+  else if(VP.auto&&next){vMsg("次の章へ進みます。");V.tm=setTimeout(()=>{V.cont=true;location.hash=next.id;},1400);}
+  else vMsg(next?"音声は終わりです。次の章へ進みましょう。":"全8章の音声が終わりました。修了テストへ進みましょう。");
+});
+/* 画面が変わったとき */
+function vEnter(id){
+  clearTimeout(V.tm);V.au.pause();V.playing=false;V.wait=null;V.ans=new Set();
+  const cont=V.cont;V.cont=false;
+  V.ch=id==="test"&&!state.done.test?null:id;
+  const L=vList();if(!L.length){vShow();return;}
+  V.key=L.some(x=>x.k===VP.pos[id])?VP.pos[id]:L[0].k;vLoad();
+  if(id!=="test"){
+    const min=Math.max(1,Math.round(VOICE[id].reduce((a,x)=>a+x.d,0)/60));
+    const box=`<div class="vstart"><button type="button" class="btn pri" id="vstartb">音声で聞く</button><span>${id==="top"?"マンガのセリフ、各章のポイント、確認クイズを声で読み上げます。":`音声は約${min}分。読んでいる場所に黄色い印が付きます。吹き出しを押すと、そのセリフから聞けます。`}</span></div>`;
+    const h=main.querySelector(".chap-head");if(h)h.insertAdjacentHTML("afterend",box);else main.insertAdjacentHTML("afterbegin",box);
+    ve("vstartb").onclick=()=>V.playing?vPause():vPlay();
+    main.querySelectorAll(".quiz .q").forEach((c,n)=>{
+      c.querySelector(".opts").insertAdjacentHTML("beforebegin",'<button type="button" class="qv">問題を聞く</button>');
+      c.querySelector(".qv").onclick=()=>vGo(`${id}_q${n}_${V.ans.has(n)?"a":"q"}`,true);
+    });
+  }
+  vShow();if(cont)vPlay();
+}
+/* 確認クイズに答えたとき：音声で進めていた問題なら、そのまま解説を読む */
+function vAnswered(n){
+  const q=vq(V.key||""),now=V.wait===n||(V.playing&&q&&q.n===n);
+  V.ans.add(n);ve("cq"+n).querySelector(".qv").textContent="解説を聞く";
+  if(now)vGo(`${V.ch}_q${n}_a`,true);
+  else if(q&&q.n===n&&q.p==="w")vGo(`${V.ch}_q${n}_a`,false);else if(V.wait===null)vShow();
+}
+main.addEventListener("click",e=>{
+  const b=e.target.closest(".page .bub,.page .narr");if(!b)return;
+  const p=b.closest(".panel"),n=[...main.querySelectorAll(".panel")].indexOf(p);
+  vGo(`${V.ch}_p${n}_${b.classList.contains("narr")?"n":"b"+[...p.querySelectorAll(".bub")].indexOf(b)}`,true);
+});
+ve("vplay").onclick=()=>V.playing?vPause():vPlay();
+ve("vprev").onclick=()=>{const L=vList();vGo(L[Math.max(0,vIdx(L)-1)].k,V.playing);};
+ve("vnext").onclick=()=>{const L=vList();vGo(L[Math.min(L.length-1,vIdx(L)+1)].k,V.playing);};
+ve("vspd").onclick=()=>{const S=[1,1.25,1.5,0.8];VP.speed=S[(S.indexOf(VP.speed)+1)%S.length];V.au.defaultPlaybackRate=V.au.playbackRate=VP.speed;vSave();ve("vspd").textContent=VP.speed+"倍";ve("vspd").setAttribute("aria-label",`再生の速さ ${VP.speed}倍`);};
+ve("vauto").onclick=()=>{VP.auto=!VP.auto;vSave();ve("vauto").setAttribute("aria-pressed",VP.auto);};
+
+window.addEventListener("hashchange",route);
+route();
+</script>
+</body>
+</html>
