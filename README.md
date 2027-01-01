@@ -22,7 +22,7 @@
 
 <a href="https://mizuno0522.github.io/e-Learning/a-spice/"><img src="a-spice/og.png" alt="Automotive SPICEシリーズを開く" width="480"></a>
 
-Automotive SPICE（PAM 4.1）を学ぶシリーズです。なぜ必要かから始める概要編・応用編・実践編の教材、用語マンガ全18話（音声付き）、用語集があります。
+Automotive SPICE（PAM 4.1）を学ぶシリーズです。なぜ必要かから始める基礎編・応用編・実践編の教材、用語マンガ全18話（音声付き）、用語集があります。
 
 ## [マンガで学ぶ クルマ開発のシステムズ・エンジニアリング（音声は準備中）](https://mizuno0522.github.io/e-Learning/mbse/)
 

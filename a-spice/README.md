@@ -8,7 +8,7 @@
 
 | 編 | 学ぶこと | 開く |
 |---|---|---|
-| 1 概要編（Why・What） | なぜ必要か、全体像をつかむ | https://mizuno0522.github.io/e-Learning/a-spice/course/#w1 |
+| 1 基礎編（Why・What） | なぜ必要か、全体像をつかむ | https://mizuno0522.github.io/e-Learning/a-spice/course/#w1 |
 | 2 応用編（How） | 読み方、製品を作る、届けて支える、能力レベル | https://mizuno0522.github.io/e-Learning/a-spice/course/#a1 |
 | 3 実践編（Do） | 要求とつながり、変更と対話、検証と評定、自分の職場 | https://mizuno0522.github.io/e-Learning/a-spice/course/#p1 |
 

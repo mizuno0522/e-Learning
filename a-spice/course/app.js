@@ -17,7 +17,7 @@ document.body.insertAdjacentHTML('beforeend',`<svg width="0" height="0" style="p
 const mangaHtml=n=>{const m=MANGA[n];return `<section class="ep" id="ep${n}"><h2><small>用語マンガ 第${n}話</small>${m.t}</h2><p class="note kw">${m.k}</p><div class="comic">${m.p.replace(/<p class="fk"/g,'<p class="fk" role="button" tabindex="0"')}</div><div class="zone"><h3>ここがポイント</h3><p>${m.pt}</p><p class="note min2">${m.r}</p></div><p class="eplk">${n>1?`<a href="#manga-${n-1}">前の話</a>`:''}<a href="#manga">全18話の一覧</a>${n<18?`<a href="#manga-${n+1}">次の話「${MANGA[n+1].t}」</a>`:''}</p></section>`};
 
 /* ---- 章の組み立て ---- */
-const A=$$('article'),L=A.filter(a=>a.dataset.m),ED=['概要編','応用編','実践編'],SUB={概要編:'Why なぜ必要か、What 全体はどうなっているか',応用編:'How 一つひとつをどう進めるか',実践編:'Do 手を動かし、話し合い、確かめる'};
+const A=$$('article'),L=A.filter(a=>a.dataset.m),ED=['基礎編','応用編','実践編'],SUB={基礎編:'Why なぜ必要か、What 全体はどうなっているか',応用編:'How 一つひとつをどう進めるか',実践編:'Do 手を動かし、話し合い、確かめる'};
 const BK=[];L.forEach(a=>{const k=a.dataset.p+a.dataset.b;if(BK.at(-1)?.k!==k)BK.push({k,p:a.dataset.p,t:a.dataset.b,l:[]});const b=BK.at(-1);b.l.push(a);a.bk=b;a.no=b.t.split(' ')[0]+'-'+b.l.length});
 // 章を、番号付きのタブ(ミニカーバトルと同じ表現)に分ける。プロセスの章は、1つのプロセスを1つのタブにする
 A.forEach(a=>{const d=a.dataset,b=[...a.childNodes],l=document.createElement('div'),pr=$('[data-proc]',a),G=pr&&GROUP[a.id],mg=MANGA_AT[a.id],N=a.tabNames=[...(G&&!d.tab?G:[d.tab,...(G||[]),...$$('hr[data-tab]',a).map(h=>h.dataset.tab)].filter(Boolean)),...(mg?['マンガ']:[])];l.className='les';
