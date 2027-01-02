@@ -42,6 +42,12 @@ Automotive SPICE（PAM 4.1）を学ぶシリーズです。なぜ必要かから
 
 GSN（ゴール構造表記法）と D-Case で、安全の論証を図にする方法を、マンガで学ぶシリーズ。基礎編、応用編、機能安全編、SOTIF編。
 
+## [マンガで学ぶ QC7つ道具 シミュレーションQC道場（音声は準備中）](https://mizuno0522.github.io/e-Learning/qc-tools/)
+
+<a href="https://mizuno0522.github.io/e-Learning/qc-tools/"><img src="qc-tools/og.png" alt="シミュレーションQC道場（音声は準備中）を開く" width="480"></a>
+
+QC7つ道具を、モデルベース開発のシミュレーション結果に使う方法を、マンガで学びます。全7話、手を動かせるミニ・シミュレーションと確認テスト付き。
+
 ## 制作に使ったもの
 
 教材を作るためのスクリプト、台本、元データは [production/](production/) にあります。
@@ -50,4 +56,4 @@ GSN（ゴール構造表記法）と D-Case で、安全の論証を図にする
 
 ## 利用条件
 
-プログラムは [MIT ライセンス](LICENSE)、文章と絵は [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ja) です。ただし、低圧電気、Automotive SPICEシリーズ、システムズ・エンジニアリングの教材の文章と絵は CC BY 4.0 の対象外です。音声などの詳しい条件は、教材ごとの LICENSE-CONTENT.md をご覧ください。
+プログラムは [MIT ライセンス](LICENSE)、文章と絵は [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ja) です。ただし、低圧電気、Automotive SPICEシリーズ、システムズ・エンジニアリング、シミュレーションQC道場の教材の文章と絵は CC BY 4.0 の対象外です。音声などの詳しい条件は、教材ごとの LICENSE-CONTENT.md をご覧ください。

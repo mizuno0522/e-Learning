@@ -18,6 +18,7 @@
 | ASPICE 用語マンガ | `a-spice/manga/` と `a-spice/course/manga.js` | なし | [production/a-spice](production/a-spice/README.md) |
 | ASPICE 教材（基礎、応用、実践） | `a-spice/course/` | なし | 同じ |
 | システムズ・エンジニアリング | `mbse/` | 台本だけ | [mbse](mbse/README.md) |
+| シミュレーションQC道場 | `qc-tools/` | 声だけ | [production/qc-tools](production/qc-tools/README.md) |
 | 教材の一覧 | `index.html` と `README.md` の両方 | なし | この手引きの [5](#5-教材を足す) |
 
 **「作り直し：要る」の教材は、公開フォルダー（`low-voltage/`、`iso26262/`、`gsn/`）の `index.html` を直接直さないでください。** 道具が作るファイルなので、次の作り直しで直しが消えます。

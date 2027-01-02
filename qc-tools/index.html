@@ -1,0 +1,720 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>シミュレーションQC道場｜マンガで学ぶ QC7つ道具</title>
+<meta name="description" content="シミュレーション結果を品質判断に使う方法を、QC7つ道具のマンガとミニ・シミュレーションで学ぶ全7話。">
+<meta property="og:title" content="シミュレーションQC道場｜マンガで学ぶ QC7つ道具"><meta property="og:type" content="website">
+<meta property="og:image" content="https://mizuno0522.github.io/e-Learning/qc-tools/og.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@400;700;900&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}
+/* Layout: manga "pages" on a desk — one episode per page, panels in a 2-col ink grid, then lesson + live simulation */
+:root{
+  --bg:#e9ebf0; --paper:#ffffff; --ink:#15161b; --muted:#5a5e6b; --tone:#c9ccd6; --line:#d8dbe3;
+  --accent:#2350c8; --accent-soft:#e3e9fb; --alert:#cc3526; --ok:#1d8656; --s2:#b8700c; --s3:#16807f;
+  --f-display:"Dela Gothic One","Hiragino Kaku Gothic StdN","Yu Gothic",sans-serif;
+  --f-body:"Zen Kaku Gothic New","Hiragino Sans","Yu Gothic","Meiryo",sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,"SFMono-Regular",Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0e0f13; --paper:#191a20; --ink:#eceef3; --muted:#a2a6b3; --tone:#3d404b; --line:#2c2e37;
+  --accent:#7f9cff; --accent-soft:#232c4a; --alert:#ff6b5b; --ok:#4cc38a; --s2:#f0a73a; --s3:#3fc2bf; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0e0f13; --paper:#191a20; --ink:#eceef3; --muted:#a2a6b3; --tone:#3d404b; --line:#2c2e37;
+  --accent:#7f9cff; --accent-soft:#232c4a; --alert:#ff6b5b; --ok:#4cc38a; --s2:#f0a73a; --s3:#3fc2bf; color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.75;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:20px 48px}
+.wrap{max-width:980px;margin:0 auto;display:flex;flex-direction:column;gap:22px}
+h1,h2,h3{text-wrap:balance;margin:0}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+
+/* cover */
+.cover{position:relative;background:var(--paper);border:3px solid var(--ink);padding:22px 22px 18px;overflow:hidden;
+  display:grid;grid-template-columns:1fr auto;gap:12px;align-items:end}
+.cover::before{content:"";position:absolute;inset:0;background:radial-gradient(var(--tone) 1.1px,transparent 1.5px) 0 0/7px 7px;
+  -webkit-mask:linear-gradient(115deg,transparent 45%,#000 75%);mask:linear-gradient(115deg,transparent 45%,#000 75%);pointer-events:none}
+.cover>*{position:relative}
+.kicker{font-size:12px;letter-spacing:.14em;color:var(--muted);font-weight:700}
+.cover h1{font-family:var(--f-display);font-weight:400;font-size:clamp(30px,6vw,54px);line-height:1.15;letter-spacing:.02em;margin-top:6px}
+.cover h1 em{font-style:normal;color:var(--accent)}
+.cover p{margin:10px 0 0;max-width:36em;color:var(--muted)}
+.cover .duo{display:flex;align-items:flex-end}
+.cover .duo svg{width:118px;height:auto}
+.cast{display:flex;gap:18px;flex-wrap:wrap;margin-top:14px;font-size:13px}
+.cast b{font-weight:900}
+@media (max-width:600px){.cover{grid-template-columns:1fr}.cover .duo{justify-content:flex-end;margin-top:-6px}.cover .duo svg{width:92px}}
+
+/* nav */
+.nav{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;scrollbar-width:thin}
+.nav button{flex:0 0 auto;border:2px solid var(--ink);background:var(--paper);padding:6px 12px 5px;cursor:pointer;line-height:1.3;text-align:left}
+.nav button small{display:block;font-size:10px;letter-spacing:.1em;color:var(--muted);font-family:var(--f-mono)}
+.nav button span{font-weight:900;font-size:14px}
+.nav button[aria-current="true"]{background:var(--ink);color:var(--paper)}
+.nav button[aria-current="true"] small{color:var(--tone)}
+.nav button .dn{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--ok);margin-left:6px;vertical-align:middle}
+.progress{font-size:12px;color:var(--muted);font-family:var(--f-mono)}
+
+/* episode header */
+.ep-head{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+.ep-no{font-family:var(--f-display);font-size:15px;background:var(--ink);color:var(--paper);padding:2px 10px}
+.ep-head h2{font-family:var(--f-display);font-weight:400;font-size:clamp(24px,4.4vw,36px);line-height:1.25}
+.ep-tool{font-weight:900;color:var(--accent)}
+
+/* manga page */
+.page{background:var(--paper);border:1px solid var(--line);padding:12px;display:grid;grid-template-columns:1fr 1fr;gap:10px;box-shadow:0 2px 0 var(--line)}
+.panel{position:relative;border:3px solid var(--ink);background:var(--paper);min-height:170px;display:flex;align-items:flex-end;gap:6px;padding:12px 10px 0;overflow:hidden}
+.panel.wide{grid-column:span 2}
+.panel.r{flex-direction:row-reverse}
+.panel.lines::before{content:"";position:absolute;inset:-20%;background:repeating-conic-gradient(from 0deg at 50% 55%,var(--tone) 0 1.2deg,transparent 1.2deg 7deg);
+  -webkit-mask:radial-gradient(circle at 50% 55%,transparent 26%,#000 60%);mask:radial-gradient(circle at 50% 55%,transparent 26%,#000 60%)}
+.panel.tone::before{content:"";position:absolute;inset:0;background:radial-gradient(var(--tone) 1px,transparent 1.4px) 0 0/6px 6px;
+  -webkit-mask:linear-gradient(to top,#000,transparent 70%);mask:linear-gradient(to top,#000,transparent 70%)}
+.panel>*{position:relative}
+.panel .ch{flex:0 0 auto;width:112px;align-self:flex-end;line-height:0}
+.panel .ch svg{width:100%;height:auto}
+.bubble{align-self:center;margin-bottom:14px;background:var(--paper);border:2.5px solid var(--ink);border-radius:26px;padding:10px 14px;font-weight:700;font-size:14.5px;line-height:1.6;position:relative;min-width:0}
+.bubble::after{content:"";position:absolute;left:-12px;bottom:18px;width:16px;height:14px;background:var(--paper);border-left:2.5px solid var(--ink);border-bottom:2.5px solid var(--ink);transform:skewY(-30deg)}
+.panel.r .bubble::after{left:auto;right:-12px;border-left:0;border-right:2.5px solid var(--ink);transform:skewY(30deg)}
+.bubble .who{display:block;font-size:11px;color:var(--muted);letter-spacing:.08em;font-weight:700}
+.panel.narr{align-items:center;min-height:0;padding:12px}
+.narration{margin:0;border:2px solid var(--ink);padding:8px 12px;font-size:14px;background:var(--paper)}
+.sfx{position:absolute!important;top:8px;right:12px;font-family:var(--f-display);font-size:30px;line-height:1;color:var(--paper);
+  -webkit-text-stroke:2px var(--ink);paint-order:stroke;transform:rotate(-8deg);letter-spacing:.04em;text-shadow:3px 3px 0 var(--ink)}
+.panel.r .sfx{right:auto;left:12px;transform:rotate(7deg)}
+@media (max-width:640px){.page{grid-template-columns:1fr}.panel.wide{grid-column:auto}.panel .ch{width:88px}.sfx{font-size:24px}}
+
+/* lesson */
+.lesson{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media (max-width:760px){.lesson{grid-template-columns:1fr}}
+.box{background:var(--paper);border:2px solid var(--ink);padding:16px 18px;min-width:0}
+.box h3{font-size:13px;letter-spacing:.12em;font-weight:900;display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.box h3::before{content:"";width:10px;height:10px;background:var(--accent)}
+.box p{margin:0;max-width:40em}
+.steps{margin:0;padding:0;list-style:none;counter-reset:s;display:flex;flex-direction:column;gap:8px}
+.steps li{counter-increment:s;display:grid;grid-template-columns:28px 1fr;gap:8px;align-items:start}
+.steps li::before{content:counter(s);font-family:var(--f-mono);font-weight:600;font-size:12px;border:2px solid var(--ink);width:24px;height:24px;display:grid;place-items:center;margin-top:2px}
+.tip{background:var(--accent-soft);border:0;border-left:4px solid var(--accent)}
+.tip h3::before{display:none}
+
+/* demo */
+.demo{background:var(--paper);border:3px solid var(--ink);padding:16px 18px;display:flex;flex-direction:column;gap:12px}
+.demo-h{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.demo-h h3{font-family:var(--f-display);font-weight:400;font-size:20px}
+.demo-h .lab{font-size:11px;letter-spacing:.14em;color:var(--muted);font-weight:700}
+.demo .lead{margin:0;font-size:14px;color:var(--muted)}
+.ctrls{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center}
+.ctrl{display:flex;flex-direction:column;gap:2px;min-width:180px;flex:1 1 180px;max-width:320px}
+.ctrl label{font-size:12.5px;font-weight:700;display:flex;justify-content:space-between;gap:8px}
+.ctrl output{font-family:var(--f-mono);font-weight:600;color:var(--accent)}
+input[type=range]{width:100%;accent-color:var(--accent)}
+.btn{border:2px solid var(--ink);background:var(--paper);padding:6px 14px;font-weight:700;cursor:pointer;font-size:14px}
+.btn.pri{background:var(--ink);color:var(--paper)}
+.btn:active{transform:translateY(1px)}
+.chk{display:flex;gap:6px;align-items:center;font-size:13.5px;font-weight:700;cursor:pointer}
+.chk input{accent-color:var(--accent);width:16px;height:16px}
+.cv{width:100%;min-width:0}
+.cv canvas{display:block}
+.stats{display:flex;flex-wrap:wrap;gap:8px}
+.stat{border:2px solid var(--ink);padding:4px 10px;display:flex;gap:8px;align-items:baseline;font-size:12.5px}
+.stat b{font-family:var(--f-mono);font-size:16px;font-variant-numeric:tabular-nums}
+.verdict{font-weight:700;padding:8px 12px;border:2px solid currentColor;font-size:14px}
+.verdict.good{color:var(--ok)} .verdict.warn{color:var(--s2)} .verdict.bad{color:var(--alert)}
+
+/* check sheet */
+.scroll{overflow-x:auto}
+table.cs{border-collapse:collapse;width:100%;min-width:560px;font-size:13px}
+.cs th,.cs td{border:1.5px solid var(--ink);padding:6px 8px;text-align:left;vertical-align:top}
+.cs thead th{background:var(--ink);color:var(--paper);font-weight:700}
+.cs td.cell{cursor:pointer;min-width:96px}
+.cs td.cell:hover{background:var(--accent-soft)}
+.cs .tally{font-size:15px;letter-spacing:.05em;word-break:break-all;line-height:1.35}
+.cs .n{font-family:var(--f-mono);font-size:11px;color:var(--muted)}
+.cs tfoot td,.cs .tot{font-family:var(--f-mono);font-weight:600;font-variant-numeric:tabular-nums}
+
+/* fishbone */
+.fb svg{width:100%;min-width:640px;height:auto;display:block}
+.fb .bone{cursor:pointer}
+.fb .bone line{stroke:var(--ink);stroke-width:3}
+.fb .bone .sub{stroke-width:1.6}
+.fb .bone rect{fill:var(--paper);stroke:var(--ink);stroke-width:2}
+.fb .bone text{fill:var(--ink);font-size:14px;font-weight:700;font-family:var(--f-body)}
+.fb .bone.on rect{fill:var(--ink)} .fb .bone.on text{fill:var(--paper)}
+.fb .bone.on line{stroke:var(--accent)}
+.fb .bone:focus{outline:none} .fb .bone:focus-visible rect{stroke:var(--accent);stroke-width:4}
+.fb .spine{stroke:var(--ink);stroke-width:5}
+.fb .head{fill:var(--ink)} .fb .headt{fill:var(--paper);font-size:14px;font-weight:700;font-family:var(--f-body)}
+.fb .cnt{fill:var(--accent);font-family:var(--f-mono);font-size:12px;font-weight:600}
+.causes{display:flex;flex-direction:column;gap:6px}
+.causes label{display:flex;gap:8px;align-items:flex-start;font-size:14px;cursor:pointer}
+.causes input{margin-top:5px;accent-color:var(--accent)}
+
+/* summary */
+table.map{border-collapse:collapse;width:100%;min-width:620px;font-size:13.5px}
+.map th,.map td{border-bottom:1.5px solid var(--line);padding:9px 10px;text-align:left;vertical-align:top}
+.map thead th{border-bottom:2.5px solid var(--ink);font-size:12px;letter-spacing:.08em}
+.map td:first-child{font-weight:900;white-space:nowrap}
+.vbar{display:grid;grid-template-columns:repeat(5,1fr);gap:2px;min-width:150px}
+.vbar i{height:10px;background:var(--line)} .vbar i.on{background:var(--accent)}
+.vlab{display:grid;grid-template-columns:repeat(5,1fr);gap:2px;font-size:9.5px;color:var(--muted);text-align:center;min-width:150px}
+.quiz{display:flex;flex-direction:column;gap:14px}
+.q{border:2px solid var(--ink);padding:14px 16px;background:var(--paper)}
+.q p.qt{margin:0 0 8px;font-weight:700}
+.opts{display:flex;flex-direction:column;gap:6px}
+.opts button{text-align:left;border:1.5px solid var(--ink);background:var(--paper);padding:7px 12px;cursor:pointer}
+.opts button.right{background:var(--ok);color:var(--paper);border-color:var(--ok)}
+.opts button.wrong{border-color:var(--alert);color:var(--alert);text-decoration:line-through}
+.exp{margin:8px 0 0;font-size:14px}
+.score{font-family:var(--f-display);font-size:22px}
+
+.foot{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center}
+.done-btn[aria-pressed="true"]{background:var(--ok);border-color:var(--ok);color:var(--paper)}
+.svgdefs{position:absolute;width:0;height:0}
+.chara .pi{fill:var(--paper);stroke:var(--ink)} .chara .f{fill:var(--ink)} .chara .tn{fill:url(#tone);stroke:var(--ink)}
+.chara .ln{fill:none;stroke:var(--ink);stroke-linecap:round;stroke-linejoin:round} .chara .w{fill:var(--paper)} .chara .ac{fill:var(--accent)}
+.chara .bl{stroke:var(--alert);stroke-linecap:round}
+.chara .sw{fill:var(--paper);stroke:var(--ink)}
+#tone-bg{fill:var(--paper)} #tone-dot{fill:var(--muted)}
+@media (prefers-reduced-motion:no-preference){.ep{animation:in .35s ease-out}@keyframes in{from{transform:translateY(6px)}to{transform:none}}}
+</style>
+<link rel="stylesheet" href="player.css">
+</head><body>
+
+<svg class="svgdefs" aria-hidden="true"><defs><pattern id="tone" width="5" height="5" patternUnits="userSpaceOnUse"><rect id="tone-bg" width="5" height="5"/><circle id="tone-dot" cx="2.5" cy="2.5" r="1.1"/></pattern></defs></svg>
+
+<div class="wrap">
+  <header class="cover">
+    <div>
+      <div class="kicker">マンガで学ぶ e-Learning ／ QC7つ道具 × モデルベース開発</div>
+      <h1>シミュレーション<br><em>QC道場</em></h1>
+      <p>シミュレーション結果を「眺める」から「品質判断に使う」へ。新人モデルベースエンジニアが、QC7つ道具を一つずつ身につけながら、実機とズレたモデルを立て直す全7話。各話の終わりに、手を動かせるミニ・シミュレーションがあります。</p>
+      <div class="cast"><span><b>模野ミユ</b>（もでの・みゆ）入社2年目のモデルベースエンジニア</span><span><b>品田先生</b>（しなだ）品質管理一筋35年のベテラン</span></div>
+    </div>
+    <div class="duo" id="duo"></div>
+  </header>
+
+  <nav class="nav" id="nav" aria-label="話の選択"></nav>
+  <div class="progress" id="progress"></div>
+  <main id="main"></main>
+</div>
+
+<script src="voice.js"></script>
+<script src="player.js"></script>
+<script>
+/* ---------- characters ---------- */
+function chara(w, f){
+  let g='';
+  if(w==='m'){
+    g+='<path class="pi" stroke-width="3" d="M12 120 Q16 88 50 86 Q84 88 88 120Z"/>';
+    g+='<path class="ln" stroke-width="2.5" d="M40 88 L50 104 L60 88"/>';
+    g+='<rect class="ac" x="62" y="96" width="12" height="4"/>';
+    g+='<path class="f" d="M20 52 Q18 14 50 14 Q82 14 80 52 L81 76 Q72 80 66 73 L34 73 Q28 80 19 76Z"/>';
+  } else {
+    g+='<path class="tn" stroke-width="3" d="M10 120 Q14 88 50 86 Q86 88 90 120Z"/>';
+    g+='<path class="pi" stroke-width="2.5" d="M42 88 L50 99 L58 88"/>';
+    g+='<path class="f" d="M50 99 L46 112 L50 119 L54 112Z"/>';
+  }
+  g+='<ellipse class="pi" stroke-width="3" cx="50" cy="51" rx="26" ry="29"/>';
+  if(w==='m'){
+    g+='<path class="f" d="M23 50 Q21 19 50 18 Q79 19 77 50 Q71 35 60 30 Q53 41 34 41 Q28 43 23 50Z"/>';
+    g+='<rect class="ac" x="64" y="30" width="9" height="4" transform="rotate(30 68 32)"/>';
+  } else {
+    g+='<path class="tn" stroke-width="2.5" d="M24 46 Q23 19 50 19 Q77 19 76 46 Q73 31 66 29 Q50 35 34 29 Q27 31 24 46Z"/>';
+    g+='<rect class="ln" stroke-width="2.2" x="31" y="45" width="15" height="11" rx="2"/><rect class="ln" stroke-width="2.2" x="54" y="45" width="15" height="11" rx="2"/><path class="ln" stroke-width="2" d="M46 50 L54 50"/>';
+  }
+  // eyes
+  const L = w==='m' ? [40,53] : [38.5,51], R = w==='m' ? [60,53] : [61.5,51];
+  const big = w==='m';
+  const eye=(x,y)=>{
+    if(f==='happy') return `<path class="ln" stroke-width="2.6" d="M${x-5} ${y+1} Q${x} ${y-5} ${x+5} ${y+1}"/>`;
+    if(f==='surprised') return `<circle class="sw" stroke-width="2.2" cx="${x}" cy="${y}" r="${big?5.5:4}"/><circle class="f" cx="${x}" cy="${y}" r="1.6"/>`;
+    if(f==='think') return `<ellipse class="f" cx="${x+1.5}" cy="${y-2}" rx="${big?3:1.8}" ry="${big?4:2.2}"/>`;
+    return big ? `<ellipse class="f" cx="${x}" cy="${y}" rx="3.6" ry="5.2"/><circle class="w" cx="${x+1.2}" cy="${y-2}" r="1.3"/>` : `<circle class="f" cx="${x}" cy="${y}" r="2"/>`;
+  };
+  g+=eye(...L)+eye(...R);
+  // brows
+  const by = w==='m'?43:41, bw = w==='m'?2:3.4;
+  if(f==='worried') g+=`<path class="ln" stroke-width="${bw}" d="M${L[0]-6} ${by+1} L${L[0]+5} ${by-3}"/><path class="ln" stroke-width="${bw}" d="M${R[0]-5} ${by-3} L${R[0]+6} ${by+1}"/>`;
+  else if(f==='surprised') g+=`<path class="ln" stroke-width="${bw}" d="M${L[0]-5} ${by-3} Q${L[0]} ${by-7} ${L[0]+5} ${by-3}"/><path class="ln" stroke-width="${bw}" d="M${R[0]-5} ${by-3} Q${R[0]} ${by-7} ${R[0]+5} ${by-3}"/>`;
+  else if(w==='s') g+=`<path class="ln" stroke-width="${bw}" d="M${L[0]-6} ${by} L${L[0]+6} ${by-1}"/><path class="ln" stroke-width="${bw}" d="M${R[0]-6} ${by-1} L${R[0]+6} ${by}"/>`;
+  // mustache
+  let my = 67;
+  if(w==='s'){ g+='<path class="f" d="M37 64 Q44 59 50 62 Q56 59 63 64 Q56 68 50 66 Q44 68 37 64Z"/>'; my=72; }
+  const mouths={
+    normal:`<path class="ln" stroke-width="2.4" d="M45 ${my} Q50 ${my+4} 55 ${my}"/>`,
+    happy:`<path class="f" d="M43 ${my-1} Q50 ${my+9} 57 ${my-1}Z"/>`,
+    surprised:`<ellipse class="f" cx="50" cy="${my+2}" rx="4" ry="5"/>`,
+    worried:`<path class="ln" stroke-width="2.2" d="M44 ${my+2} Q47 ${my-1} 50 ${my+2} Q53 ${my+5} 56 ${my+2}"/>`,
+    think:`<path class="ln" stroke-width="2.4" d="M46 ${my+1} L54 ${my}"/>`
+  };
+  g+=mouths[f]||mouths.normal;
+  if(w==='m' && (f==='happy'||f==='surprised')) g+='<path class="bl" stroke-width="1.6" d="M30 61 l3 -3 M34 61 l3 -3 M63 61 l3 -3 M67 61 l3 -3"/>';
+  if(f==='worried') g+='<path class="sw" stroke-width="2" d="M80 32 Q76 40 80 43 Q84 40 80 32Z"/>';
+  if(f==='think') g+='<circle class="sw" stroke-width="2" cx="84" cy="22" r="3"/><circle class="sw" stroke-width="2" cx="91" cy="12" r="5"/>';
+  return `<svg class="chara" viewBox="0 0 100 120" role="img" aria-label="${w==='m'?'ミユ':'品田先生'}">${g}</svg>`;
+}
+document.getElementById('duo').innerHTML = chara('m','happy') + chara('s','normal');
+
+/* ---------- content ---------- */
+const CH = [
+ {id:'graph', tool:'グラフ', title:'ズレてる…!?',
+  panels:[
+   {w:'n', t:'とある部品メーカーの開発部。模野ミユは、電動アクチュエータの位置制御モデルでシミュレーションを終え、初めての実機試験の結果を受け取った。', wide:1},
+   {w:'m', f:'surprised', t:'先生！ 実機の結果とシミュレーションが合わないんです！', fx:'ズレてる!?', lines:1},
+   {w:'s', f:'normal', t:'数値の表を並べても何も見えん。まず同じ時間軸に重ねて描いてみなさい。QC7つ道具の基本、グラフじゃ。'},
+   {w:'m', f:'think', t:'重ねてみると…立ち上がりは合ってるのに、オーバーシュートがシミュの方がずっと大きい。', tone:1},
+   {w:'s', f:'happy', t:'ズレの「形」が見えれば原因の当たりがつく。減衰が足りないモデルかもしれんな。'}
+  ],
+  why:'モデルの出力は膨大な時系列データです。表のままでは、ズレがオフセットなのか、ゲインなのか、遅れなのか、振動なのか判別できません。シミュレーションと実測を重ね描きし、残差（実測−シミュ）も描けば「どこが・どう」違うかが一目でわかります。これがモデル検証（Validation）の第一歩です。',
+  steps:['比較する信号と評価区間を決める（例：ステップ入力後 0〜1.5 秒）','時間軸と単位をそろえて重ね描きする。サンプリング周期が違えば補間する','下段に残差グラフを描く','ズレの形を分類する：オフセット／ゲイン／遅れ／振動','RMSE、オーバーシュート量、整定時間などの数値を併記する'],
+  tip:'グラフの種類は目的で選びます。時系列の変化は折れ線、条件間の比較は棒、構成比は帯、複数指標のバランスはレーダー。比較するグラフは縦軸の範囲を必ずそろえましょう。',
+  demo:'graph'},
+ {id:'check', tool:'チェックシート', title:'数えなきゃ始まらない',
+  panels:[
+   {w:'s', f:'normal', t:'ズレはその1回だけかね？ 条件を変えて何度も回して、どんなズレが何回出たか記録しておるか？'},
+   {w:'m', f:'worried', t:'えっと…毎回グラフを眺めて、なんとなく覚えてます…'},
+   {w:'s', f:'normal', t:'記録の「型」を先に決める。それがチェックシートじゃ。縦に条件、横に現象、マスに正の字で数える。', wide:1, tone:1},
+   {w:'m', f:'happy', t:'判定基準を決めておけば、実行スクリプトが自動でマスを埋めてくれる！ 何百ケースでも数えられます！', fx:'自動化!'}
+  ],
+  why:'MBDではパラメータスイープやテストケースを何百・何千と回せます。ところが「何を数えるか」を決めずに回すと、結果は散らばったまま残りません。チェックシートで記録項目（実行条件・現象・判定基準）を先に定義すれば、自動集計ができ、後の層別やパレート図にそのままつながります。モデルレビューやモデリングガイドライン準拠の点検表としても使えます。',
+  steps:['目的を決める（どの条件で、どの不具合が出るかを知りたい）','縦軸に実行条件（温度・負荷・電圧など）、横軸に現象・判定項目を置く','判定基準を数値で決める（例：オーバーシュート 15% 超で「振動過大」）','実行スクリプトから自動で記入する','合計を出し、次のパレート図に渡す'],
+  tip:'「その他」の件数が増えてきたら、項目の見直しどきです。実行日時、モデルの版数、ソルバ設定も記録欄に必ず入れておくと、後で原因を追えます。',
+  demo:'check'},
+ {id:'pareto', tool:'パレート図', title:'全部はやらない',
+  panels:[
+   {w:'m', f:'worried', t:'不具合が4種類も…全部いっぺんに直すのは無理です〜'},
+   {w:'s', f:'normal', t:'件数の多い順に棒を並べて、累積比率の線を重ねる。パレート図じゃ。'},
+   {w:'m', f:'surprised', t:'上位2項目だけで全体の8割を超えてる！', fx:'8割!?', lines:1, wide:1},
+   {w:'s', f:'happy', t:'「重要な少数」から潰すのが鉄則じゃ。対策後に同じ分類で描き直せば、効果もはっきり示せる。'}
+  ],
+  why:'シミュレーションで見つかる問題（要件違反、モデル不具合、レビュー指摘）は数が多く、工数は限られています。パレート図は、どこに力を注ぐかを決める道具です。感度分析で出力ばらつきへの寄与をパラメータ別に並べるのも同じ考え方。対策前後を同じ分類で比べれば、改善効果を数字で説明できます。',
+  steps:['チェックシートの集計を項目別にまとめる','件数（または影響度・手戻り工数）の多い順に棒を並べる。「その他」は最後','累積比率の折れ線を重ねる','累積 70〜80% に入る項目を重点対策にする','対策後に同じ分類・同じ軸で描き直して比べる'],
+  tip:'件数だけでなく、安全への影響や手戻り工数で重みづけしたパレート図も作ると、判断を誤りにくくなります。上のパレート図は、第2話のチェックシートの集計とつながっています。',
+  demo:'pareto'},
+ {id:'fishbone', tool:'特性要因図', title:'なぜ振動する？',
+  panels:[
+   {w:'m', f:'think', t:'1位は「振動過大」。でも、原因の候補が思いつきすぎて頭がぐちゃぐちゃです…'},
+   {w:'s', f:'normal', t:'魚の骨に整理しよう。頭に「特性」、大骨に要因の大分類を置く。'},
+   {w:'n', t:'製造現場の 4M（人・機械・材料・方法）を、シミュレーション向けに読み替えるのがコツ。', wide:1},
+   {w:'m', f:'happy', t:'モデル構造、パラメータ、ソルバ、入力条件、検証データ…骨にすると抜け漏れが見えます！', tone:1},
+   {w:'s', f:'happy', t:'そう。「モデルが悪い」と決めつける前に、比べている実測側も疑うんじゃ。'}
+  ],
+  why:'シミュレーションと実機のズレには、モデルの簡略化、パラメータの同定誤差、数値計算の設定、境界条件、さらには比較対象である実測データ側の誤差まで、性質の違う要因が絡みます。特性要因図で体系的に洗い出すと、思い込みで一つの要因に飛びつくのを防げます。チームでの要因ブレインストーミングの土台にもなります。',
+  steps:['特性（結果）を具体的に書く：「高負荷時のオーバーシュートがシミュで 8 ポイント大きい」','大骨を決める（下図の6分類が目安）','「なぜ？」を繰り返して中骨・小骨へ展開する','重要そうな要因に印をつけ、散布図や追加シミュレーションで検証する','検証結果を図に書き戻し、チームで共有する'],
+  tip:'要因は「名詞＋状態」で書くと検証できる形になります。✕「パラメータ」→ ○「減衰係数がカタログ値のまま」。',
+  demo:'fishbone'},
+ {id:'scatter', tool:'散布図', title:'混ぜると隠れる',
+  panels:[
+   {w:'s', f:'normal', t:'怪しい要因が見つかったら、本当に効いているかを確かめる番じゃ。'},
+   {w:'m', f:'think', t:'全条件の実測値とシミュ値を散布図に…ほぼ 45 度線に乗ってます。問題なし…？'},
+   {w:'m', f:'surprised', t:'温度で色分けしたら、低温だけ線から外れてる！', fx:'層別!', lines:1, wide:1},
+   {w:'s', f:'happy', t:'それが層別じゃ。混ぜると隠れるものが、分けると見える。減衰係数の温度依存を入れてみなさい。'}
+  ],
+  why:'散布図は、2つの量の関係を見る道具です。横軸に実測、縦軸にシミュレーションを取れば、理想は y＝x の 45 度線上に並びます。パラメータと応答の関係（感度）や、実験計画（DOE）の傾向も読めます。条件ごとに色分け（層別）すると、特定条件でだけモデルが外れる様子を発見できます。',
+  steps:['横軸に実測値、縦軸にシミュレーション値を取る（または横＝パラメータ、縦＝応答）','y＝x の線を引き、点の外れ方を見る','相関係数 r と RMSE を計算する','温度・負荷・ロットなどの条件で層別し、色と形を変える','外れた層について特性要因図に戻り、原因を絞り込む'],
+  tip:'相関があっても因果関係とは限りません。ただしシミュレーションなら、疑わしいパラメータだけを動かして因果を直接確かめられます。これはMBDの大きな強みです。',
+  demo:'scatter'},
+ {id:'hist', tool:'ヒストグラム', title:'ばらつきを設計する',
+  panels:[
+   {w:'m', f:'happy', t:'モデルが実機に合いました！ 次は量産の部品ばらつきがあっても規格に入るか確かめたいです。'},
+   {w:'s', f:'normal', t:'部品公差を乱数で振って何千回も回す。モンテカルロシミュレーションじゃ。結果はヒストグラムで見る。'},
+   {w:'m', f:'worried', t:'平均は規格の中なのに、すそが上限を超えてる…', tone:1, wide:1},
+   {w:'s', f:'normal', t:'分布の形と規格の位置関係を見るんじゃ。Cpk で数値にすれば、試作の前に工程能力を予測できる。'}
+  ],
+  why:'試作品数台では見えない量産時のばらつきを、モンテカルロシミュレーションで事前に評価できます。ヒストグラムで分布の形（正規型・偏り・二山）と規格限界との位置を確認し、Cp／Cpk で工程能力を数値化します。二山の分布が出たら層別のサインです。',
+  steps:['ばらつかせるパラメータと分布を決める（例：公差 ±3σ として σ を設定）','1000 回以上シミュレーションを実行する','応答を区間に分けて度数を数え、柱状図にする','規格上限（USL）・下限（LSL）の線を書き込む','平均・標準偏差・Cpk を計算し、Cpk ≥ 1.33 を目安に判断する'],
+  tip:'二山の分布は、異なる母集団が混ざっているサインです（例：2社の部品を混用）。層別して別々に描きましょう。公称値を動かす（ロバスト設計）か、公差を締める（コスト増）か、の判断材料にもなります。',
+  demo:'hist'},
+ {id:'control', tool:'管理図', title:'良い状態を保ち続ける',
+  panels:[
+   {w:'m', f:'worried', t:'モデルを毎週更新してたら、いつの間にか結果が少しずつ変わってて…'},
+   {w:'s', f:'normal', t:'回帰テストのKPIを版ごとに打点して、管理限界を引く。管理図じゃ。'},
+   {w:'m', f:'surprised', t:'途中の版から点が上側に偏ってる！ 限界の内側でも、片側に7点続いたら異常のサイン…！', fx:'連続7点!', lines:1, wide:1},
+   {w:'s', f:'happy', t:'偶然のばらつきと、原因のある変化を見分けるのが管理図の役目じゃ。デジタルツインで実機との差を見張るのにも使えるぞ。'},
+   {w:'n', t:'こうしてミユのモデルは、実機と合い、量産ばらつきを織り込み、変化を見張れるモデルになった。── 完 ──', wide:1}
+  ],
+  why:'MBDではモデルが継続的に更新され、CIで回帰テストが自動実行されます。KPI（整定時間、誤差、計算時間など）を版数順に打点し、管理限界（中心線 ±3σ）を引けば、許容範囲の揺らぎか、変更による変化かを判断できます。運用中のデジタルツインでも、実測との残差を管理図で監視すれば、モデルの劣化や設備の異常を早期に検知できます。',
+  steps:['監視するKPIを決める（例：標準シナリオでの整定時間）','安定期間の 20 点程度から中心線 CL と管理限界 UCL／LCL を計算する','新しい結果を時系列で打点する','判定ルールを当てはめる：限界外の点、中心線の片側に連続7点、など','異常が出たら変更履歴を調べ、特性要因図で原因を追う'],
+  tip:'規格限界（合否の線）と管理限界（安定性の線）は別物です。規格内に収まっていても、管理限界の外や連続点が出たら「何かが変わった」合図です。',
+  demo:'control'}
+];
+const SUMMARY = {id:'summary', tool:'まとめ', title:'7つ道具の地図とテスト',
+  panels:[{w:'s', f:'happy', t:'7つの道具は、開発のどの段階で何に使うかを押さえておけば、ばらばらの知識ではなく一つの流れになる。最後に腕試しじゃ。', wide:1}],
+  why:'グラフでズレを<b>見つけ</b>、チェックシートで<b>数え</b>、パレート図で<b>絞り</b>、特性要因図で原因を<b>洗い出し</b>、散布図で<b>確かめ</b>、ヒストグラムでばらつきを<b>設計し</b>、管理図で状態を<b>保つ</b>。シミュレーションは何度でも安く回せるので、この一巡を実機試験の前に何度も回せます。'};
+const ORDER = [...CH.map(c=>c.id),'summary'];
+
+/* ---------- state ---------- */
+let done = new Set();
+try{ done = new Set(JSON.parse(localStorage.getItem('qc7sim-done')||'[]')); }catch(e){}
+function saveDone(){ try{ localStorage.setItem('qc7sim-done', JSON.stringify([...done])); }catch(e){} }
+let current = 'graph', redraw = null;
+
+/* ---------- helpers ---------- */
+function C(){ const s=getComputedStyle(document.documentElement); const g=k=>s.getPropertyValue(k).trim();
+  return {ink:g('--ink'),paper:g('--paper'),muted:g('--muted'),tone:g('--tone'),line:g('--line'),accent:g('--accent'),alert:g('--alert'),ok:g('--ok'),s2:g('--s2'),s3:g('--s3'),soft:g('--accent-soft')}; }
+function setup(c,h){ const dpr=window.devicePixelRatio||1; const w=Math.max(280,c.parentElement.clientWidth); c.style.width=w+'px'; c.style.height=h+'px'; c.width=w*dpr; c.height=h*dpr; const x=c.getContext('2d'); x.setTransform(dpr,0,0,dpr,0,0); return {x,w,h}; }
+function rng(seed){ return function(){ seed|=0; seed=seed+0x6D2B79F5|0; let t=Math.imul(seed^seed>>>15,1|seed); t=t+Math.imul(t^t>>>7,61|t)^t; return ((t^t>>>14)>>>0)/4294967296; }; }
+function gauss(r){ let u=0,v=0; while(u===0)u=r(); while(v===0)v=r(); return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v); }
+const MONO='"JetBrains Mono",ui-monospace,monospace', BODY='"Zen Kaku Gothic New","Hiragino Sans",sans-serif';
+function frame(x,o,col){ // o:{l,r,t,b,w,h,x0,x1,y0,y1,xt,yt,xf,yf,xl,yl}
+  const sx=v=>o.l+(v-o.x0)/(o.x1-o.x0)*(o.w-o.l-o.r), sy=v=>o.h-o.b-(v-o.y0)/(o.y1-o.y0)*(o.h-o.t-o.b);
+  x.lineWidth=1; x.font='11px '+MONO; x.fillStyle=col.muted;
+  (o.yt||[]).forEach(v=>{ x.strokeStyle=col.line; x.beginPath(); x.moveTo(o.l,sy(v)); x.lineTo(o.w-o.r,sy(v)); x.stroke(); x.textAlign='right'; x.textBaseline='middle'; x.fillText(o.yf?o.yf(v):v, o.l-6, sy(v)); });
+  (o.xt||[]).forEach(v=>{ x.textAlign='center'; x.textBaseline='top'; x.fillText(o.xf?o.xf(v):v, sx(v), o.h-o.b+6); });
+  x.strokeStyle=col.ink; x.lineWidth=1.5; x.beginPath(); x.moveTo(o.l,o.t); x.lineTo(o.l,o.h-o.b); x.lineTo(o.w-o.r,o.h-o.b); x.stroke();
+  x.font='12px '+BODY; x.fillStyle=col.muted;
+  if(o.xl){ x.textAlign='right'; x.textBaseline='bottom'; x.fillText(o.xl,o.w-o.r,o.h-o.b-4); }
+  if(o.yl){ x.textAlign='left'; x.textBaseline='top'; x.fillText(o.yl,o.l+6,o.t); }
+  return {sx,sy};
+}
+const $=(s,r=document)=>r.querySelector(s);
+function slider(id,label,min,max,step,val,fmt){ return `<div class="ctrl"><label for="${id}">${label}<output id="${id}-o">${fmt(val)}</output></label><input type="range" id="${id}" min="${min}" max="${max}" step="${step}" value="${val}"></div>`; }
+function stat(label,id){ return `<div class="stat">${label}<b id="${id}">–</b></div>`; }
+
+/* ---------- demos ---------- */
+const DEMO = {};
+
+/* 1 graph */
+function stepResp(t,z,wn,d){ if(t<d) return 0; t-=d; z=Math.min(z,0.995); const wd=wn*Math.sqrt(1-z*z), ph=Math.acos(z); return 1-Math.exp(-z*wn*t)/Math.sqrt(1-z*z)*Math.sin(wd*t+ph); }
+const MEAS = (()=>{ const r=rng(7), a=[]; for(let i=0;i<=150;i++){ const t=i*0.01; a.push([t, stepResp(t,0.45,9,0.03)+gauss(r)*0.012]); } return a; })();
+DEMO.graph = {
+  html:`<p class="lead">実測（黒い点）に、シミュレーション（青い線）を重ねています。減衰比と固有角振動数のパラメータを動かして、モデルを実測に合わせてみましょう。下段は残差です。</p>
+  <div class="ctrls">${slider('gz','減衰比 ζ',0.1,0.9,0.01,0.25,v=>(+v).toFixed(2))}${slider('gw','固有角振動数 ωn [rad/s]',5,14,0.1,9,v=>(+v).toFixed(1))}</div>
+  <div class="cv"><canvas id="gcv"></canvas></div>
+  <div class="stats">${stat('RMSE','g-rmse')}${stat('オーバーシュート シミュ','g-os')}${stat('オーバーシュート 実測','g-om')}</div>
+  <div class="verdict" id="g-v"></div>`,
+  init(){ ['gz','gw'].forEach(id=>$('#'+id).addEventListener('input',e=>{ $('#'+id+'-o').textContent=(+e.target.value).toFixed(id==='gz'?2:1); this.draw(); })); this.draw(); },
+  draw(){
+    const z=+$('#gz').value, wn=+$('#gw').value, col=C();
+    const {x,w,h}=setup($('#gcv'),360); x.clearRect(0,0,w,h);
+    const sim=MEAS.map(([t])=>[t,stepResp(t,z,wn,0)]);
+    let se=0; MEAS.forEach(([t,y],i)=>se+=(y-sim[i][1])**2); const rmse=Math.sqrt(se/MEAS.length);
+    const osS=(Math.max(...sim.map(p=>p[1]))-1)*100, osM=(Math.max(...MEAS.map(p=>stepResp(p[0],0.45,9,0.03)))-1)*100;
+    const top={l:44,r:14,t:10,b:28,w,h:250,x0:0,x1:1.5,y0:0,y1:1.8,xt:[0,0.3,0.6,0.9,1.2,1.5],yt:[0,0.5,1,1.5],xf:v=>v.toFixed(1),xl:'時間 [s]',yl:'位置（正規化）'};
+    const f=frame(x,top,col);
+    x.setLineDash([4,4]); x.strokeStyle=col.muted; x.lineWidth=1; x.beginPath(); x.moveTo(f.sx(0),f.sy(1)); x.lineTo(f.sx(1.5),f.sy(1)); x.stroke(); x.setLineDash([]);
+    x.fillStyle=col.ink; MEAS.forEach(([t,y])=>{ x.beginPath(); x.arc(f.sx(t),f.sy(y),1.9,0,7); x.fill(); });
+    x.strokeStyle=col.accent; x.lineWidth=2.5; x.beginPath(); sim.forEach(([t,y],i)=>i?x.lineTo(f.sx(t),f.sy(y)):x.moveTo(f.sx(t),f.sy(y))); x.stroke();
+    // legend
+    x.font='12px '+BODY; x.textAlign='left'; x.textBaseline='middle';
+    x.fillStyle=col.ink; x.beginPath(); x.arc(w-150,22,3,0,7); x.fill(); x.fillText('実測',w-142,22);
+    x.strokeStyle=col.accent; x.lineWidth=2.5; x.beginPath(); x.moveTo(w-100,22); x.lineTo(w-84,22); x.stroke(); x.fillStyle=col.ink; x.fillText('シミュ',w-80,22);
+    // residual
+    x.save(); x.translate(0,260);
+    const bot={l:44,r:14,t:6,b:22,w,h:100,x0:0,x1:1.5,y0:-0.6,y1:0.6,xt:[],yt:[-0.5,0,0.5],yl:'残差（実測−シミュ）'};
+    const g=frame(x,bot,col);
+    x.strokeStyle=col.alert; x.lineWidth=1.8; x.beginPath(); MEAS.forEach(([t,y],i)=>{ const v=Math.max(-0.6,Math.min(0.6,y-sim[i][1])); i?x.lineTo(g.sx(t),g.sy(v)):x.moveTo(g.sx(t),g.sy(v)); }); x.stroke();
+    x.restore();
+    $('#g-rmse').textContent=rmse.toFixed(3); $('#g-os').textContent=osS.toFixed(1)+'%'; $('#g-om').textContent=osM.toFixed(1)+'%';
+    const v=$('#g-v');
+    if(rmse<0.03){ v.className='verdict good'; v.textContent='よく一致しています。残差がゼロのまわりで不規則に揺れるだけになれば、残りは計測ノイズです。'; }
+    else if(rmse<0.07){ v.className='verdict warn'; v.textContent='あと一歩。残差に周期的な波が残っていれば減衰比、ピーク位置がずれていれば固有角振動数を調整しましょう。'; }
+    else { v.className='verdict bad'; v.textContent= osS>osM+5 ? 'シミュの振動が大きすぎます。減衰比 ζ を上げてみましょう。' : (osS<osM-5 ? 'シミュの方が振動が小さすぎます。減衰比 ζ を下げてみましょう。':'振動の周期がずれています。固有角振動数 ωn を調整しましょう。'); }
+  }
+};
+
+/* 2 check sheet */
+const ROWS=['低温 −20℃','常温 25℃','高温 80℃','高負荷 150%'], COLS=['振動過大','応答遅れ','定常偏差','計算エラー'];
+const INIT=[[9,6,2,3],[4,3,2,0],[6,9,3,1],[23,7,2,2]];
+let CNT=INIT.map(r=>r.slice()), RUNS=160;
+function tally(n){ const p=['','一','丅','下','止']; return '正'.repeat(Math.floor(n/5))+p[n%5]; }
+DEMO.check = {
+  html:`<p class="lead">これまでのシミュレーション実行（160ケース）を条件×現象で記録したチェックシートです。マスをタップすると1件記録されます。「50ケース自動実行」で、判定スクリプトが記入する様子を試せます。</p>
+  <div class="ctrls"><button class="btn pri" id="c-run">50ケース自動実行</button><button class="btn" id="c-reset">初期データに戻す</button><span class="progress" id="c-runs"></span></div>
+  <div class="scroll"><table class="cs" id="cs"></table></div>
+  <div class="verdict good" id="c-v"></div>`,
+  init(){
+    $('#c-run').onclick=()=>{ const r=rng(Date.now()&0xffff); for(let i=0;i<50;i++){ RUNS++; const row=Math.floor(r()*4); if(r()<0.55) continue; const wts=INIT[row], tot=wts.reduce((a,b)=>a+b,0); let u=r()*tot, c=0; while(u>wts[c]){u-=wts[c];c++;} CNT[row][c]++; } this.draw(); };
+    $('#c-reset').onclick=()=>{ CNT=INIT.map(r=>r.slice()); RUNS=160; this.draw(); };
+    this.draw();
+  },
+  draw(){
+    const ct=COLS.map((_,j)=>CNT.reduce((a,r)=>a+r[j],0)), all=ct.reduce((a,b)=>a+b,0);
+    let h='<thead><tr><th>実行条件 ＼ 現象</th>'+COLS.map(c=>`<th>${c}</th>`).join('')+'<th>計</th></tr></thead><tbody>';
+    CNT.forEach((r,i)=>{ h+=`<tr><th>${ROWS[i]}</th>`+r.map((n,j)=>`<td class="cell" tabindex="0" data-i="${i}" data-j="${j}" aria-label="${ROWS[i]} ${COLS[j]} ${n}件、押すと1件追加"><div class="tally">${tally(n)||'　'}</div><div class="n">${n}</div></td>`).join('')+`<td class="tot">${r.reduce((a,b)=>a+b,0)}</td></tr>`; });
+    h+='</tbody><tfoot><tr><td><b>計</b></td>'+ct.map(n=>`<td>${n}</td>`).join('')+`<td>${all}</td></tr></tfoot>`;
+    const t=$('#cs'); t.innerHTML=h;
+    t.querySelectorAll('td.cell').forEach(td=>{ const add=()=>{ CNT[td.dataset.i][td.dataset.j]++; RUNS++; this.draw(); const n=$(`td.cell[data-i="${td.dataset.i}"][data-j="${td.dataset.j}"]`); n&&n.focus(); }; td.onclick=add; td.onkeydown=e=>{ if(e.key==='Enter'||e.key===' '){e.preventDefault();add();} }; });
+    $('#c-runs').textContent=`実行ケース数 ${RUNS} ／ 不具合記録 ${all} 件`;
+    let mi=0,mj=0; CNT.forEach((r,i)=>r.forEach((n,j)=>{ if(n>CNT[mi][mj]){mi=i;mj=j;} }));
+    $('#c-v').textContent=`いちばん多いマスは「${ROWS[mi]} × ${COLS[mj]}」の ${CNT[mi][mj]} 件。条件で偏りがあることが、数えて初めてわかります。この集計は次の話のパレート図に使われます。`;
+  }
+};
+
+/* 3 pareto */
+DEMO.pareto = {
+  html:`<p class="lead">第2話のチェックシートの列合計から作ったパレート図です。「対策後」に切り替えると、上位項目（振動過大）に対策を打った後の姿を確認できます。</p>
+  <div class="ctrls"><label class="chk"><input type="checkbox" id="p-after"> 対策後を表示（減衰係数の温度依存を反映）</label></div>
+  <div class="cv"><canvas id="pcv"></canvas></div>
+  <div class="stats">${stat('総件数','p-tot')}${stat('重点項目','p-vital')}</div>
+  <div class="verdict good" id="p-v"></div>`,
+  init(){ $('#p-after').onchange=()=>this.draw(); this.draw(); },
+  draw(){
+    const after=$('#p-after').checked, col=C();
+    let d=COLS.map((n,j)=>({n,v:CNT.reduce((a,r)=>a+r[j],0)}));
+    const before=d.reduce((a,b)=>a+b.v,0);
+    if(after){ d=d.map(o=>({n:o.n, v:o.n==='振動過大'?Math.round(o.v*0.18):o.n==='応答遅れ'?Math.round(o.v*0.7):o.v})); }
+    d.sort((a,b)=>b.v-a.v);
+    const tot=d.reduce((a,b)=>a+b.v,0)||1, Y1=after?before:tot;
+    const {x,w,h}=setup($('#pcv'),300); x.clearRect(0,0,w,h);
+    const o={l:44,r:48,t:16,b:30,w,h,x0:0,x1:d.length,y0:0,y1:Y1,yt:[0,Math.round(Y1/4),Math.round(Y1/2),Math.round(Y1*3/4),Y1],xt:[],yl:'件数'};
+    const f=frame(x,o,col);
+    // right axis
+    x.fillStyle=col.muted; x.font='11px '+MONO; x.textAlign='left'; x.textBaseline='middle';
+    [0,25,50,75,100].forEach(p=>x.fillText(p+'%',w-o.r+6,f.sy(Y1*p/100*(tot/Y1)*(Y1/tot)) ));
+    const py=p=>o.t+(1-p/100)*(h-o.t-o.b);
+    x.setLineDash([5,4]); x.strokeStyle=col.muted; x.lineWidth=1; x.beginPath(); x.moveTo(o.l,py(80)); x.lineTo(w-o.r,py(80)); x.stroke(); x.setLineDash([]);
+    x.fillStyle=col.muted; x.font='11px '+BODY; x.textAlign='right'; x.textBaseline='bottom'; x.fillText('累積80%',w-o.r-4,py(80)-2);
+    let cum=0, pts=[], vital=[];
+    const bw=(w-o.l-o.r)/d.length;
+    d.forEach((o2,i)=>{ const prev=cum; cum+=o2.v; const isV = prev/tot<0.8 && o2.v>0; if(isV) vital.push(o2.n);
+      x.fillStyle=isV?col.accent:col.tone; const x0=o.l+i*bw+bw*0.14; x.fillRect(x0,f.sy(o2.v),bw*0.72,f.sy(0)-f.sy(o2.v));
+      x.strokeStyle=col.ink; x.lineWidth=1.5; x.strokeRect(x0,f.sy(o2.v),bw*0.72,f.sy(0)-f.sy(o2.v));
+      x.fillStyle=col.ink; x.font='600 12px '+MONO; x.textAlign='center'; x.textBaseline='bottom'; x.fillText(o2.v,x0+bw*0.36,f.sy(o2.v)-3);
+      x.font='12px '+BODY; x.textBaseline='top'; x.fillText(o2.n,x0+bw*0.36,h-o.b+7);
+      pts.push([o.l+(i+1)*bw, py(cum/tot*100)]); });
+    x.strokeStyle=col.alert; x.lineWidth=2; x.beginPath(); x.moveTo(o.l,py(0)); pts.forEach(p=>x.lineTo(p[0],p[1])); x.stroke();
+    x.fillStyle=col.alert; pts.forEach(p=>{ x.beginPath(); x.arc(p[0],p[1],3.5,0,7); x.fill(); });
+    $('#p-tot').textContent=tot+(after?` (${before}→)`:'');
+    $('#p-vital').textContent=vital.join('・');
+    const top2=d.slice(0,2).reduce((a,b)=>a+b.v,0);
+    $('#p-v').textContent= after ? `対策後の総件数は ${before} → ${tot} 件（${Math.round((1-tot/before)*100)}% 減）。同じ縦軸で比べると、棒の高さの変化がそのまま効果になります。次の重点は「${d[0].n}」です。`
+      : `上位2項目「${d[0].n}」「${d[1].n}」で全体の ${Math.round(top2/tot*100)}% を占めます。ここから手をつけるのが最も効率的です。`;
+  }
+};
+
+/* 4 fishbone */
+const BONES=[
+ {n:'モデル構造',c:['摩擦モデルが粘性摩擦のみ（クーロン摩擦なし）','ギアのバックラッシュを考慮していない','高次の振動モードを省略している']},
+ {n:'パラメータ',c:['減衰係数がカタログ値のまま','グリス粘度の温度依存が未反映','慣性モーメントの個体差を見ていない']},
+ {n:'ソルバ・数値計算',c:['固定ステップ幅が制御周期に対して粗い','代数ループを遅延で切っている','相対許容誤差が緩すぎる']},
+ {n:'入力・境界条件',c:['負荷プロファイルを理想ステップで与えている','電源電圧を一定と仮定している','初期位置・初期温度が試験と異なる']},
+ {n:'検証データ（計測）',c:['センサ内部フィルタによる遅れ','実機のサンプリング周期が粗い','試験時の雰囲気温度が未記録']},
+ {n:'人・プロセス',c:['比較したモデルの版数を取り違えた','モデルの前提条件が試験担当に共有されていない','パラメータ変更のレビューを省略した']}
+];
+let FB_SEL=1, FB_MARK=new Set(['1-0','1-1']);
+DEMO.fishbone = {
+  html:`<p class="lead">特性「高負荷時のオーバーシュートが、シミュレーションで実機より 8 ポイント大きい」の特性要因図です。大骨をタップすると小骨（要因）が表示されます。検証すべき要因にチェックを入れましょう。</p>
+  <div class="scroll fb" id="fbw"></div>
+  <div class="box" style="border-width:2px"><h3 id="fb-h"></h3><div class="causes" id="fb-c"></div></div>
+  <div class="verdict good" id="fb-v"></div>`,
+  init(){ this.draw(); },
+  draw(){
+    const W=760,H=360, sy=180, xs=[150,320,490];
+    let s=`<svg viewBox="0 0 ${W} ${H}" role="group" aria-label="特性要因図"><line class="spine" x1="30" y1="${sy}" x2="600" y2="${sy}"/>`;
+    s+=`<path class="head" d="M600 ${sy-48} L740 ${sy-48} Q752 ${sy} 740 ${sy+48} L600 ${sy+48}Z"/><text class="headt" x="612" y="${sy-14}">高負荷時の</text><text class="headt" x="612" y="${sy+6}">オーバーシュート</text><text class="headt" x="612" y="${sy+26}">差 +8pt</text>`;
+    BONES.forEach((b,i)=>{
+      const up=i<3, bx=xs[i%3], ex=bx-90, ey=up?52:H-52;
+      const marks=b.c.filter((_,k)=>FB_MARK.has(i+'-'+k)).length;
+      s+=`<g class="bone${FB_SEL===i?' on':''}" data-i="${i}" tabindex="0" role="button" aria-label="${b.n}"><line x1="${ex}" y1="${ey}" x2="${bx}" y2="${sy}"/>`;
+      b.c.forEach((_,k)=>{ const t=(k+1)/4, px=ex+(bx-ex)*t, py=ey+(sy-ey)*t; s+=`<line class="sub" x1="${px-38}" y1="${py}" x2="${px}" y2="${py}"/>`; });
+      const tw=b.n.length*14+20, ty=up?ey-30:ey+4;
+      s+=`<rect x="${ex-tw/2}" y="${ty}" width="${tw}" height="26"/><text x="${ex}" y="${ty+18}" text-anchor="middle">${b.n}</text>`;
+      if(marks) s+=`<text class="cnt" x="${ex+tw/2+6}" y="${ty+18}">✓${marks}</text>`;
+      s+='</g>';
+    });
+    s+='</svg>';
+    $('#fbw').innerHTML=s;
+    $('#fbw').querySelectorAll('.bone').forEach(g=>{ const go=()=>{ FB_SEL=+g.dataset.i; this.draw(); const n=$(`#fbw .bone[data-i="${FB_SEL}"]`); n&&n.focus(); }; g.onclick=go; g.onkeydown=e=>{ if(e.key==='Enter'||e.key===' '){e.preventDefault();go();} }; });
+    const b=BONES[FB_SEL]; $('#fb-h').textContent='大骨：'+b.n;
+    $('#fb-c').innerHTML=b.c.map((c,k)=>`<label><input type="checkbox" id="fb-${FB_SEL}-${k}" ${FB_MARK.has(FB_SEL+'-'+k)?'checked':''}> ${c}</label>`).join('');
+    $('#fb-c').querySelectorAll('input').forEach(inp=>inp.onchange=()=>{ const k=inp.id.slice(3); inp.checked?FB_MARK.add(k):FB_MARK.delete(k); this.draw(); });
+    const n=FB_MARK.size;
+    $('#fb-v').textContent = n ? `要検証の要因：${n} 件。チェックした要因は、次の話の散布図や追加シミュレーションで「本当に効いているか」を確かめます。` : '検証すべき要因にチェックを入れてみましょう。';
+  }
+};
+
+/* 5 scatter */
+const SC=(()=>{ const r=rng(21), a=[]; [['低温',0],['常温',1],['高温',2]].forEach(([n,k])=>{ for(let i=0;i<14;i++){ const m=4+r()*14+(k===0?1.5:0); a.push({k,m,e:gauss(r)*0.55}); } }); return a; })();
+DEMO.scatter = {
+  html:`<p class="lead">横軸に実測、縦軸にシミュレーションのオーバーシュート量 [%] を取った散布図です。まず「層別して表示」をオンにし、次に温度依存の反映度を上げていきましょう。</p>
+  <div class="ctrls"><label class="chk"><input type="checkbox" id="s-strat"> 層別して表示（試験温度で色・形を分ける）</label>${slider('s-fix','減衰係数の温度依存の反映度',0,100,5,0,v=>v+'%')}</div>
+  <div class="cv"><canvas id="scv"></canvas></div>
+  <div class="stats" id="s-stats"></div>
+  <div class="verdict" id="s-v"></div>`,
+  init(){ $('#s-strat').onchange=()=>this.draw(); $('#s-fix').oninput=e=>{ $('#s-fix-o').textContent=e.target.value+'%'; this.draw(); }; this.draw(); },
+  draw(){
+    const st=$('#s-strat').checked, fix=+$('#s-fix').value/100, col=C();
+    const pts=SC.map(p=>({k:p.k,x:p.m,y:p.m+p.e+(p.k===0?-4.2*(1-fix):0)}));
+    const {x,w,h}=setup($('#scv'),340); x.clearRect(0,0,w,h);
+    const o={l:44,r:14,t:12,b:30,w,h,x0:0,x1:22,y0:0,y1:22,xt:[0,5,10,15,20],yt:[0,5,10,15,20],xl:'実測 [%]',yl:'シミュレーション [%]'};
+    const f=frame(x,o,col);
+    x.setLineDash([6,4]); x.strokeStyle=col.muted; x.lineWidth=1.2; x.beginPath(); x.moveTo(f.sx(0),f.sy(0)); x.lineTo(f.sx(22),f.sy(22)); x.stroke(); x.setLineDash([]);
+    x.fillStyle=col.muted; x.font='11px '+MONO; x.textAlign='right'; x.fillText('y = x',f.sx(21),f.sy(21)-8);
+    const cols=[col.s2,col.accent,col.s3], names=['低温 −20℃','常温 25℃','高温 80℃'];
+    const mark=(px,py,k)=>{ x.beginPath(); if(!st||k===1){ x.arc(px,py,4.5,0,7); } else if(k===0){ x.rect(px-4.5,py-4.5,9,9); } else { x.moveTo(px,py-5.5); x.lineTo(px+5,py+4); x.lineTo(px-5,py+4); x.closePath(); } x.fillStyle=st?cols[k]:col.ink; x.fill(); x.strokeStyle=col.paper; x.lineWidth=1; x.stroke(); };
+    pts.forEach(p=>mark(f.sx(p.x),f.sy(p.y),p.k));
+    if(st){ x.font='12px '+BODY; x.textAlign='left'; x.textBaseline='middle'; names.forEach((n,k)=>{ mark(o.l+18,o.t+14+k*20,k); x.fillStyle=col.ink; x.fillText(n,o.l+30,o.t+14+k*20); }); }
+    const met=a=>{ const n=a.length, mx=a.reduce((s,p)=>s+p.x,0)/n, my=a.reduce((s,p)=>s+p.y,0)/n; let sxy=0,sxx=0,syy=0,se=0; a.forEach(p=>{ sxy+=(p.x-mx)*(p.y-my); sxx+=(p.x-mx)**2; syy+=(p.y-my)**2; se+=(p.y-p.x)**2; }); return {r:sxy/Math.sqrt(sxx*syy), rmse:Math.sqrt(se/n), bias:my-mx}; };
+    const all=met(pts);
+    let s=`<div class="stat">全体 r<b>${all.r.toFixed(3)}</b></div><div class="stat">全体 RMSE<b>${all.rmse.toFixed(2)}</b></div>`;
+    if(st) [0,1,2].forEach(k=>{ const m=met(pts.filter(p=>p.k===k)); s+=`<div class="stat">${names[k].split(' ')[0]} 偏り<b style="color:${cols[k]}">${m.bias>=0?'+':''}${m.bias.toFixed(1)}</b></div>`; });
+    $('#s-stats').innerHTML=s;
+    const v=$('#s-v');
+    if(!st){ v.className='verdict warn'; v.textContent=`全体の相関係数は r = ${all.r.toFixed(2)}。一見よく合っていますが、本当に全条件で合っているでしょうか？ 層別してみましょう。`; }
+    else if(fix<0.8){ v.className='verdict bad'; v.textContent=`低温の点だけが y = x の下に外れています（シミュの振動が小さすぎる）。グリス粘度の温度依存が効いている可能性大。反映度を上げてみましょう。`; }
+    else { v.className='verdict good'; v.textContent=`温度依存を入れると、低温の点も 45 度線に戻りました。特性要因図の「パラメータ」の要因が検証できたことになります。`; }
+  }
+};
+
+/* 6 histogram */
+let HSEED=11;
+DEMO.hist = {
+  html:`<p class="lead">減衰比 ζ が部品ばらつきで正規分布に従うとして、オーバーシュート量をモンテカルロシミュレーションで計算します。規格は 3% 〜 15%。公称値と公差を変えて、Cpk ≥ 1.33 を目指しましょう。</p>
+  <div class="ctrls">${slider('h-z','減衰比の公称値 ζ₀',0.40,0.75,0.01,0.55,v=>(+v).toFixed(2))}${slider('h-s','ばらつき σ（公称値に対する %）',1,15,0.5,8,v=>(+v).toFixed(1)+'%')}
+  <div class="ctrl" style="max-width:200px"><label for="h-n">試行回数</label><select id="h-n" class="btn" style="font-weight:400"><option>500</option><option selected>2000</option><option>10000</option></select></div>
+  <button class="btn pri" id="h-run">乱数を変えて再実行</button></div>
+  <div class="cv"><canvas id="hcv"></canvas></div>
+  <div class="stats">${stat('平均','h-m')}${stat('標準偏差','h-sd')}${stat('Cpk','h-cpk')}${stat('規格外率','h-out')}</div>
+  <div class="verdict" id="h-v"></div>`,
+  init(){ [['h-z',v=>(+v).toFixed(2)],['h-s',v=>(+v).toFixed(1)+'%']].forEach(([id,fm])=>$('#'+id).addEventListener('input',e=>{ $('#'+id+'-o').textContent=fm(e.target.value); this.draw(); }));
+    $('#h-n').onchange=()=>this.draw(); $('#h-run').onclick=()=>{ HSEED++; this.draw(); }; this.draw(); },
+  draw(){
+    const z0=+$('#h-z').value, sp=+$('#h-s').value/100, N=+$('#h-n').value, col=C(), LSL=3, USL=15;
+    const r=rng(HSEED*977), ys=[];
+    for(let i=0;i<N;i++){ const z=Math.min(0.98,Math.max(0.05,z0*(1+gauss(r)*sp))); ys.push(Math.exp(-Math.PI*z/Math.sqrt(1-z*z))*100); }
+    const m=ys.reduce((a,b)=>a+b,0)/N, sd=Math.sqrt(ys.reduce((a,b)=>a+(b-m)**2,0)/(N-1));
+    const cpk=Math.min(USL-m,m-LSL)/(3*sd), out=ys.filter(y=>y<LSL||y>USL).length/N;
+    const X0=0,X1=26,BW=0.5, nb=Math.round((X1-X0)/BW), bins=new Array(nb).fill(0);
+    ys.forEach(y=>{ const b=Math.floor((y-X0)/BW); if(b>=0&&b<nb) bins[b]++; });
+    const mx=Math.max(...bins), ymax=Math.ceil(mx/N*100/2)*2||2;
+    const {x,w,h}=setup($('#hcv'),290); x.clearRect(0,0,w,h);
+    const o={l:44,r:14,t:22,b:30,w,h,x0:X0,x1:X1,y0:0,y1:ymax,xt:[0,5,10,15,20,25],yt:[0,ymax/2,ymax],yf:v=>v+'%',xl:'オーバーシュート [%]',yl:'度数（比率）'};
+    const f=frame(x,o,col);
+    x.fillStyle=col.soft; x.fillRect(f.sx(LSL),o.t,f.sx(USL)-f.sx(LSL),h-o.t-o.b);
+    bins.forEach((c,i)=>{ if(!c) return; const lo=X0+i*BW, hi=lo+BW, outB=hi<=LSL||lo>=USL; x.fillStyle=outB?col.alert:col.accent; const y=f.sy(c/N*100); x.fillRect(f.sx(lo)+0.5,y,f.sx(hi)-f.sx(lo)-1,f.sy(0)-y); });
+    x.setLineDash([6,4]); x.lineWidth=2; x.strokeStyle=col.alert;
+    [[LSL,'LSL 3%'],[USL,'USL 15%']].forEach(([v,t])=>{ x.beginPath(); x.moveTo(f.sx(v),o.t-8); x.lineTo(f.sx(v),h-o.b); x.stroke(); x.fillStyle=col.alert; x.font='600 11px '+MONO; x.textAlign='center'; x.textBaseline='bottom'; x.fillText(t,f.sx(v),o.t-8); });
+    x.setLineDash([]); x.strokeStyle=col.ink; x.lineWidth=1.5; x.beginPath(); x.moveTo(f.sx(m),o.t); x.lineTo(f.sx(m),h-o.b); x.stroke();
+    $('#h-m').textContent=m.toFixed(2)+'%'; $('#h-sd').textContent=sd.toFixed(2); $('#h-cpk').textContent=cpk.toFixed(2); $('#h-out').textContent=(out*100).toFixed(2)+'%';
+    const v=$('#h-v');
+    if(cpk>=1.33){ v.className='verdict good'; v.textContent=`Cpk ${cpk.toFixed(2)}：工程能力は十分です。この設計値なら量産でも規格を安定して満たす見込みです。`; }
+    else if(cpk>=1.0){ v.className='verdict warn'; v.textContent=`Cpk ${cpk.toFixed(2)}：規格はほぼ満たしますが余裕が足りません。分布を規格の中央（9%付近）に寄せるか、ばらつきを減らしましょう。`; }
+    else { v.className='verdict bad'; v.textContent=`Cpk ${cpk.toFixed(2)}：赤い柱が規格外です。${m>9?'分布が上限側に寄っています。公称の減衰比を上げてみましょう。':'分布が下限側に寄っています。公称の減衰比を下げてみましょう。'}`; }
+  }
+};
+
+/* 7 control chart */
+let CC=[], CCR=rng(5);
+function ccReset(){ CC=[]; CCR=rng(5); for(let i=0;i<25;i++) CC.push({v:0.420+gauss(CCR)*0.008,chg:false}); }
+ccReset();
+DEMO.control = {
+  html:`<p class="lead">標準シナリオでの整定時間 [s] を、モデルの版ごとに打点した I 管理図（個々の値）です。最初の20版で管理限界を計算しています。「変更を混入する」をオンにして版を進め、異常の検出を確かめましょう。</p>
+  <div class="ctrls"><button class="btn pri" id="k-1">次の版を実行</button><button class="btn" id="k-5">5版まとめて実行</button><label class="chk"><input type="checkbox" id="k-chg"> 変更を混入する（摩擦モデル変更で +0.012s）</label><button class="btn" id="k-r">リセット</button></div>
+  <div class="cv"><canvas id="kcv"></canvas></div>
+  <div class="stats">${stat('CL','k-cl')}${stat('UCL','k-ucl')}${stat('LCL','k-lcl')}${stat('版数','k-n')}</div>
+  <div class="verdict" id="k-v"></div>`,
+  init(){ const add=n=>{ for(let i=0;i<n;i++){ const c=$('#k-chg').checked; CC.push({v:0.420+(c?0.012:0)+gauss(CCR)*0.008,chg:c}); if(CC.length>60) CC.shift(); } this.draw(); };
+    $('#k-1').onclick=()=>add(1); $('#k-5').onclick=()=>add(5); $('#k-r').onclick=()=>{ ccReset(); $('#k-chg').checked=false; this.draw(); }; this.draw(); },
+  draw(){
+    const col=C(), base=CC.slice(0,20).map(p=>p.v), cl=base.reduce((a,b)=>a+b,0)/20;
+    let mr=0; for(let i=1;i<20;i++) mr+=Math.abs(base[i]-base[i-1]); mr/=19; const s=mr/1.128, ucl=cl+3*s, lcl=cl-3*s;
+    const flags=CC.map(()=>({out:false,run:false}));
+    CC.forEach((p,i)=>{ if(p.v>ucl||p.v<lcl) flags[i].out=true; });
+    let side=0,len=0; CC.forEach((p,i)=>{ const sd=p.v>cl?1:-1; if(sd===side) len++; else {side=sd;len=1;} if(len>=7) for(let k=i-len+1;k<=i;k++) flags[k].run=true; });
+    const {x,w,h}=setup($('#kcv'),290); x.clearRect(0,0,w,h);
+    const n=CC.length, y0=cl-5.5*s, y1=cl+5.5*s;
+    const o={l:54,r:52,t:14,b:30,w,h,x0:0.5,x1:n+0.5,y0,y1,xt:Array.from({length:n},(_,i)=>i+1).filter(i=>i===1||i%5===0),yt:[cl-4*s,cl,cl+4*s],yf:v=>v.toFixed(3),xf:v=>'v'+v,xl:'モデルの版'};
+    const f=frame(x,o,col);
+    x.fillStyle=col.tone; x.globalAlpha=0.35; x.fillRect(f.sx(0.5),o.t,f.sx(20.5)-f.sx(0.5),h-o.t-o.b); x.globalAlpha=1;
+    x.fillStyle=col.muted; x.font='11px '+BODY; x.textAlign='left'; x.textBaseline='top'; x.fillText('限界の計算期間',f.sx(0.5)+4,o.t+2);
+    const hl=(v,c,d,t)=>{ x.setLineDash(d); x.strokeStyle=c; x.lineWidth=1.6; x.beginPath(); x.moveTo(o.l,f.sy(v)); x.lineTo(w-o.r,f.sy(v)); x.stroke(); x.setLineDash([]); x.fillStyle=c; x.font='600 11px '+MONO; x.textAlign='left'; x.textBaseline='middle'; x.fillText(t,w-o.r+4,f.sy(v)); };
+    hl(ucl,col.alert,[6,4],'UCL'); hl(lcl,col.alert,[6,4],'LCL'); hl(cl,col.ink,[],'CL');
+    x.strokeStyle=col.muted; x.lineWidth=1.2; x.beginPath(); CC.forEach((p,i)=>{ const px=f.sx(i+1),py=f.sy(Math.max(y0,Math.min(y1,p.v))); i?x.lineTo(px,py):x.moveTo(px,py); }); x.stroke();
+    CC.forEach((p,i)=>{ const px=f.sx(i+1),py=f.sy(Math.max(y0,Math.min(y1,p.v))); x.beginPath(); x.arc(px,py,flags[i].out?5.5:3.8,0,7); x.fillStyle=flags[i].out?col.alert:col.ink; x.fill();
+      if(flags[i].run&&!flags[i].out){ x.strokeStyle=col.s2; x.lineWidth=2.4; x.beginPath(); x.arc(px,py,7,0,7); x.stroke(); } });
+    $('#k-cl').textContent=cl.toFixed(3); $('#k-ucl').textContent=ucl.toFixed(3); $('#k-lcl').textContent=lcl.toFixed(3); $('#k-n').textContent=n;
+    const nOut=flags.filter(q=>q.out).length, nRun=flags.some(q=>q.run), v=$('#k-v');
+    if(nOut&&nRun){ v.className='verdict bad'; v.textContent=`限界外の点が ${nOut} 点、さらに片側への連続（橙の輪）も出ています。工程（モデル）に明らかな変化があります。変更履歴を確認しましょう。`; }
+    else if(nOut){ v.className='verdict bad'; v.textContent=`管理限界の外に ${nOut} 点（赤）。偶然では説明しにくい変化です。その版で何を変えたか調べましょう。`; }
+    else if(nRun){ v.className='verdict warn'; v.textContent='全点が限界内ですが、中心線の片側に7点以上連続しています（橙の輪）。小さくても持続的な変化のサインです。'; }
+    else { v.className='verdict good'; v.textContent='管理状態です。点は偶然のばらつきの範囲で上下しています。「変更を混入する」をオンにして版を進めてみましょう。'; }
+  }
+};
+
+/* ---------- summary ---------- */
+const PH=['要求・設計','モデル化','検証','量産設計','運用'];
+const MAP=[
+ ['グラフ','シミュと実測の重ね描き、残差でズレの形を見る',[0,1,1,0,1]],
+ ['チェックシート','スイープ・テスト実行の結果を条件×現象で自動集計',[0,1,1,0,0]],
+ ['パレート図','不具合・レビュー指摘・感度の優先順位づけ',[1,0,1,1,0]],
+ ['特性要因図','シミュと実機の乖離要因、モデル化の前提を整理',[1,1,1,0,0]],
+ ['散布図','実測との相関検証、パラメータ感度、層別',[0,1,1,1,0]],
+ ['ヒストグラム','モンテカルロ結果の分布、Cpk予測、ロバスト設計',[1,0,0,1,0]],
+ ['管理図','回帰テストKPIの監視、デジタルツインの残差監視',[0,0,1,0,1]]
+];
+const QUIZ=[
+ {q:'シミュレーションと実機の応答が合わない。最初にやるべきことは？',o:['ソルバの設定を変えて再計算する','同じ時間軸に重ね描きし、残差を見る','モデルを最初から作り直す'],a:1,e:'まずグラフでズレの「形」（オフセット・ゲイン・遅れ・振動）を見ます。形がわかれば原因の当たりがつきます。'},
+ {q:'不具合の種類が多く、工数が限られている。対策の順番を決める道具は？',o:['パレート図','管理図','散布図'],a:0,e:'件数や影響の大きい順に並べ、累積70〜80%の「重要な少数」から手をつけます。'},
+ {q:'全体の相関係数は高いのに、特定の温度条件でだけモデルが外れていた。これを見抜く方法は？',o:['ヒストグラムの区間幅を細かくする','散布図を条件で層別する','チェックシートの項目を減らす'],a:1,e:'混ぜると隠れる違いが、層別すると見えます。'},
+ {q:'モンテカルロシミュレーションの結果が二山の分布になった。まず疑うべきことは？',o:['試行回数が少なすぎる','異なる母集団が混ざっている','規格が厳しすぎる'],a:1,e:'二山は異なる条件・ロット・部品の混在のサイン。層別して別々に描きます。'},
+ {q:'回帰テストの KPI が、規格内だが管理図の中心線の上側に8版連続した。正しい判断は？',o:['規格内なので問題なし','偶然なので次の版を待つ','何らかの変化があったと考え、変更履歴を調べる'],a:2,e:'管理限界内でも片側への連続（7点以上）は持続的な変化のサインです。規格限界と管理限界は別物です。'},
+ {q:'特性要因図の要因の書き方として、検証しやすいのは？',o:['「パラメータ」','「減衰係数がカタログ値のまま」','「モデルが悪い」'],a:1,e:'「名詞＋状態」で書くと、散布図や追加シミュレーションで真偽を確かめられます。'}
+];
+let ANS={};
+
+/* ---------- render ---------- */
+function renderNav(){
+  const all=[...CH,SUMMARY];
+  $('#nav').innerHTML=all.map((c,i)=>`<button data-id="${c.id}" aria-current="${c.id===current}"><small>${i<7?'第'+(i+1)+'話':'FINAL'}</small><span>${c.tool}</span>${done.has(c.id)?'<i class="dn" title="読了"></i>':''}</button>`).join('');
+  $('#nav').querySelectorAll('button').forEach(b=>b.onclick=()=>go(b.dataset.id,true));
+  $('#progress').textContent=`読了 ${CH.filter(c=>done.has(c.id)).length} / 7 話`;
+}
+/* 声のキー：<話>_t 題名 / _p0 コマ / _w0 理由の1文目 / _s0 使い方の1つ目 / _c0 コツの1文目 */
+function sents(id,c,t){ return t.match(/[^。]+。?/g).map((s,i)=>`<span data-k="${id}_${c}${i}">${s}</span>`).join(''); }
+function panelHTML(p,i){
+  const dk=`data-k="${current}_p${i}"`;
+  if(p.w==='n') return `<div class="panel narr${p.wide?' wide':''}${p.tone?' tone':''}"><p class="narration" ${dk}>${p.t}</p></div>`;
+  const cls=['panel']; if(p.w==='s') cls.push('r'); if(p.wide) cls.push('wide'); if(p.lines) cls.push('lines'); if(p.tone) cls.push('tone');
+  return `<div class="${cls.join(' ')}">${p.fx?`<div class="sfx" aria-hidden="true">${p.fx}</div>`:''}<div class="ch">${chara(p.w,p.f)}</div><div class="bubble" ${dk}><span class="who">${p.w==='m'?'ミユ':'品田先生'}</span>${p.t}</div></div>`;
+}
+function footHTML(id){
+  const i=ORDER.indexOf(id), prev=ORDER[i-1], next=ORDER[i+1];
+  const lab=k=>{ const c=CH.find(c=>c.id===k)||SUMMARY; return c.tool; };
+  return `<div class="foot"><div>${prev?`<button class="btn" data-go="${prev}">← ${lab(prev)}</button>`:''}</div>
+   ${id!=='summary'?`<button class="btn done-btn" id="donebtn" aria-pressed="${done.has(id)}">${done.has(id)?'読了済み ✓':'この話を読了にする'}</button>`:''}
+   <div>${next?`<button class="btn pri" data-go="${next}">${lab(next)} →</button>`:''}</div></div>`;
+}
+function render(){
+  const m=$('#main');
+  if(current==='summary'){
+    const sc=Object.keys(ANS).filter(k=>ANS[k]===QUIZ[k].a).length;
+    m.innerHTML=`<section class="ep" style="display:flex;flex-direction:column;gap:18px">
+     <div class="ep-head" data-k="summary_t"><span class="ep-no">FINAL</span><h2>7つ道具の地図とテスト</h2></div>
+     <div class="page" style="grid-template-columns:1fr">${SUMMARY.panels.map(panelHTML).join('')}</div>
+     <div class="box"><h3>開発段階 × 7つ道具の使いどころ</h3><div class="scroll"><table class="map"><thead><tr><th>道具</th><th>モデルベース開発での主な使い方</th><th>主に使う段階</th></tr></thead><tbody>
+      ${MAP.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td><div class="vbar">${r[2].map(b=>`<i class="${b?'on':''}"></i>`).join('')}</div><div class="vlab">${PH.map(p=>`<span>${p}</span>`).join('')}</div></td></tr>`).join('')}
+     </tbody></table></div></div>
+     <div class="box"><h3>ストーリーの流れ</h3><p>${sents('summary','w',SUMMARY.why)}</p></div>
+     <div class="ep-head"><h2 style="font-size:24px">確認テスト</h2><span class="score" id="score">${sc} / ${QUIZ.length}</span></div>
+     <div class="quiz">${QUIZ.map((q,i)=>`<div class="q"><p class="qt">Q${i+1}. ${q.q}</p><div class="opts">${q.o.map((o,j)=>{ const a=ANS[i]; let c=''; if(a!==undefined){ if(j===q.a) c='right'; else if(j===a) c='wrong'; } return `<button data-q="${i}" data-o="${j}" class="${c}" ${a!==undefined?'disabled':''}>${o}</button>`; }).join('')}</div>${ANS[i]!==undefined?`<p class="exp"><b style="color:${ANS[i]===q.a?'var(--ok)':'var(--alert)'}">${ANS[i]===q.a?'正解。':'惜しい。'}</b>${q.e}</p>`:''}</div>`).join('')}</div>
+     ${footHTML('summary')}</section>`;
+    m.querySelectorAll('.opts button').forEach(b=>b.onclick=()=>{ ANS[b.dataset.q]=+b.dataset.o; render(); });
+    redraw=null;
+  } else {
+    const c=CH.find(c=>c.id===current), n=CH.indexOf(c)+1, d=DEMO[c.demo];
+    m.innerHTML=`<section class="ep" style="display:flex;flex-direction:column;gap:18px">
+      <div class="ep-head" data-k="${c.id}_t"><span class="ep-no">第${n}話</span><h2>${c.title}</h2><span class="ep-tool">${c.tool}</span></div>
+      <div class="page">${c.panels.map(panelHTML).join('')}</div>
+      <div class="lesson"><div class="box"><h3>モデルベースで必要な理由</h3><p>${sents(c.id,'w',c.why)}</p></div><div class="box"><h3>使い方</h3><ol class="steps">${c.steps.map((s,i)=>`<li><span data-k="${c.id}_s${i}">${s}</span></li>`).join('')}</ol></div></div>
+      <div class="demo"><div class="demo-h"><h3>やってみよう：${c.tool}</h3><span class="lab">MINI SIMULATION</span></div>${d.html}</div>
+      <div class="box tip"><h3>現場のコツ</h3><p>${sents(c.id,'c',c.tip)}</p></div>
+      ${footHTML(c.id)}</section>`;
+    d.init(); redraw=()=>d.draw && (c.demo!=='check' && c.demo!=='fishbone') && d.draw();
+  }
+  m.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go,true));
+  if(window.vRender) vRender();
+  const db=$('#donebtn'); if(db) db.onclick=()=>{ done.has(current)?done.delete(current):done.add(current); saveDone(); renderNav(); db.setAttribute('aria-pressed',done.has(current)); db.textContent=done.has(current)?'読了済み ✓':'この話を読了にする'; };
+}
+function go(id,scroll){ if(window.vEnter) vEnter(id); current=id; try{ history.replaceState(null,'','#'+id); }catch(e){} renderNav(); render(); if(scroll) $('#nav').scrollIntoView({behavior:'smooth',block:'start'}); }
+
+const h0=(location.hash||'').slice(1); go(ORDER.includes(h0)?h0:'graph',false);
+let rt; addEventListener('resize',()=>{ clearTimeout(rt); rt=setTimeout(()=>redraw&&redraw(),120); });
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>redraw&&redraw());
+new MutationObserver(()=>redraw&&redraw()).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+document.fonts && document.fonts.ready.then(()=>redraw&&redraw());
+</script>
+</body></html>
