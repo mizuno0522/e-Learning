@@ -143,7 +143,7 @@ python3 make_voice.py off 9-4
 
 ### 声を作る
 
-要るのは [Irodori-TTS](https://github.com/Aratako/Irodori-TTS)（手順どおりに入れる）と `ffmpeg` です。作者は 8 GB の Mac で作っています。合成は 6 GB ほどのメモリを使うので、**8 GB の Mac では、2 つ同時に動かさない** でください。
+要るのは [Irodori-TTS](https://github.com/Aratako/Irodori-TTS)（手順どおりに入れる）と `ffmpeg` です。作者は 8 GB の Mac で作っています。合成は 6 GB ほどのメモリを使うので、2 つ同時には動かせません。同じ Irodori-TTS でほかの合成が動いていれば、`build` は終わるまで待ちます。
 
 1. Irodori-TTS の場所を教えます。
 
@@ -162,7 +162,7 @@ python3 make_voice.py off 9-4
 3. 声を作ります。mp3、時刻の表 `voice.js`、記録（`times.json`、`lines.json`）が一緒に直ります。
 
    ```bash
-   uv run --project "$IRODORI_TTS" --no-sync python make_voice.py build 9-4
+   python3 make_voice.py build 9-4
    ```
 
 4. **必ず聞きます。** 読み間違いは、かなで書く、読点を足す、で直ることが多いです。直らない短い言葉は、画面の文のほうを言いやすく変えます。文が多いときは `asr.py` で聞き取らせて比べられます（使い方はファイルの先頭。Apple シリコンの Mac だけ）。
