@@ -20,5 +20,9 @@ const LAW={fix:c=>()=>[c,c],
  react:(soft,hard,delay=.01)=>{let on=-9;return(t,x)=>{if(Math.max(x.vl,x.vr)>.35&&t-on>.25)on=t;const c=t-on>delay&&t-on<.25?soft:hard;return[c,c]}},
  // 前輪が先に受けた段差を後輪へ知らせ、来る前にやわらかくする（look 秒先まで分かる）。base は段差がないときの決め方
  ahead:(base,soft,look=.3)=>{let off=-9;return(t,x)=>{for(let d=0;d<=look;d+=.02)if(x.road(t+d)>.001){off=t;break}return t-off<.12?[soft,soft]:base(t,x)}}};
+// 骨組み: 中央を押される、幅60mm・長さ1mの四角い筒。h=高さ t=板の厚さ[mm]
+function beam({h,t,ends,foam,mix}){const b=60,A=b*h-(b-2*t)*(h-2*t),I=(b*h**3-(b-2*t)*(h-2*t)**3)/12,dent=foam?1:Math.min(1,45/(b/t));return{kg:A*.00785*(ends?.75:1)+(foam?.15:0),kN:300*(mix?1.5:1)*I/(h/2)*dent*4/1e6}}
+// 充電: 残り1割から。kw=充電の強さ、near=8割で止める。熱の出方と逃げ方だけの簡単な式
+function charge({kw,near,pre,gel,pcm}){let T=pre?22:30,e=.1,t=0,melt=0,pk=T;const c=[[0,T]];while(e<(near?.8:1)&&t<7200){const P=e>.8?kw*Math.max(.12,1-(e-.8)*5.5):kw;let q=P*P/3000-(gel?.32:.12)*(T-20);if(pcm&&T>=36&&melt<2500&&q>0){melt+=q;q=0}T+=q/400;e+=P/216000;t++;pk=Math.max(pk,T);if(t%15===0)c.push([t/60,T])}return{min:t/60,pk,c}}
 const SPEC={acc:6.5,pk:3};
-if(typeof module!=='undefined')module.exports={CAR,SCENE,LAW,SPEC,simulate};
+if(typeof module!=='undefined')module.exports={CAR,SCENE,LAW,SPEC,simulate,beam,charge};
