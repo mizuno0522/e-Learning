@@ -48,6 +48,12 @@ GSN（ゴール構造表記法）と D-Case で、安全の論証を図にする
 
 QC7つ道具を、モデルベース開発のシミュレーション結果に使う方法を、マンガで学びます。全7話、手を動かせるミニ・シミュレーションと確認テスト付き。
 
+## [マンガで学ぶ クルマ開発のTRIZ（音声は準備中）](https://mizuno0522.github.io/e-Learning/triz/)
+
+<a href="https://mizuno0522.github.io/e-Learning/triz/"><img src="triz/og.png" alt="マンガで学ぶ クルマ開発のTRIZ（音声は準備中）を開く" width="480"></a>
+
+やわらかくすると傾き、硬くすると突き上げる。足まわりの矛盾を解く物語で、発明的問題解決の方法TRIZを学びます。全9章、動かせる車両モデルと確認テスト付き。
+
 ## 制作に使ったもの
 
 教材を作るためのスクリプト、台本、元データは [production/](production/) にあります。
@@ -56,4 +62,4 @@ QC7つ道具を、モデルベース開発のシミュレーション結果に�
 
 ## 利用条件
 
-プログラムは [MIT ライセンス](LICENSE)、文章と絵は [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ja) です。ただし、低圧電気、Automotive SPICEシリーズ、システムズ・エンジニアリング、シミュレーションQC道場の教材の文章と絵は CC BY 4.0 の対象外です。音声などの詳しい条件は、教材ごとの LICENSE-CONTENT.md をご覧ください。
+プログラムは [MIT ライセンス](LICENSE)、文章と絵は [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ja) です。ただし、低圧電気、Automotive SPICEシリーズ、システムズ・エンジニアリング、シミュレーションQC道場、クルマ開発のTRIZの教材の文章と絵は CC BY 4.0 の対象外です。音声などの詳しい条件は、教材ごとの LICENSE-CONTENT.md をご覧ください。

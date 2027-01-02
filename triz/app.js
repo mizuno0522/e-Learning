@@ -1,0 +1,119 @@
+{
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)],esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
+const KEY='triz-learn';let S={done:{},seen:{},f:{},last:'',rate:1};
+try{const o=JSON.parse(localStorage.getItem(KEY));if(o)S={...S,...o}}catch{}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
+const keep=(el,k)=>{if(S.f[k]!=null)el.value=S.f[k];el.addEventListener('input',()=>{S.f[k]=el.value;save()})};
+const W=n=>$(`[data-w=${n}]`),A=$$('article'),L=A.filter(a=>a.dataset.m),V=VOICE,LINE=daihon(),IDS=L.map(a=>a.id);
+
+/* ---- 章を「マンガ・くわしく・試す・確かめる」に組み立てる ---- */
+const cell=(k,p,c='')=>`<button type="button" class="cell${c}" data-v="${p[2].map((_,j)=>`${k}-${j+1}`).join(' ')}">${panel(p)}</button>`;
+L.forEach((a,no)=>{const id=a.id,M=MANGA[id],sec=$$('section',a),has=V[id+'-pt'];a.no=no+1;
+ const m=document.createElement('section');m.dataset.tab='マンガ';
+ m.innerHTML=`<div class="say"><button class="b" data-play type="button"${has?'':' hidden'}>声で読む</button><button class="b s auto" type="button" aria-pressed="false">自動で読む</button><label${has?'':' hidden'}><span>速さ </span><select class="rate" aria-label="読む速さ"><option value="0.8">0.8倍</option><option value="1">1倍</option><option value="1.25">1.25倍</option></select></label></div><p class="sayn">自動は、コマと章を順にめくります。${M.c?'選ぶ場面では少し待ち、先へ進みます。':''}${has?'コマを押すと、そのセリフを読みます。':'声は準備中です。'}</p>
+ <div class="manga">${M.p.map((p,i)=>cell(`${id}-${i+1}`,p)).join('')}${M.c?`<div class="turn"><h2>${M.q}</h2><div class="ch">${M.c.map((c,i)=>`<button type="button" class="b" data-c="${i}" aria-pressed="false">${c[0]}</button>`).join('')}</div><p role="status" hidden></p></div>`:''}</div><div class="pt"><b>ここがポイント</b>${M.pt}</div>`;
+ const q=document.createElement('section');q.dataset.tab='確かめる';q.innerHTML=`<h2>${id==='t9'?'全体の確認テスト':'確認問題'}</h2>`+QUIZ[id].map((x,i)=>`<div class="q" data-i="${i}"><p>${i+1}. ${x[0]}</p>${x[1].map((o,j)=>`<button type="button" data-j="${j}">${o}</button>`).join('')}<p class="fb" role="status"></p></div>`).join('')+'<p class="tip sc" role="status"></p>';
+ const N=[m,...sec,q];a.tabs=N.map(s=>s.dataset.tab);
+ const box=document.createElement('div');box.className='les';box.innerHTML=`<h1 tabindex="-1">${no+1}章　${a.dataset.t}</h1><div class="tabs" role="tablist" aria-label="学ぶ順番">${a.tabs.map((n,i)=>`<button type="button" role="tab" id="tb-${id}-${i}" aria-controls="pn-${id}-${i}"><b>${i+1}</b>${n}</button>`).join('')}</div>`;
+ N.forEach((s,i)=>{s.className='pane';s.id=`pn-${id}-${i}`;s.setAttribute('role','tabpanel');s.setAttribute('aria-labelledby',`tb-${id}-${i}`);box.append(s)});
+ m.insertAdjacentHTML('afterbegin',`<p class="aim">目安${a.dataset.m}分。ねらい：${a.dataset.g}</p>`);a.append(box);
+ a.pick=i=>{const c=M.c[i],t=$('.turn',a);$$('[data-c]',t).forEach((b,j)=>b.setAttribute('aria-pressed',j===i));$('.cell.wide',a)?.remove();t.insertAdjacentHTML('afterend',cell(`${id}-${'ab'[i]}`,c[1],' wide'));const p=$('[role=status]',t);p.hidden=false;p.textContent=c[2]?'よい進め方です。':'うまくいかないようです。もう一方も選んでみましょう。'};
+ let hit={};$$('.q',q).forEach(d=>$$('button',d).forEach(b=>b.onclick=()=>{const x=QUIZ[id][d.dataset.i],ok=+b.dataset.j===x[2];if(hit[d.dataset.i]==null)hit[d.dataset.i]=ok;$$('button',d).forEach(o=>o.className='');b.className=ok?'y':'n';const f=$('.fb',d);f.className='fb'+(ok?'':' bad');f.innerHTML=ok?`<b>正解。</b>${x[3]}`:'<b>もう一度。</b>ほかの答えも考えてみましょう。';
+  if(Object.keys(hit).length===QUIZ[id].length)$('.sc',q).textContent=`1回目で正解した数：${Object.values(hit).filter(Boolean).length} / ${QUIZ[id].length}`}));
+});
+A.filter(a=>!a.dataset.m).forEach(a=>{const s=$('section',a),b=document.createElement('div');b.className='les';b.innerHTML=`<h1 tabindex="-1">${a.dataset.t}</h1><p class="aim">${a.dataset.g}</p>`;b.append(s);a.append(b)});
+$$('table.stack').forEach(t=>{const h=$$('thead th',t).map(x=>x.textContent);$$('tbody tr',t).forEach(r=>$$('td',r).forEach((d,i)=>d.dataset.l=h[i]))});
+$$('.ask').forEach((d,i)=>{const k=d.dataset.ask,ex=d.innerHTML;d.innerHTML=`<label class="q" for="ta-${i}">${d.dataset.q}</label><textarea id="ta-${i}"></textarea><details><summary>例を見る</summary><div class="ex">${ex}</div></details>`;keep($('textarea',d),k)});
+
+/* ---- 声と自動めくり。声のない行は、自動のときだけ文字数に合わせて待つ ---- */
+const au=new Audio();let q=[],after=0,end=null,auto=false,now=null,tab=0;
+const mark=e=>{$$('.on').forEach(x=>x.classList.contains('vg')||x.classList.remove('on'));if(e){e.classList.add('on');const r=e.getBoundingClientRect(),t=(parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--h'))||56)+60;if(r.top<t||r.bottom>innerHeight-80)scrollTo({top:scrollY+r.top-t-10,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'})}};
+const halt=()=>{clearTimeout(after);q=[];end=null;au.pause();mark(null);$$('[data-play]').forEach(b=>b.textContent='声で読む')};
+const next=()=>{const x=q.shift();if(!x){const f=end;halt();f&&f();return}mark(x[1]);if(!V[x[0]]){after=setTimeout(next,(900+130*LINE[x[0]][1].length)/S.rate);return}au.src=`voice/${x[0]}.mp3`;au.playbackRate=au.defaultPlaybackRate=S.rate;au.play().catch(e=>{if(e.name!=='AbortError'){autoOff();halt()}})};
+au.onended=()=>{if(now)after=setTimeout(next,300)};au.onerror=()=>{if(q.length||end)after=setTimeout(next,500);else halt()};
+const play=(list,f)=>{halt();q=list.filter(x=>auto||V[x[0]]);if(!q.length){f&&f();return}end=f;const b=$('[data-play]',now);if(b)b.textContent='止める';next()};
+const vs=c=>c.dataset.v.split(' ').map(k=>[k,c]),pt=a=>[[a.id+'-pt',$('.pt',a)]];
+const autoOff=()=>{auto=false;$$('.auto').forEach(b=>{b.setAttribute('aria-pressed',false);b.textContent='自動で読む'})};
+const all=(a,f)=>{const C=$$('.cell:not(.wide)',a),t=$('.turn',a);play(C.flatMap(vs),()=>{if(!t){play(pt(a),f);return}t.scrollIntoView({block:'center',behavior:'smooth'});
+ if(!auto){$('button',t).focus({preventScroll:true});return}after=setTimeout(()=>{const M=MANGA[a.id];a.pick(M.c.findIndex(c=>c[2]));play([...vs($('.cell.wide',a)),...pt(a)],f)},4000/S.rate)})};
+const autoRun=a=>all(a,()=>{const i=L.indexOf(a);if(i<L.length-1){turning=true;location.hash=L[i+1].id}else autoOff()});
+L.forEach(a=>{const p=$('.pane',a);
+ $('[data-play]',p).onclick=()=>{if(q.length||end){autoOff();halt()}else all(a)};
+ $('.auto',p).onclick=()=>{if(auto){autoOff();halt();return}halt();auto=true;$$('.auto').forEach(b=>{b.setAttribute('aria-pressed',true);b.textContent='自動を止める'});autoRun(a)};
+ p.addEventListener('click',e=>{const c=e.target.closest('.cell');if(c){autoOff();play(vs(c));return}const b=e.target.closest('[data-c]');if(b){autoOff();halt();a.pick(+b.dataset.c);play([...vs($('.cell.wide',a)),...(MANGA[a.id].c[b.dataset.c][2]?pt(a):[])])}})});
+$$('.rate').forEach(s=>{s.value=S.rate;s.onchange=()=>{S.rate=+s.value;au.playbackRate=S.rate;save();$$('.rate').forEach(x=>x.value=s.value)}});
+
+/* ---- 走らせる ---- */
+const SC={bump:['段差','突き上げ'],lane:['車線変更','傾き'],both:['続けて','突き上げと傾き']},HEAVY={...CAR,m:780,I:430};
+const LABS={
+fix:{sc:['bump','lane'],ctl:[['k','硬さ',1,10,1,3,v=>v]],law:s=>LAW.fix(s.k*500),msg:(r,s)=>r.ok?'':r.lane.pk<=SPEC.pk?'傾きは目標に届きましたが、突き上げが大きすぎます。':r.bump.acc<=SPEC.acc?'突き上げは目標に届きましたが、傾きが大きすぎます。':'間を取ると、どちらも目標に届きません。',after:'1から10まで、両方に届く硬さはありません。硬さを1つに決めるかぎり、この矛盾は解けません。'},
+card:{sc:['bump','lane'],cards:[[13,'逆発想','ふだんは硬く。段差に乗ったと気づいたら、やわらかくする',()=>LAW.react(500,4000),'気づいてから0.01秒で切り替えても、突き上げの山に間に合いません。「先に知る」方法はないでしょうか。'],[10,'先取り作用','前輪が段差に乗ったら知らせ、後輪を先にやわらかくする',()=>LAW.ahead(LAW.fix(4000),500),'段差が来る前に準備できるので、間に合いました。前輪そのものには効かないことに注意します。'],[15,'ダイナミック性','ハンドルの動きに合わせて、曲がるときだけ硬くする',()=>LAW.steer(500,4000),'場面に合わせて硬さを変え、両方に届きました。6章で、くわしく調べます。'],[23,'フィードバック','車体の揺れを測りながら、硬さを細かく変え続ける',()=>LAW.sky(500,5000,6000),'揺れを見ながら変えるので、両方に届きました。速く細かく動く弁が要ります。']]},
+steer:{sc:['bump','lane'],ctl:[['a','ふだんの硬さ',1,10,1,3,v=>v],['b','曲がるときの硬さ',1,10,1,5,v=>v],['d','切り替えの遅れ',0,.4,.05,.1,v=>(+v).toFixed(2)+'秒']],law:s=>LAW.steer(s.a*500,s.b*500,+s.d),msg:(r,s)=>r.ok?'両立しました。遅れをどこまで大きくできるかも調べましょう。':r.bump.acc>SPEC.acc?'段差では、ふだんの硬さが効きます。もっとやわらかくできませんか。':s.d>=.2?'切り替えが間に合っていません。遅れを小さくするか、曲がるときをもっと硬くします。':'曲がるときの硬さが足りません。'},
+gen:{sc:['bump','lane','both'],seg:['g','世代',[['固定','固定'],['切り替え','切り替え'],['連続可変','連続可変'],['先読みと切り替え','先読み']]],law:s=>[()=>LAW.fix(1500),()=>LAW.steer(500,4000),()=>LAW.sky(500,5000,6000),()=>LAW.ahead(LAW.steer(500,4000),500)][s.g](),msg:(r,s)=>['1つの硬さでは、どの場面も目標に届きません。','段差だけ、車線変更だけなら届きます。続けて来ると、硬いままの時間に段差が当たります。','細かく変え続けるので、続けて来ても届きます。','前輪からの知らせで、段差の前に、やわらかくもどせます。'][s.g]},
+final:{sc:['bump','lane','both'],seg:['g','案',[['切り替え','切り替え'],['連続可変','連続可変'],['先読みと切り替え','先読み']]],ctl:[['h','硬さの上限',5,10,1,7,v=>v]],chk:[['load','満載にする'],['cut','前輪からの知らせが途切れる']],car:s=>s.load?HEAVY:CAR,law:s=>{const h=s.h*500,st=LAW.steer(500,h);return s.g==1?LAW.sky(500,h,s.h*1200):s.g==2&&!s.cut?LAW.ahead(st,500):st},
+ msg:(r,s)=>r.ok?(s.load?'満載でも、3つの場面すべてで届きました。'+(s.g==2&&!s.cut?'知らせが途切れたときも試しましょう。':''):'この条件では、すべて届きました。次は、満載にしてみましょう。'):s.g==2&&s.cut?'知らせが途切れると、切り替えだけの動きにもどり、続けて来る段差に弱くなります。備えが要ります。':s.g==0?'続けて来る段差で、突き上げが目標を超えます。上限を変えても解けません。':'傾きが目標を超えました。硬さの上限を上げてみましょう。'}};
+const line=(D,x0,x1,y0,y1,X,Y)=>D.map((v,i)=>(i?'L':'M')+(X+(v[0]-x0)/(x1-x0)*420).toFixed(1)+' '+(Y+90-(v[1]-y0)/(y1-y0)*90).toFixed(1)).join('');
+const chart=(r,old,kind,y)=>{const[name,key,lim,top,u]=kind==='acc'?['車体の上下の加速度','a',SPEC.acc,14,'m/s²']:['車体の傾き','phi',SPEC.pk,6,'度'],T=r.t[r.t.length-1],P=(o)=>line(o.t.map((t,i)=>[t,Math.max(-top,Math.min(top,o[key][i]))]),0,T,-top,top,50,y),Y=v=>y+45-v/top*45;
+ return `<text x="50" y="${y-8}" font-size="13">${name}（${u}）</text><rect x="50" y="${Y(lim)}" width="420" height="${Y(-lim)-Y(lim)}" fill="#ffd23f" opacity=".28"/><path d="M50 ${y+45}h420" stroke="var(--mut)" fill="none"/>${old?`<path d="${P(old)}" fill="none" stroke="var(--mut)" stroke-dasharray="4 4" opacity=".7"/>`:''}<path d="${P(r)}" fill="none" stroke="var(--link)" stroke-width="2.5"/>${[lim,-lim].map(v=>`<text x="44" y="${Y(v)+4}" font-size="11" text-anchor="end">${v}</text>`).join('')}`};
+function lab(el){const D=LABS[el.dataset.lab],s={},id=el.dataset.lab;(D.ctl||[]).forEach(c=>s[c[0]]=c[5]);if(D.seg)s[D.seg[0]]=0;(D.chk||[]).forEach(c=>s[c[0]]=false);if(D.cards)s.c=0;let sc=D.sc[0],R=null,old=null,raf=0,tried=new Set();
+ el.innerHTML=(D.cards?`<div class="ideas">${D.cards.map((c,i)=>`<button type="button" data-k="${i}" aria-pressed="${!i}"><b>${c[0]}</b>${c[1]}</button>`).join('')}</div><p class="ci"></p>`:'')
+ +(D.seg?`<p><b>${D.seg[1]}</b></p><div class="seg sg">${D.seg[2].map((g,i)=>`<button type="button" data-g="${i}" aria-pressed="${!i}">${g[1]}</button>`).join('')}</div>`:'')
+ +(D.ctl||[]).map(c=>`<label class="sl"><span>${c[1]}</span><input type="range" data-s="${c[0]}" min="${c[2]}" max="${c[3]}" step="${c[4]}" value="${c[5]}"><b>${c[6](c[5])}</b></label>`).join('')
+ +(D.chk?`<ul class="chk">${D.chk.map(c=>`<li><label><input type="checkbox" data-x="${c[0]}">${c[1]}</label></li>`).join('')}</ul>`:'')
+ +`<div class="row"><div class="seg sn">${D.sc.map((k,i)=>`<button type="button" data-sc="${k}" aria-pressed="${!i}">${SC[k][0]}</button>`).join('')}</div><button type="button" class="b go">走らせる</button></div>
+ <svg class="car" viewBox="0 0 520 230" role="img" aria-label="正面から見た車。揺れと傾きが動きで分かる"><path d="M0 190h520v40H0z" fill="#5b646c"/><path class="rd" fill="#ffd23f" stroke="#14171a" stroke-width="3"/><g class="ws" fill="#14171a"></g><path class="sp" fill="none" stroke="#e0243a" stroke-width="7" stroke-linecap="round"/><g class="bd"><path d="M-118 24q-4 -46 22 -52l22 -44q6 -12 20 -12h108q14 0 20 12l22 44q26 6 22 52z" fill="#bfeee4" stroke="#14171a" stroke-width="4" stroke-linejoin="round"/><path d="M-66 -32l15 -32q3 -6 10 -6h82q7 0 10 6l15 32z" fill="#fff" stroke="#14171a" stroke-width="4" stroke-linejoin="round"/><circle cx="-84" cy="0" r="11" fill="#ffd23f" stroke="#14171a" stroke-width="4"/><circle cx="84" cy="0" r="11" fill="#ffd23f" stroke="#14171a" stroke-width="4"/><path d="M-40 4h80" stroke="#14171a" stroke-width="4" stroke-linecap="round"/></g><text class="lb" x="12" y="24" font-size="15" fill="#14171a"></text></svg>
+ <svg class="chart" viewBox="0 0 480 250" role="img" aria-label="時間ごとの加速度と傾きのグラフ"></svg><p class="note">黄色の帯が目標の範囲です。点線は、1つ前の設定です。絵の動きは、大きめに描いています。</p>
+ <table class="res"><thead><tr><th>場面</th><th>突き上げ</th><th>傾き</th></tr></thead><tbody></tbody></table><p class="msg" role="status"></p>`;
+ const f=(c)=>$(c,el),draw=i=>{const r=R[sc],z=r.z[i]*900,p=r.phi[i]*2.2,h=r.road[i]*900;f('.bd').setAttribute('transform',`translate(260 ${106-z}) rotate(${p})`);const wy=168-h;f('.ws').innerHTML=[-1,1].map(k=>`<rect x="${260+k*92-17}" y="${wy-26}" width="34" height="52" rx="8"/>`).join('');const a=p/57.3;f('.sp').setAttribute('d',[-1,1].map(k=>`M${260+k*80} ${wy}H${260+k*58}L${260+k*58*Math.cos(a)} ${106-z+k*58*Math.sin(a)+20}`).join(''));f('.rd').setAttribute('d',h>.5?[-1,1].map(k=>`M${260+k*92-44} 192q10 ${-h*1.4} 44 ${-h*1.4}t44 ${h*1.4}z`).join(''):'');
+  f('.lb').textContent=`${r.t[i].toFixed(1)}秒　硬さ ${(r.c[i]/500).toFixed(1)}`};
+ const run=()=>{cancelAnimationFrame(raf);const t0=performance.now(),r=R[sc],T=r.t[r.t.length-1];if(matchMedia('(prefers-reduced-motion:reduce)').matches){draw(0);return}const st=n=>{const u=(n-t0)/1000*.7;if(u>=T||!el.isConnected||el.closest('[hidden]')){draw(r.t.length-1);return}draw(Math.max(0,Math.min(r.t.length-1,Math.round(u/T*(r.t.length-1)))));raf=requestAnimationFrame(st)};raf=requestAnimationFrame(st)};
+ const calc=()=>{cancelAnimationFrame(raf);old=R&&R[sc];const C=D.car?D.car(s):CAR,mk=()=>D.cards?D.cards[s.c][3]():D.law(s);R={};D.sc.forEach(k=>R[k]=simulate(k,mk(),C));const ok=k=>(k==='lane'||R[k].acc<=SPEC.acc)&&(k==='bump'||R[k].pk<=SPEC.pk);R.ok=D.sc.every(ok);
+  const td=(v,l,u)=>`<td class="${v<=l?'pass':'fail'}">${v.toFixed(1)}${u} ${v<=l?'○':'×'}</td>`;f('.res tbody').innerHTML=D.sc.map(k=>`<tr><th>${SC[k][0]}</th>${k==='lane'?'<td>—</td>':td(R[k].acc,SPEC.acc,'m/s²')}${k==='bump'?'<td>—</td>':td(R[k].pk,SPEC.pk,'度')}</tr>`).join('');
+  if(D.cards){f('.ci').textContent=D.cards[s.c][2];f('.msg').textContent=D.cards[s.c][4]}else{tried.add(s.k);f('.msg').textContent=D.msg(R,s)+(D.after&&tried.size>=5?D.after:'')}show()};
+ const show=()=>{const k=sc,o=old&&old!==R[k]?old:null;f('.chart').setAttribute('viewBox',k==='both'?'0 0 480 250':'0 0 480 130');f('.chart').innerHTML=k==='bump'?chart(R[k],o,'acc',28):k==='lane'?chart(R[k],o,'phi',28):chart(R[k],o,'acc',28)+chart(R[k],o,'phi',152);draw(0)};
+ const press=(sel,b)=>$$(sel,el).forEach(x=>x.setAttribute('aria-pressed',x===b));
+ el.addEventListener('input',e=>{const t=e.target;if(t.dataset.s){s[t.dataset.s]=+t.value;t.nextElementSibling.textContent=D.ctl.find(c=>c[0]===t.dataset.s)[6](t.value);calc()}if(t.dataset.x){s[t.dataset.x]=t.checked;calc()}});
+ el.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.sc){sc=b.dataset.sc;old=null;press('.sn button',b);show();run()}if(b.dataset.g){s.g=+b.dataset.g;press('.sg button',b);calc();run()}if(b.dataset.k){s.c=+b.dataset.k;press('.ideas button',b);calc();run()}if(b.classList.contains('go'))run()});
+ calc();old=null;show();el.state=()=>({s,R,sc})}
+$$('[data-lab]').forEach(lab);
+
+/* ---- そのほかの「試す」 ---- */
+W('res').innerHTML=[['前輪が段差に乗ってから、後輪が乗るまでの時間',0,'もうある時間です。後輪の準備に使えます。'],['ハンドルの角度の信号',0,'もうある情報です。曲がり始めが分かります。'],['道路の凸凹を測る、新しいレーザー装置',1,'この車にはありません。まず、あるもので足りないかを考えます。'],['ダンパーの中の油',0,'もうあるものです。流れる道の広さを変えれば、硬さが変わります。'],['車体を支える、大きなモーター',1,'足すものです。力は強くても、重さと費用が増えます。'],['前輪の動きの記録',0,'もうある情報です。後輪が乗る前に、段差が分かります。']].map((r,i)=>`<div class="pickrow" data-a="${r[1]}" data-e="${esc(r[2])}"><label for="rs${i}">${r[0]}</label><select id="rs${i}"><option value="">選ぶ</option><option value="0">もうある資源</option><option value="1">足すもの</option></select><p class="fb" role="status"></p></div>`).join('');
+$$('.pickrow').forEach(d=>$('select',d).onchange=e=>{const f=$('.fb',d),v=e.target.value,ok=v===d.dataset.a;f.className='fb'+(ok?'':' bad');f.innerHTML=v===''?'':(ok?'<b>正解。</b>':'<b>もう一度。</b>')+(ok?d.dataset.e:'問題文の「この車に付いているもの」を見直してみましょう。')});
+const NINEW=[['前の区間の道','同じ道を走った車は、もう段差を知っています。','ほかの車や地図から、段差の場所をもらえないか。'],['段差のある道','道は、すべての車に同じように段差を見せます。','道の側を変えられないか。段差をよけられないか。'],['段差の先の道','次の曲がり角が近いこともあります。','次の場面のために、今から準備できないか。'],['前輪が先に段差に乗る','後輪が乗る前に、前輪はもう揺れています。','前輪が知ったことを、後輪に教えられないか。'],['後輪が段差に乗る','今、困っている場面です。','この瞬間だけ、やわらかくできないか。'],['揺れが残る','越えた後も、車体はしばらく揺れます。','揺れを早く止めるには、いつ硬くすればよいか。'],['弁は、決まった広さで待つ','油の通り道は、段差の前から同じです。','乗る前に、広げておけないか。'],['油が、細い道を通る','油が急に流れ、強い力になります。','油の流れにくさを、その場で変えられないか。'],['油が温まる','揺れの力は、熱に変わります。','捨てている熱や動きを、使えないか。']];
+W('nine').innerHTML=`<div class="nine"><span></span><span>過去（直前）</span><span>現在</span><span>未来（直後）</span>${['まわり','製品','部品'].map((r,i)=>`<span>${r}</span>`+[0,1,2].map(j=>`<button type="button" data-n="${i*3+j}" aria-pressed="${i*3+j===4}">${i*3+j===4?NINEW[4][0]:'？'}</button>`).join('')).join('')}</div><div class="ex1 no" role="status"><b>${NINEW[4][0]}</b>${NINEW[4][1]}<br>問い：${NINEW[4][2]}</div>`;
+{const op=new Set([4]);W('nine').onclick=e=>{const b=e.target.closest('[data-n]');if(!b)return;const x=NINEW[b.dataset.n];op.add(+b.dataset.n);b.textContent=x[0];$$('[data-n]',W('nine')).forEach(o=>o.setAttribute('aria-pressed',o===b));$('.no').innerHTML=`<b>${x[0]}</b>${x[1]}<br>問い：${x[2]}${op.size===9?'<br><strong>9つとも開きました。「前輪が先に段差に乗る」の窓が、5章の案につながります。</strong>':''}`}}
+const prLi=n=>`<li><b>${n} ${PR[n-1][0]}</b>${PR[n-1][1]}<br><small>例：${PR[n-1][2]}</small></li>`;
+function matrix(el,a0,b0){const opt=v=>Object.entries(PM).map(([n,[t]])=>`<option value="${n}"${+n===v?' selected':''}>${n} ${t}</option>`).join('');el.innerHTML=`<label>良くしたい特性<br><select class="ma">${opt(a0)}</select></label><p class="note na"></p><label>悪くなる特性<br><select class="mb">${opt(b0)}</select></label><p class="note nb"></p><div class="mo" role="status"></div>`;
+ const up=()=>{const a=+$('.ma',el).value,b=+$('.mb',el).value;$('.na',el).textContent=PM[a][1];$('.nb',el).textContent=PM[b][1];const r=a===b?null:MX[a][b];$('.mo',el).innerHTML=!r?'<p><b>同じ特性どうしがぶつかっています。</b>1つのものに反対の性質を求める「物理的矛盾」です。6章の分け方を使います。</p>':r.length?`<ul class="hitp">${r.map(prLi).join('')}</ul>`:'<p><b>このマスは空です。</b>特性を言いかえるか、40の発明原理を直接ながめます。</p>'};el.onchange=up;up()}
+matrix(W('matrix'),30,13);
+W('drill').innerHTML=`<h3>1. 矛盾を書く</h3><p>骨組みを軽くすると、強度が下がる。</p><h3>2. マトリクスを引く</h3><p>良くしたいのは「1 動く物体の重さ」、悪くなるのは「14 強度」。並ぶ原理は28、27、18、40です。</p><ul class="hitp">${MX[1][14].map(prLi).join('')}</ul><h3>3. 反対の要求を見つけて、分ける</h3><p>骨組みは、軽くするために薄く、強くするために厚くしたい。どう分けますか。</p><div class="q dq"><button type="button">時間で分ける</button><button type="button">場所で分ける</button><p class="fb" role="status"></p></div>`;
+$$('.dq button').forEach((b,i)=>b.onclick=()=>{$$('.dq button').forEach(x=>x.className='');b.className='y';const f=$('.dq .fb');f.className='fb';f.innerHTML=i?'<b>よい案です。</b>力が集まる所だけを厚くしたり、強い材料にしたりして、ほかは薄くします。「3 局所的性質」や「40 複合材料」にも通じます。次は、材料のつなぎ目が新しい矛盾になります。':'<b>面白い考えです。</b>強さが要るのは、主にぶつかったときです。その瞬間だけ働くしくみは考えられますが、ふだんの重さが増えないかを確かめます。場所で分ける案も考えてみましょう。'});
+const SHEET=[['t1-a','矛盾'],['t2-a','理想解'],['t3-a','見ていなかった窓'],['t4-a','特性と原理'],['t5-a','案'],['t6-a','分け方'],['t7-a','1つ先の形'],['t8-a','選び方の考え']];
+const sheet=()=>{W('sheet').innerHTML=SHEET.map(([k,n],i)=>`<div class="gen"><h4>${i+1}章 ${n}</h4><p>${S.f[k]?esc(S.f[k]).replace(/\n/g,'<br>'):`<a href="#t${i+1}/3">まだ書いていません。書きに行く</a>`}</p></div>`).join('')+'<label class="q" for="next1"><b>明日、最初にすること</b></label><textarea id="next1"></textarea>';keep($('#next1'),'next1')};
+$('#plist').innerHTML=PR.map((p,i)=>`<li><b>${i+1}</b><span><b>${p[0]}</b><br>${p[1]}<small>例：${p[2]}</small></span></li>`).join('');
+$('#pfind').oninput=e=>{const v=e.target.value.trim();$$('#plist li').forEach((l,i)=>l.hidden=!!v&&!(/^\d+$/.test(v)?String(i+1)===v:PR[i].join('').includes(v)))};
+
+/* ---- 表紙、上のバー、移動 ---- */
+$('.splash').innerHTML=panel(['rush',[['n',110,'shock'],['c',330,'sad']],[['n','両方は、\n選べないの？']]]);
+$('#cast').innerHTML=[['n','ナギ','若手のモデル担当。足まわりを任されたばかり'],['t','トワ先輩','TRIZにくわしい設計者。質問で考えさせる'],['i','イワオさん','ベテランのテストドライバー。乗り味にうるさい'],['c','プロト','モデルの中だけにいる、まだ作られていない車']].map(([k,n,d])=>`<div><svg viewBox="${k==='c'?'-125 -60 250 185':'-75 -62 150 190'}" aria-hidden="true">${CAST[k]('ok')}</svg><b>${n}</b><p>${d}</p></div>`).join('');
+const home=()=>{const last=S.last&&!S.done[S.last]?S.last:IDS.find(i=>!S.done[i]);$('#resume').href='#'+(last||'t1');$('#resume').textContent=Object.keys(S.seen).length?(last?'続きから読む':'もう一度読む'):'はじめから読む';
+ $('#tracks').innerHTML=GROUP.map(([n,g])=>`<div><h2>${n}</h2><div class="bar"><i style="width:${g.filter(i=>S.done[i]).length/g.length*100}%"></i></div><ol>${g.map(i=>{const a=$('#'+i);return `<li><a href="#${i}">${a.no}章　${a.dataset.t}<span class="${S.done[i]?'d':''}">${S.done[i]?'できた':a.dataset.m+'分'}</span></a></li>`}).join('')}</ol></div>`).join('')};
+const where=()=>{const g=Math.max(0,GROUP.findIndex(x=>x[1].includes(now?.id))),on=!!now?.no;
+ $('#ed').innerHTML=GROUP.map(([n,x],i)=>`<a href="#${x[0]}"${on&&i===g?' aria-current="true"':''}>${n}</a>`).join('');
+ $('#toc').innerHTML=`<a href="#home"${now?'':' aria-current="page"'}>はじめに</a>`+(on?GROUP[g][1].map(i=>`<a href="#${i}"${now.id===i?' aria-current="page"':''}>${$('#'+i).no}章${S.done[i]?'<i>✓</i>':''}</a>`).join(''):'')+`<a href="#principles"${now?.id==='principles'?' aria-current="page"':''}>40の原理</a><a href="#glossary"${now?.id==='glossary'?' aria-current="page"':''}>用語集</a>`;
+ $('#prog').innerHTML=GROUP.map(([,x],i)=>`<span class="${on&&i===g?'here':''}">${x.map(k=>`<i class="${now?.id===k?'now':''}"><u style="width:${S.done[k]?100:0}%"></u></i>`).join('')}</span>`).join('');$('#prog').setAttribute('aria-label',`9章のうち${IDS.filter(i=>S.done[i]).length}章できた`);};
+new ResizeObserver(()=>document.documentElement.style.setProperty('--h',$('.bar0').offsetHeight+'px')).observe($('.bar0'));
+document.body.insertAdjacentHTML('beforeend','<nav class="dock" aria-label="前後へ移動"><button class="b s" id="bk" type="button">戻る</button><button class="b" id="nx" type="button"></button></nav>');
+const tabTo=(i,foc)=>{halt();const a=now,N=a.tabs;tab=Math.max(0,Math.min(N.length-1,i));$$('.pane',a).forEach((p,j)=>p.hidden=j!==tab);S.seen[a.id+'-'+tab]=1;save();$$('.tabs button',a).forEach((b,j)=>{b.setAttribute('aria-selected',j===tab);b.tabIndex=j===tab?0:-1;b.classList.toggle('past',j!==tab&&!!S.seen[a.id+'-'+j])});
+ const n=L.indexOf(a);$('#bk').disabled=!n&&!tab;$('#bk').textContent=tab?'戻る':'前の章';$('#nx').textContent=tab<N.length-1?`次へ：${N[tab+1]}`:n<L.length-1?`次の章へ：${L[n+1].dataset.t}`:'学習を終える';if(a.id==='t9'&&N[tab]==='試す')sheet();if(foc){scrollTo(0,0);$('.tabs [aria-selected=true]',a).focus({preventScroll:true})}};
+const to=(id,i)=>{const h=`#${id}${i?'/'+(i+1):''}`;if(location.hash===h)route();else location.hash=h};
+L.forEach(a=>$$('.tabs button',a).forEach((b,i,B)=>{b.onclick=()=>{autoOff();to(a.id,i)};b.onkeydown=e=>{const k={ArrowRight:1,ArrowLeft:-1}[e.key];if(k)to(a.id,(i+k+B.length)%B.length)}}));
+$('#nx').onclick=()=>{autoOff();const n=L.indexOf(now);if(tab<now.tabs.length-1)to(now.id,tab+1);else{S.done[now.id]=1;save();location.hash=n<L.length-1?L[n+1].id:'home'}};
+$('#bk').onclick=()=>{autoOff();const n=L.indexOf(now);if(tab)to(now.id,tab-1);else if(n)to(L[n-1].id,0)};
+let turning=false,first=true;const TITLE=document.title;
+const route=()=>{if(!turning)autoOff();turning=false;halt();const[id,k]=location.hash.slice(1).split('/'),a=A.find(x=>x.id===id),t=(+k||1)-1;if(a?.no&&a===now&&!first){tabTo(t,1);return}
+ now=a||null;A.forEach(x=>x.hidden=x!==a);$('#home').hidden=!!a;$('#foot').hidden=!!a?.no;$('.dock').hidden=!a?.no;document.title=(a?a.dataset.t+' | ':'')+TITLE;
+ if(a?.no){S.last=id;save();tabTo(t);if(auto)after=setTimeout(()=>auto&&autoRun(a),700)}else if(!a)home();where();scrollTo(0,0);if(a&&!first)$('h1',a).focus({preventScroll:true});first=false};
+addEventListener('hashchange',route);route();
+}

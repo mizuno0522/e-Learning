@@ -1,0 +1,107 @@
+"""マンガで学ぶ クルマ開発のTRIZ（triz/）の声。文は triz/manga.js から取り、読みは yomi.py で決める。
+  make_voice.py list                 声が要る行と読みを表示（変えた行だけ。--all で全部）
+  make_voice.py build [キー...]      まだない行、文か読みを変えた行（とキーで指定した行）の声を作る。--max N で N 行まで
+  make_voice.py page                 声の一覧 triz/voice.js を作り直す（文が変わった行は声なしになる）
+  make_voice.py check [キー...]      声を文字に起こして台本と並べる（Apple シリコンの Mac だけ）
+  make_voice.py audition / pick <話者> <番号>   声の見本の候補を作る / 選ぶ
+build と audition は  uv run --project production/Irodori-TTS --no-sync python  で動かす。ほかは python3。"""
+import argparse, json, os, re, shutil, subprocess, sys
+from pathlib import Path
+sys.dont_write_bytecode = True
+H = Path(__file__).resolve().parent; P = H.parent
+TTS = next(p for p in (P / "iso26262-gsn", P / "kinouanzen-voice") if (p / "tts.py").exists())  # リポジトリか、作者の Mac の ~/jambe
+D = Path(os.environ.get("TRIZ", P.parent / "triz"))  # 公開フォルダー
+WORK = H / "out"; MADE = H / "made.json"  # made.json：今の声を作ったときの文と読み
+sys.path[:0] = [str(H), str(TTS)]
+NAMES = {"na": "ナレーション", "n": "ナギ", "t": "トワ先輩", "i": "イワオさん", "c": "プロト"}
+CAPTIONS = {
+    "na": "30代の日本人女性ナレーター。落ち着いた中音域の澄んだ声。やさしく丁寧に、聞き取りやすいテンポで解説している。",
+    "n": "20代前半の日本人男性の新人エンジニア。明るくて素直な、さわやかな若い声。丁寧な敬語で、表情豊かに話している。",
+    "t": "30代後半の日本人女性の設計者。落ち着いた少し低めの、知的で親しみのある声。後輩に問いかけるように、ゆったりと話している。",
+    "i": "50代後半の日本人男性の熟練テストドライバー。低くて太い、少しぶっきらぼうだが温かみのある声。はっきりと力強く話している。",
+    "c": "アニメの小さな車のキャラクター。子どものように高くて元気な、かわいらしい声。無邪気に、表情豊かに話している。",
+}
+AUDITION = {
+    "n": "新型車の足まわりを、モデルで決める仕事です！両方は無理です。気づいてからだと、間に合わないのか。反対の要求が、両方、かなえられます！",
+    "t": "それが矛盾だよ。矛盾を見つけたら、発明の入口に立ったの。先に理想を考えてみて。何も足さずに、ひとりでに解決していたら？",
+    "i": "これじゃ売れないな。突き上げるし、傾くぞ。やわらかくしてくれ。そして、硬くしてくれ！弱い所まで分かっているなら、安心して乗れるな。",
+    "c": "硬いと、段差で突き上げられるよ！ハンドルの角度も、前の車輪の揺れも、ぼくは知ってるよ！それなら間に合う！やったあ！",
+}
+
+def lines():
+    from yomi import yomi
+    r = subprocess.run(["osascript", "-l", "JavaScript", "-e", (D / "manga.js").read_text() + "\nJSON.stringify(daihon())"], capture_output=True, text=True)
+    if r.returncode: sys.exit("manga.js を読めません。かっこや引用符の抜けを調べてください。\n" + r.stderr)
+    return [{"key": k, "who": w, "text": x, "tts": yomi(k, x)} for k, (w, x) in json.loads(r.stdout).items()]
+
+made = json.loads(MADE.read_text()) if MADE.exists() else {}
+mp3 = lambda l: D / "voice" / f"{l['key']}.mp3"
+same_text = lambda l: made.get(l["key"], [None])[0] == l["text"] and mp3(l).exists()
+fresh = lambda l: made.get(l["key"]) == [l["text"], l["tts"]] and mp3(l).exists()
+
+def page(L):
+    V = {l["key"]: round(float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(mp3(l))], capture_output=True, text=True, check=True).stdout), 1) for l in L if same_text(l)}
+    (D / "voice.js").write_text(f"// make_voice.py が作る。直接直さない。声の長さ（秒）\nconst VOICE={json.dumps(V, indent=0)};\n")
+    print(f"voice.js: {len(V)} / {len(L)} 行、{sum(V.values()) / 60:.1f} 分")
+
+def tts():
+    import tts as T
+    T.NAMES, T.CAPTIONS, T.VOICES = NAMES, CAPTIONS, H / "voices"
+    m = T.mora; T.mora = lambda t: round(m(t) + 0.9 * len(re.findall(r"[一-龥]", t)))  # 漢字1字をおよそ1.9拍と数える
+    return T
+
+def busy():
+    me = {os.getpid(), os.getppid()}
+    for x in subprocess.run(["ps", "-axo", "pid=,command="], capture_output=True, text=True).stdout.splitlines():
+        pid, c = x.split(None, 1)
+        if int(pid) not in me and "Irodori-TTS/.venv/bin/python" in c.split(" -", 1)[0]: sys.exit("ほかの合成が動いています。終わってからやり直してください。\n  " + c[:150])
+
+def build(L, keys, most):
+    todo = [l for l in L if l["key"] in keys or not fresh(l)][:most]
+    if x := set(keys) - {l["key"] for l in L}: sys.exit(f"台本にないキーです: {' '.join(sorted(x))}")
+    if not todo: print("作る声はありません。"); return page(L)
+    busy(); T = tts()
+    from irodori_tts.inference_runtime import _load_audio, save_wav
+    (D / "voice").mkdir(exist_ok=True); WORK.mkdir(exist_ok=True)
+    synth = T.Synth(); T.Synth = lambda: synth  # モデルは1回だけ読む
+    for l in todo:  # 1行ずつ仕上げる。途中で止めても、できた分は残る
+        X = WORK / l["key"]; shutil.rmtree(X, ignore_errors=True); X.mkdir()
+        (X / "script.json").write_text(json.dumps([{"n": 1, "kind": l["key"], "lines": [l]}], ensure_ascii=False))
+        (X / "short_fix.txt").write_text("s001_01" if T.mora(l["tts"]) < 17 else "")
+        T.DECK, T.SCRIPT, T.OUT = X, X / "script.json", X / "out"
+        T.build(argparse.Namespace(slides="1", force=True, reassemble=False))
+        au, sr = _load_audio(X / f"out/lines/s001_01_{l['who']}.wav"); t = X / "t.wav"; save_wav(t, T.tidy(au.reshape(-1), sr).unsqueeze(0), sr)
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(t), "-af", "loudnorm=I=-16:TP=-1.5:LRA=11", "-ar", "44100", "-ac", "1", "-b:a", "80k", "-map_metadata", "-1", str(mp3(l))], check=True)
+        made[l["key"]] = [l["text"], l["tts"]]; MADE.write_text(json.dumps(made, ensure_ascii=False, indent=1)); shutil.rmtree(X)
+        print("できました:", mp3(l), flush=True)
+    page(L)
+
+def check(L, keys):
+    import difflib
+    L = [l for l in L if mp3(l).exists() and (not keys or l["key"] in keys)]; A = H / "asr"; A.mkdir(exist_ok=True)
+    js = lambda l: A / f"{l['key']}.json"
+    todo = [str(mp3(l)) for l in L if not js(l).exists() or js(l).stat().st_mtime < mp3(l).stat().st_mtime]
+    if todo: subprocess.run(["uvx", "--from", "mlx-whisper", "python", str(P / "asr_worker.py"), str(A), *todo], check=True, stderr=subprocess.DEVNULL)
+    norm = lambda t: re.sub(r"[、。！？!?「」（）()・…―─\s,.]", "", t); ng = 0
+    for l in L:
+        got = json.loads(js(l).read_text())["text"].strip()
+        r = max(difflib.SequenceMatcher(None, norm(got), norm(l[k]), False).ratio() for k in ("text", "tts")); bad = r < 0.75; ng += bad
+        print(f"{'NG' if bad else 'ok'} {l['key']} {r:.2f}\n   台本: {l['text']}\n   読み: {l['tts']}\n   認識: {got}")
+    print(f"{len(L)} 行中 NG {ng}")
+
+if __name__ == "__main__":
+    a = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter); a.add_argument("cmd", choices=["list", "build", "page", "check", "audition", "pick"])
+    a.add_argument("arg", nargs="*"); a.add_argument("--all", action="store_true"); a.add_argument("--max", type=int, default=999); a = a.parse_args()
+    if a.cmd == "pick": shutil.copy(H / f"auditions/{a.arg[0]}_{a.arg[1]}.wav", H / f"voices/{a.arg[0]}.wav")
+    elif a.cmd == "audition":
+        busy(); T = tts(); T.AUDITIONS = H / "auditions"; T.AUDITION_TEXT = AUDITION
+        T.audition(argparse.Namespace(who=a.arg or list(AUDITION), seeds=[1, 2, 3, 4], force=False))
+    else:
+        L = lines()
+        if a.cmd == "list":
+            X = [l for l in L if a.all or not fresh(l)]
+            for l in X: print(f"{l['key']} {NAMES[l['who']]}\n   文:   {l['text']}\n   読み: {l['tts']}")
+            print(f"{len(X)} / {len(L)} 行")
+        elif a.cmd == "build": build(L, a.arg, a.max)
+        elif a.cmd == "page": page(L)
+        else: check(L, a.arg)

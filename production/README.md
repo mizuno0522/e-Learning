@@ -1,6 +1,6 @@
 # 教材の制作に使ったもの
 
-**教材を直す人は、先に [CONTRIBUTING.md](../CONTRIBUTING.md) を読んでください。** 教材ごとの手引きは、[ミニカーバトル](minicarbattle/README.md)、[低圧電気](low-voltage/README.md)、[機能安全と GSN](iso26262-gsn/README.md)、[Automotive SPICE](a-spice/README.md)、[シミュレーションQC道場](qc-tools/README.md) にあります。
+**教材を直す人は、先に [CONTRIBUTING.md](../CONTRIBUTING.md) を読んでください。** 教材ごとの手引きは、[ミニカーバトル](minicarbattle/README.md)、[低圧電気](low-voltage/README.md)、[機能安全と GSN](iso26262-gsn/README.md)、[Automotive SPICE](a-spice/README.md)、[シミュレーションQC道場](qc-tools/README.md)、[クルマ開発のTRIZ](triz/README.md) にあります。
 
 公開している教材を作るための、スクリプト、台本、読みの表、もとの HTML、参照音声です。教材を見るだけなら要りません。
 
@@ -13,6 +13,7 @@
 | `a-spice/manga-points/` | 用語マンガの「ここがポイント」の声 | `~/jambe/aspice-voice` |
 | `a-spice/course/` | `a-spice/course/` の声（制作中） | `~/minicarbattle/aspice-voice` |
 | `qc-tools/` | `qc-tools/` の声と画像 | `~/jambe/qc-voice` |
+| `triz/` | `triz/` の声と画像 | `~/jambe/triz-voice` |
 | `shared-voice/` | ミニカーバトルと `a-spice/course/` の声で使う、合成の共通部品と読みの辞書 | `~/jambe/blueprint-voice`（抜き出した版） |
 
 `remake.py` は、低圧電気、機能安全、GSN のページを作り直す道具です。`asr_check.py` と `asr_worker.py` は、作った声を文字に起こして台本と比べる道具です（Apple シリコンの Mac だけ）。
