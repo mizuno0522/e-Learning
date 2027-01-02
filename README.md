@@ -24,7 +24,7 @@
 
 Automotive SPICE（PAM 4.1）を学ぶシリーズです。なぜ必要かから始める基礎編・応用編・実践編の教材、用語マンガ全18話（音声付き）、用語集があります。
 
-## [マンガで学ぶ クルマ開発のシステムズ・エンジニアリング（音声は準備中）](https://mizuno0522.github.io/e-Learning/mbse/)
+## [マンガで学ぶ クルマ開発のシステムズ・エンジニアリング（音声付き）](https://mizuno0522.github.io/e-Learning/mbse/)
 
 <a href="https://mizuno0522.github.io/e-Learning/mbse/"><img src="mbse/og.png" alt="マンガで学ぶ クルマ開発のシステムズ・エンジニアリングを開く" width="480"></a>
 
