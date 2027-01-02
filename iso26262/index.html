@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>マンガで学ぶ 機能安全 基礎編（音声は準備中）</title>
-<meta name="description" content="自動車の機能安全（ISO 26262）の入門を、マンガで学ぶ教材。全 5 話、3 つの演習、確認テストつき。ブラウザだけで動きます。">
+<title>マンガで学ぶ 機能安全 基礎編（音声付き）</title>
+<meta name="description" content="自動車の機能安全（ISO 26262）の入門を、マンガと音声で学ぶ教材。全 5 話、3 つの演習、確認テストつき。ブラウザだけで動きます。">
 <link rel="icon" href="icon.svg"><link rel="canonical" href="https://mizuno0522.github.io/e-Learning/iso26262/">
-<meta property="og:type" content="website"><meta property="og:title" content="マンガで学ぶ 機能安全 基礎編（音声は準備中）"><meta property="og:description" content="自動車の機能安全（ISO 26262）の入門を、マンガで学ぶ教材。全 5 話、3 つの演習、確認テストつき。ブラウザだけで動きます。"><meta property="og:url" content="https://mizuno0522.github.io/e-Learning/iso26262/"><meta property="og:image" content="https://mizuno0522.github.io/e-Learning/iso26262/og.png"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="website"><meta property="og:title" content="マンガで学ぶ 機能安全 基礎編（音声付き）"><meta property="og:description" content="自動車の機能安全（ISO 26262）の入門を、マンガと音声で学ぶ教材。全 5 話、3 つの演習、確認テストつき。ブラウザだけで動きます。"><meta property="og:url" content="https://mizuno0522.github.io/e-Learning/iso26262/"><meta property="og:image" content="https://mizuno0522.github.io/e-Learning/iso26262/og.png"><meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Maru+Gothic:wght@500;700;900&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
@@ -302,7 +302,7 @@ main{padding-bottom:150px}
 .vseek{grid-column:1/-1;height:5px;background:#444}.vseek i{display:block;height:100%;width:0;background:var(--gold)}
 .speaking{outline:5px solid var(--gold);outline-offset:3px;position:relative;z-index:5}
 .bub.speaking{background:#fffbe0}
-
+.bub{cursor:pointer}
 .vstart{margin:0 0 16px;display:flex;gap:10px 14px;flex-wrap:wrap;align-items:center;background:#fffbe6;border:3px solid var(--ink);padding:10px 14px;font-family:'Noto Sans JP';font-size:14px}
 .vstart span{flex:1 1 240px}
 .plist{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:6px}
@@ -323,7 +323,7 @@ main{padding-bottom:150px}
 <body>
 <div class="top">
   <div class="top-in">
-    <div class="logo">機能安全<b>｜</b>ISO 26262 <span class="ed">基礎編</span></div>
+    <div class="logo">機能安全<b>｜</b>ISO 26262 <span class="ed">基礎編 音声付き</span></div>
     <nav class="toc" id="toc"></nav>
   </div>
   <div class="prog"><i id="prog"></i></div>
@@ -1962,14 +1962,14 @@ function renderQuiz(i){
    <p>${ED.footer===''?'':'土台はいつも基礎編の3つの合言葉：<b style="color:#f2b632">分けるなら観点から／1つの概念に1つの言葉／まず雛型、そして見直し</b>。<br>'}${ED.next}</p></div>
   ${xlinkBox()}
   <div class="src">参考：GSN Community Standard Version 3（SCSC Assurance Case Working Group, 2021）<a href="https://scsc.uk/gsn">scsc.uk/gsn</a> ／ D-Case（Dependability Case）：JST CREST「実用化を目指した組込みシステム用ディペンダブル・オペレーティングシステム（DEOS）」研究領域の成果。<br>
-  ${ED.src}※登場する会社・人物・ID番号はすべて架空です。GSNの例は学習用に簡略化しています。規格・法規の要求の詳細は各原文で確認してください。<br>音声は準備中です。<br>利用条件：プログラムは MIT ライセンス、文章と絵は CC BY 4.0。詳しくは <a href="https://github.com/mizuno0522/e-Learning/tree/main/iso26262">GitHub のページ</a>へ。</div>`
+  ${ED.src}※登場する会社・人物・ID番号はすべて架空です。GSNの例は学習用に簡略化しています。規格・法規の要求の詳細は各原文で確認してください。<br>音声：Irodori-TTS（MITライセンス）による合成音声です。実在の人物の声は使っていません。<br>利用条件：プログラムは MIT ライセンス、文章と絵は CC BY 4.0。詳しくは <a href="https://github.com/mizuno0522/e-Learning/tree/main/iso26262">GitHub のページ</a>へ。</div>`
   :`<div class="cheat"><h3>今日の3つの合言葉</h3><div class="three">
    <div><b>分けるなら、観点から</b>戦略ノードに「〈観点〉ごとに議論する」。中身より先に観点で合意。</div>
    <div><b>1つの概念に、1つの言葉</b>異音同義語・同音異義語を、まず自分の中からなくす。用語集はCで参照。</div>
    <div><b>まず雛型、そして見直し</b>雛型で骨格をつくり、十分性・独立性・粒度をチェック。</div></div>
    <p>明日からの一歩：担当機能のトップゴールを1つ書き、雛型を1つ当てはめて、使っている言葉を書き出してみましょう。</p></div>
   ${xlinkBox()}
-  <div class="src">参考：GSN Community Standard Version 3（SCSC Assurance Case Working Group, 2021）<a href="https://scsc.uk/gsn">scsc.uk/gsn</a> ／ D-Case：JST CREST「実用化を目指した組込みシステム用ディペンダブル・オペレーティングシステム（DEOS）」研究領域の成果。<br>※登場する会社・人物・ID番号はすべて架空です。GSNの例は学習用に簡略化しています。<br>音声は準備中です。<br>利用条件：プログラムは MIT ライセンス、文章と絵は CC BY 4.0。詳しくは <a href="https://github.com/mizuno0522/e-Learning/tree/main/iso26262">GitHub のページ</a>へ。</div>`}`;
+  <div class="src">参考：GSN Community Standard Version 3（SCSC Assurance Case Working Group, 2021）<a href="https://scsc.uk/gsn">scsc.uk/gsn</a> ／ D-Case：JST CREST「実用化を目指した組込みシステム用ディペンダブル・オペレーティングシステム（DEOS）」研究領域の成果。<br>※登場する会社・人物・ID番号はすべて架空です。GSNの例は学習用に簡略化しています。<br>音声：Irodori-TTS（MITライセンス）による合成音声です。実在の人物の声は使っていません。<br>利用条件：プログラムは MIT ライセンス、文章と絵は CC BY 4.0。詳しくは <a href="https://github.com/mizuno0522/e-Learning/tree/main/iso26262">GitHub のページ</a>へ。</div>`}`;
   return h+chapterNav(i);
 }
 function bindQuiz(){
@@ -2186,7 +2186,7 @@ function centerDiagrams(){annotateDiagrams($book);document.querySelectorAll('.gs
 window.addEventListener('resize',centerDiagrams);
 document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b){go(b.dataset.go);}});
 window.addEventListener('hashchange',()=>{const id=location.hash.slice(1);if(id&&id!==currentId)go(id,false);});
-const VOICE={};
+const VOICE={"cover":[{"k":"cover_t","w":"n","t":"マンガで学ぶ 機能安全 基礎編。壊れても、危なくしない。ミライ自動車のハルトといっしょに、ISO 26262の基本を学びましょう。","d":14.0}],"prologue":[{"k":"prologue_t","w":"n","t":"プロローグ。「品質」と何が違うんですか？","d":3.5},{"k":"prologue_p0_n","w":"n","t":"ミライ自動車 R&Dセンター。AEB（自動緊急ブレーキ）の新しいECUの開発が始まった。","d":9.8},{"k":"prologue_p0_b0","w":"ku","t":"ハルト君、今回のECUは機能安全の対象だ。ISO 26262に沿って進めてくれ。","d":9.4},{"k":"prologue_p0_b1","w":"ha","t":"は、はい！ ……機能安全？ 品質保証とは、何が違うんだろう。","d":5.7},{"k":"prologue_p1_b0","w":"ha","t":"ちゃんと作って、ちゃんと試験すれば、それで安全じゃないんですか？","d":4.3},{"k":"prologue_p2_b0","w":"mi","t":"いい質問。でも、どんなに丁寧に作っても、部品はいつか壊れる。そのとき、どうなる？","d":7.6},{"k":"prologue_p3_b0","w":"ha","t":"走行中にECUが壊れて、勝手に急ブレーキがかかったら……！","d":4.4},{"k":"prologue_p4_b0","w":"mi","t":"機能安全は、故障が起きても、人を危険にさらさないための考え方と仕組み。いっしょに学んでいこう！","d":7.8},{"k":"prologue_l0","w":"mi","t":"この講座では、機能安全とは何か、危険の大きさを見積もるHARAとASIL、安全目標から要求への流れを学ぶよ。","d":9.8},{"k":"prologue_l1","w":"mi","t":"それから、故障の種類と、ASILによって開発の何が変わるかも、順番に見ていこう。","d":6.7}],"b1":[{"k":"b1_t","w":"n","t":"第1話 機能安全とは。故障による「不合理なリスク」をなくす。","d":6.4},{"k":"b1_p0_b0","w":"mi","t":"ISO 26262では、機能安全を「E/Eシステムの機能不全による危険が原因となる、不合理なリスクがないこと」と定義しているの。","d":11.7},{"k":"b1_p0_b1","w":"ha","t":"「リスクゼロ」じゃなくて、「不合理なリスクがない」なんですね。","d":4.2},{"k":"b1_p1_b0","w":"mi","t":"品質は「仕様どおりに作る」こと。機能安全は「壊れたときも危なくならない」ように作り、それを示すこと。","d":8.8},{"k":"b1_p2_b0","w":"ha","t":"壊れることを前提に設計するのか……！","d":2.4},{"k":"b1_p3_b0","w":"mi","t":"規格は12のパートに分かれていて、概念 → システム → ハードウェア・ソフトウェア → 生産・運用と、ライフサイクル全体をカバーしてるの。","d":11.8},{"k":"b1_p4_b0","w":"ha","t":"製品だけじゃなく、開発のやり方や管理まで決まってるんですね。","d":4.5},{"k":"b1_p4_b1","w":"ku","t":"そうだ。だから組織として取り組む必要がある。","d":4.2},{"k":"b1_l0","w":"mi","t":"まとめだよ。品質の問いは「仕様どおりに作れているか」。機能安全の問いは「故障しても人を危険にさらさないか」。","d":9.5},{"k":"b1_l1","w":"mi","t":"不具合は残りうるし、部品はいつか壊れる。そう考えて、備えるのが機能安全なの。","d":7.2},{"k":"b1_l2","w":"mi","t":"センサの性能限界のように、故障がなくても起きる危険は、SOTIF（ISO 21448）という別の規格が扱うよ。","d":7.4}],"b2":[{"k":"b2_t","w":"n","t":"第2話 アイテム定義とHARA。危険の大きさを見積もり、ASILと安全目標を決める。","d":7.7},{"k":"b2_p0_b0","w":"mi","t":"最初にやるのはアイテム定義。何を対象にするか、機能・境界・前提をはっきりさせるの。","d":8.0},{"k":"b2_p0_b1","w":"ha","t":"AEBの機能、つながるセンサやブレーキ、想定する道路……ですね。","d":5.6},{"k":"b2_p1_b0","w":"mi","t":"次にHARA。故障による誤った振る舞いと、運転状況を組み合わせて危険事象を洗い出すの。","d":7.4},{"k":"b2_p2_b0","w":"ha","t":"「高速道路で、意図しない急制動」……後続車に追突されるかも。","d":5.5},{"k":"b2_p3_b0","w":"mi","t":"それをS（重大度）・E（遭遇頻度）・C（制御可能性）で評価する。","d":6.9},{"k":"b2_p4_b0","w":"mi","t":"結果がASIL（A〜D、またはQM）。そして危険事象を防ぐ安全目標を立てる。ここが、すべての出発点になるよ。","d":11.6},{"k":"b2_l0","w":"mi","t":"まとめだよ。ASILは、低い方のAから、高い方のDまで。全体として危険が低ければQM。通常の品質管理で十分、という意味だよ。","d":13.7},{"k":"b2_l1","w":"mi","t":"安全目標は、最上位の安全要求。ASILを引き継いで、このあとのすべての要求の出発点になるの。","d":8.6},{"k":"b2_l2","w":"mi","t":"S・E・Cの判断理由は、議論になりやすいところ。根拠と理由を、記録に残しておこうね。","d":7.8}],"b3":[{"k":"b3_t","w":"n","t":"第3話 安全目標から要求へ。安全状態とFTTIで「どう守るか」を決める。","d":8.5},{"k":"b3_p0_b0","w":"ha","t":"安全目標は「意図しない急制動を防止する」。でも、設計では具体的に何をすれば……","d":7.5},{"k":"b3_p0_b1","w":"mi","t":"安全目標を、段階的に詳しい要求に落としていくの。","d":5.4},{"k":"b3_p1_c","w":"n","t":"安全要求の階層です。上から下へ、「何を守るか」から「どう実現するか」へと、詳しくなっていきます。","d":9.4},{"k":"b3_p2_b0","w":"mi","t":"カギは「故障を検出して、安全状態へ移す」こと。たとえば、AEBを止めてドライバに知らせる。","d":9.5},{"k":"b3_p3_b0","w":"ha","t":"でも、ゆっくり検出してたら間に合わない……？","d":3.3},{"k":"b3_p4_b0","w":"mi","t":"そう！ 故障が起きてから危険事象になるまでの時間がFTTI。検出の時間＋対応の時間を、その中に収めるの。","d":10.6},{"k":"b3_l0","w":"mi","t":"まとめだよ。安全要求は、安全目標 → 機能安全要求 → 技術安全要求 → HW／SW安全要求、の順に詳しくなる。","d":12.6},{"k":"b3_l1","w":"mi","t":"上位の要求と下位の要求の、つながりを保つことも大切。これをトレーサビリティと呼ぶの。","d":7.1},{"k":"b3_l2","w":"mi","t":"故障の検出と反応にかかる合計時間（FDTI＋FRTI）は、FTTIを超えてはいけない。ここは必ず覚えてね。","d":9.0}],"b4":[{"k":"b4_t","w":"n","t":"第4話 故障の種類。ランダムハードウェア故障と系統的故障。","d":6.3},{"k":"b4_p0_b0","w":"ke","t":"評価部から質問です。「壊れても大丈夫」って、試験を何万時間もやって確かめるんですか？","d":7.7},{"k":"b4_p0_b1","w":"mi","t":"いい質問。故障には2種類あって、対処の仕方が違うの。","d":5.2},{"k":"b4_p1_c","w":"n","t":"故障（fault）がエラーを生み、エラーが機能不全に、そして危険事象につながります。安全メカニズムは、途中でこの連鎖を断ち切ります。","d":10.9},{"k":"b4_p2_b0","w":"mi","t":"ランダムハードウェア故障は、部品が確率的に壊れるもの。だから確率と数値で扱う。","d":7.5},{"k":"b4_p3_b0","w":"mi","t":"系統的故障は、仕様や設計、コードの誤り。確率では表せないから、開発プロセスで作り込みを防ぐ。","d":9.1},{"k":"b4_p4_b0","w":"ke","t":"ソフトウェアのバグは「系統的」なんですね。だから試験の時間じゃなくて、作り方で防ぐ……","d":7.5},{"k":"b4_p4_b1","w":"ha","t":"それに、気づかれずに残る故障（潜在故障）も怖いですね。安全メカニズムそのものが壊れていたら……","d":7.5},{"k":"b4_l0","w":"mi","t":"まとめだよ。部品の劣化やビット化けは、ランダムハードウェア故障。仕様の漏れや設計ミス、ソフトウェアのバグは、系統的故障。","d":10.7},{"k":"b4_l1","w":"mi","t":"系統的故障は、条件がそろえば必ず起きる。だから、ASILに応じた開発手法と、検証、レビューで防ぐの。","d":9.4},{"k":"b4_l2","w":"mi","t":"安全メカニズム自体の故障のように、気づかれないまま残る潜在故障にも、気をつけてね。","d":6.5}],"b5":[{"k":"b5_t","w":"n","t":"第5話 ASILで何が変わる？ 手法の厳しさ、独立した確認、そして組織。","d":7.9},{"k":"b5_p0_b0","w":"ha","t":"ASILがDだと、Bと比べて何が大変になるんですか？","d":4.6},{"k":"b5_p0_b1","w":"mi","t":"3つ変わるよ。ハードウェアの目標値、開発手法の厳しさ、それと確認の独立性。","d":8.0},{"k":"b5_p1_b0","w":"mi","t":"規格の表では、手法ごとにASIL別に「++（強く推奨）」「＋（推奨）」が示されているの。","d":9.1},{"k":"b5_p2_b0","w":"ke","t":"ASILが高いほど、試験やレビューも厳しくなるんですね。","d":4.6},{"k":"b5_p3_b0","w":"ku","t":"そして大事なのは、作った本人以外が確かめることだ。確認レビュー、機能安全監査、機能安全アセスメント。","d":9.6},{"k":"b5_p3_b1","w":"mi","t":"ASILが高いほど、確かめる人の独立性も高く求められます。","d":5.3},{"k":"b5_p4_b0","w":"ha","t":"見積もって、要求に落として、故障に備えて、独立に確かめる。機能安全って、チーム全体の仕事なんだ！","d":8.5},{"k":"b5_p5_n","w":"n","t":"――基礎編 おわり。応用編では、ASIL分解、FMEDA、ソフトウェア、サプライヤ連携、安全ケースへと進みます。","d":10.5},{"k":"b5_l0","w":"mi","t":"まとめだよ。ASILが高くなると、ハードウェアの目標値も、開発手法の推奨度も、確認の独立性も、厳しくなる。","d":9.7},{"k":"b5_l1","w":"mi","t":"確認レビューは作業成果物を、監査はプロセスを、アセスメントは達成した機能安全を確かめるもの。","d":9.1},{"k":"b5_l2","w":"mi","t":"機能安全は、特定の担当者だけの仕事じゃない。設計・評価・品質・管理の、全員が関わるんだよ。","d":9.1}],"epilogue":[{"k":"epilogue_t","w":"n","t":"エピローグ。最初の一歩。明日からできること。","d":4.0},{"k":"epilogue_p0_n","w":"n","t":"1か月後。","d":1.2},{"k":"epilogue_p0_b0","w":"ha","t":"HARAのレビュー、無事に通りました！ S・E・Cの判断理由をちゃんと書いておいたのがよかったみたいです。","d":7.3},{"k":"epilogue_p0_b1","w":"mi","t":"すごい！ 理由が残っていると、レビューする側も判断しやすいんだよ。","d":5.9},{"k":"epilogue_p1_b0","w":"ku","t":"次は量産に向けた設計だ。ASIL分解やFMEDA、サプライヤとの連携も待っているぞ。","d":7.4},{"k":"epilogue_p2_n","w":"n","t":"（応用編へつづく）","d":1.9},{"k":"epilogue_p2_b0","w":"ha","t":"よーし、応用編もがんばるぞ！","d":2.3}]};
 /* =========================================================
    音声プレーヤーと進み具合（音声付き版で追加）
    VOICE[章id] = [{k:キー, w:話者, t:字幕, d:秒}]   音声は audio/<キー>.mp3
@@ -2273,7 +2273,7 @@ function progressBox(){
    <ul class="plist">${STUDY.map(id=>{const c=CHAPTERS.find(x=>x.id===id),d=PROG.done[id],L=VOICE[id],s=L?Math.round(L.reduce((a,x)=>a+x.d,0)/60*2)/2:0;
      const st=d?(id==='quiz'&&PROG.quiz?`完了　最高 ${PROG.quiz.best}/${PROG.quiz.of}`:'完了'):PROG.pos[id]?'途中':(id===next?'次はここ':'まだ');
      return `<li><button class="${d?'done':id===next?'now':''}" data-go="${id}"><span>${c.menu}${c.title?'　'+c.title:''}${s?`<br><small>音声 約${s}分</small>`:''}</span><span class="st">${st}</span></button></li>`;}).join('')}</ul>
-   <p style="margin:10px 0 0;font-size:12.5px;color:#555">各話は、ページの下まで読むと「完了」になります。記録は、お使いのブラウザの中だけに保存されます。</p>
+   <p style="margin:10px 0 0;font-size:12.5px;color:#555">各話は、音声を最後まで聞くか、ページの下まで読むと「完了」になります。記録は、お使いのブラウザの中だけに保存されます。</p>
    ${n?'<button class="btn alt" id="preset" style="margin-top:8px;font-size:13px">記録を消してはじめから</button>':''}</div>`;
 }
 function vEnter(id){
