@@ -1,0 +1,42 @@
+# 教材の制作に使ったもの
+
+公開している教材を作るための、スクリプト、台本、読みの表、もとの HTML、参照音声です。教材を見るだけなら要りません。
+
+| フォルダー | 作るもの | 作者の Mac での場所 |
+|---|---|---|
+| `minicarbattle/` | `minicarbattle/`（声、図の数字、Colab ノート、サムネイル、`mini.zip`、公開用の一式） | `~/minicarbattle/elearning` |
+| `low-voltage/` | `low-voltage/`（台本、声、音声付きページ、スライド） | `~/jambe/denki-voice` |
+| `iso26262-gsn/` | `iso26262/` と `gsn/` の 6 編 | `~/jambe/kinouanzen-voice` |
+| `a-spice/manga/` | `a-spice/manga/voices/` のセリフの声 | `~/jambe/Irodori-TTS`（自作のファイルだけ） |
+| `a-spice/manga-points/` | 用語マンガの「ここがポイント」の声（制作中） | `~/jambe/aspice-voice` |
+| `a-spice/course/` | `a-spice/course/` の声（制作中） | `~/minicarbattle/aspice-voice` |
+
+`mbse/` は、公開フォルダーの中のファイルがそのまま元のファイルです。台本の書き出し方は [mbse/README.md](../mbse/README.md) にあります。
+
+## 使うとき
+
+- スクリプトは Mac での置き場所を前提にしています（`../Irodori-TTS`、`~/jambe` など）。この場所のままでは動かないものがあります。上の表の場所に置いて使います。
+- 声の合成には [Irodori-TTS](https://github.com/Aratako/Irodori-TTS) と ffmpeg が要ります。Irodori-TTS 本体は入れていません。
+- `minicarbattle/` には、公開版と違うもの（`app.js`、`index.html`）だけを置いています。ほかの `.js`、`style.css` などは、公開している [minicarbattle/](../minicarbattle/) と同じです。
+- `a-spice/course/` の参照音声 `refs/k.wav` は、`minicarbattle/tools/refs/k.wav` と同じものです。
+- 参照音声（`.wav`）は、文章の説明から作った架空の声です。実在の人の声ではありません。
+
+## まだ入っていないもの
+
+- **読みの辞書と合成の共通部品**：`iso26262-gsn/readings.py`、`~/jambe/blueprint-voice` の `tts.py` と `readings.py`（ミニカーバトルと ASPICE の声が使う）。別の仕事の言葉が混ざっているため、公開してよいか確認中です。
+- **聞き取り検査** `~/jambe/asr_check.py`
+- **低圧電気のスライド**（PPTX、約 40 MB）と、原本と照らし合わせたレビューの記録
+- **元のファイルの場所が分からないもの**：`a-spice/course/daihon.json` を書き出すスクリプト、用語マンガのページの元、`low-voltage`・`a-spice`・`mbse` の `og.png` の元
+
+## 入れていないもの
+
+- 会場の映像（`sim.mp4`）。会場のデータは研究と評価の目的に限られるため、公開しません。
+- 作り直せるもの：1 行ごとの WAV、声の候補、キャッシュ、ログ
+
+## 元のファイルから変えた所
+
+`iso26262-gsn/src/*.html` の、編どうしのリンク先だけを、非公開の下書きから公開ページに変えました。ほかは元のままです。
+
+## 利用条件
+
+スクリプトは [MIT ライセンス](../LICENSE)。台本、絵、音声は、その教材の `LICENSE-CONTENT.md` と同じ条件です。

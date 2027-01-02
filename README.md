@@ -42,6 +42,10 @@ Automotive SPICE（PAM 4.1）を学ぶシリーズです。なぜ必要かから
 
 GSN（ゴール構造表記法）と D-Case で、安全の論証を図にする方法を、マンガで学ぶシリーズ。基礎編、応用編、機能安全編、SOTIF編。
 
+## 制作に使ったもの
+
+教材を作るためのスクリプト、台本、元データは [production/](production/) にあります。
+
 ## 利用条件
 
 プログラムは [MIT ライセンス](LICENSE)、文章と絵は [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ja) です。ただし、低圧電気、Automotive SPICEシリーズ、システムズ・エンジニアリングの教材の文章と絵は CC BY 4.0 の対象外です。音声などの詳しい条件は、教材ごとの LICENSE-CONTENT.md をご覧ください。
