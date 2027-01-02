@@ -1843,7 +1843,8 @@ function renderCover(){
   <div class="goalsbox">${goals}</div>
   <p class="hintline">💡 わからない略語や用語は、<span class="demo">点線の下線</span>をタップすると説明が出ます。はじめて出てくる略語には、正式名称と意味を（　）で添えています。巻末には「用語集」もあります。</p>
   <div class="start"><button class="btn" style="font-size:20px;padding:12px 30px" data-go="${CHAPTERS[1].id}">読みはじめる →</button></div>
-  ${ED?xlinkBox():''}`;
+  ${ED?xlinkBox():''}
+  <div class="src">音声は準備中です。<br>利用条件：プログラムは MIT ライセンス、文章と絵は CC BY 4.0。詳しくは <a href="https://github.com/mizuno0522/e-Learning/tree/main/gsn">GitHub のページ</a>へ。</div>`;
 }
 
 function renderChapter(ch,i){
@@ -1978,14 +1979,14 @@ function renderQuiz(i){
    <p>${ED.footer===''?'':'土台はいつも基礎編の3つの合言葉：<b style="color:#f2b632">分けるなら観点から／1つの概念に1つの言葉／まず雛型、そして見直し</b>。<br>'}${ED.next}</p></div>
   ${xlinkBox()}
   <div class="src">参考：GSN Community Standard Version 3（SCSC Assurance Case Working Group, 2021）<a href="https://scsc.uk/gsn">scsc.uk/gsn</a> ／ D-Case（Dependability Case）：JST CREST「実用化を目指した組込みシステム用ディペンダブル・オペレーティングシステム（DEOS）」研究領域の成果。<br>
-  ${ED.src}※登場する会社・人物・ID番号はすべて架空です。GSNの例は学習用に簡略化しています。規格・法規の要求の詳細は各原文で確認してください。<br>音声は準備中です。<br>利用条件：プログラムは MIT ライセンス、文章と絵は CC BY 4.0。詳しくは <a href="https://github.com/mizuno0522/e-Learning/tree/main/gsn">GitHub のページ</a>へ。</div>`
+  ${ED.src}※登場する会社・人物・ID番号はすべて架空です。GSNの例は学習用に簡略化しています。規格・法規の要求の詳細は各原文で確認してください。</div>`
   :`<div class="cheat"><h3>今日の3つの合言葉</h3><div class="three">
    <div><b>分けるなら、観点から</b>戦略ノードに「〈観点〉ごとに議論する」。中身より先に観点で合意。</div>
    <div><b>1つの概念に、1つの言葉</b>異音同義語・同音異義語を、まず自分の中からなくす。用語集はCで参照。</div>
    <div><b>まず雛型、そして見直し</b>雛型で骨格をつくり、十分性・独立性・粒度をチェック。</div></div>
    <p>明日からの一歩：担当機能のトップゴールを1つ書き、雛型を1つ当てはめて、使っている言葉を書き出してみましょう。</p></div>
   ${xlinkBox()}
-  <div class="src">参考：GSN Community Standard Version 3（SCSC Assurance Case Working Group, 2021）<a href="https://scsc.uk/gsn">scsc.uk/gsn</a> ／ D-Case：JST CREST「実用化を目指した組込みシステム用ディペンダブル・オペレーティングシステム（DEOS）」研究領域の成果。<br>※登場する会社・人物・ID番号はすべて架空です。GSNの例は学習用に簡略化しています。<br>音声は準備中です。<br>利用条件：プログラムは MIT ライセンス、文章と絵は CC BY 4.0。詳しくは <a href="https://github.com/mizuno0522/e-Learning/tree/main/gsn">GitHub のページ</a>へ。</div>`}`;
+  <div class="src">参考：GSN Community Standard Version 3（SCSC Assurance Case Working Group, 2021）<a href="https://scsc.uk/gsn">scsc.uk/gsn</a> ／ D-Case：JST CREST「実用化を目指した組込みシステム用ディペンダブル・オペレーティングシステム（DEOS）」研究領域の成果。<br>※登場する会社・人物・ID番号はすべて架空です。GSNの例は学習用に簡略化しています。</div>`}`;
   return h+chapterNav(i);
 }
 function bindQuiz(){

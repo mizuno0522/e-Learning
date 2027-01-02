@@ -23,8 +23,10 @@ for n in names:
     t = (deck(n) / "web/index.html").read_text(); top = e["dir"].split("/")[0]; ic = "../" if "/" in e["dir"] else ""
     meta = f'<meta name="description" content="{S}">\n<link rel="icon" href="{ic}icon.svg"><link rel="canonical" href="{U}">\n' + "".join(f'<meta property="og:{k}" content="{v}">' for k, v in [("type", "website"), ("title", T), ("description", S), ("url", U), ("image", U + "og.png")]) + '<meta name="twitter:card" content="summary_large_image">'
     t, c = re.subn(r'<meta name="claude:search"[^>]*>', lambda m: meta, t); assert c == 1
-    a = '実在の人物の声は使っていません。</div>`'; assert t.count(a) == 2
-    t = t.replace(a, a[:-7] + f'<br>利用条件：プログラムは MIT ライセンス、文章と絵は CC BY 4.0。詳しくは <a href="{GH}{top}">GitHub のページ</a>へ。</div>`')
+    a = "音声：Irodori-TTS（MITライセンス）による合成音声です。実在の人物の声は使っていません。"; assert t.count("<br>" + a) == 2
+    t = t.replace("<br>" + a, "")  # 案内文は、確認テストではなく表紙だけに出す
+    b = "${ED?xlinkBox():''}`;"; assert t.count(b) == 1
+    t = t.replace(b, b[:-2] + f'\n  <div class="src">{a}<br>利用条件：プログラムは MIT ライセンス、文章と絵は CC BY 4.0。詳しくは <a href="{GH}{top}">GitHub のページ</a>へ。</div>`;')
     if mute:  # 再生の部品を出さず、読む教材として動かす（進み具合は、下まで読むと完了）
         def once(a, b, c=1):
             global t
@@ -32,7 +34,7 @@ for n in names:
         t, c = re.subn(r"^const VOICE=\{.*\};$", "const VOICE={};", t, flags=re.M); assert c == 1, n
         once(html.escape(e["title"]) + "（音声付き）</title>", T + "</title>"); once(e["logo2"], e["logo"])
         once("各話は、音声を最後まで聞くか、ページの下まで読むと", "各話は、ページの下まで読むと")
-        once("音声：Irodori-TTS（MITライセンス）による合成音声です。実在の人物の声は使っていません。", "音声は準備中です。", 2)
+        once("音声：Irodori-TTS（MITライセンス）による合成音声です。実在の人物の声は使っていません。", "音声は準備中です。")
         once(".bub{cursor:pointer}", "")
     (D / "index.html").write_text(t)
     og = H / "pages" / ("og.png" if n == "fsb" else f"og_{n}.png")
