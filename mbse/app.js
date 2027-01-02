@@ -92,7 +92,7 @@ $('#bk').onclick=()=>{const n=L.indexOf(now);tab>0?to(now.id,tab-1):n>0&&to(L[n-
 // タブも行き先に含める(#a5/2)。ブラウザの「戻る」で1つ前のタブに戻れる
 const to=(id,i)=>{history.pushState(null,'',`#${id}/${i+1}`);route()};
 let first=true;
-const route=()=>{if(!turning)autoOff();turning=false;halt();const[id,k]=location.hash.slice(1).split('/'),a=A.find(x=>x.id===id),t=Math.max(0,(+k||1)-1);if(a&&a===now&&!first){tabTo(t,1);return}now=a;A.forEach(x=>x.hidden=x!==a);$('#home').hidden=!!a;$('#foot').hidden=!!(a&&a.dataset.m);document.title=(a?a.dataset.t+' | ':'')+'マンガで学ぶ クルマ開発のシステムズ・エンジニアリング（音声は準備中）';if(a){if(a.dataset.m){S.last=id;save()}tabTo(t);a.pos=0;if(auto)tm=setTimeout(()=>auto&&autoRun(a),500)}else{$('.dock').hidden=true;home()}where();scrollTo(0,0);if(a&&!first)$('h1',a).focus({preventScroll:true});first=false};
+const route=()=>{if(!turning)autoOff();turning=false;halt();const[id,k]=location.hash.slice(1).split('/'),a=A.find(x=>x.id===id),t=Math.max(0,(+k||1)-1);if(a&&a===now&&!first){tabTo(t,1);return}now=a;A.forEach(x=>x.hidden=x!==a);$('#home').hidden=!!a;$('#foot').hidden=!!a;document.title=(a?a.dataset.t+' | ':'')+'マンガで学ぶ クルマ開発のシステムズ・エンジニアリング（音声は準備中）';if(a){if(a.dataset.m){S.last=id;save()}tabTo(t);a.pos=0;if(auto)tm=setTimeout(()=>auto&&autoRun(a),500)}else{$('.dock').hidden=true;home()}where();scrollTo(0,0);if(a&&!first)$('h1',a).focus({preventScroll:true});first=false};
 addEventListener('hashchange',route);
 
 /* ---- 記述して例と比べる ---- */
