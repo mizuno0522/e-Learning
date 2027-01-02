@@ -19,6 +19,7 @@
 - スクリプトは Mac での置き場所を前提にしています（`../Irodori-TTS`、`~/jambe` など）。この場所のままでは動かないものがあります。上の表の場所に置いて使います。
 - 声の合成には [Irodori-TTS](https://github.com/Aratako/Irodori-TTS) と ffmpeg が要ります。Irodori-TTS 本体は入れていません。
 - `minicarbattle/` には、公開版と違うもの（`app.js`、`index.html`）だけを置いています。ほかの `.js`、`style.css` などは、公開している [minicarbattle/](../minicarbattle/) と同じです。
+- `minicarbattle/NOTES.md` は、作るときの決まりと失敗の記録です。声の聞き取りの確かめ方は `minicarbattle/tools/asr.py` の先頭にあります。
 - `a-spice/course/` の参照音声 `refs/k.wav` は、`minicarbattle/tools/refs/k.wav` と同じものです。
 - 参照音声（`.wav`）は、文章の説明から作った架空の声です。実在の人の声ではありません。
 
