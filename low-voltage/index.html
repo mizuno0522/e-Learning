@@ -727,6 +727,7 @@ V.au.preload="auto";
 const vq=k=>{const m=k.match(/_q(\d+)_([qowae])$/);return m?{n:+m[1],p:m[2]}:null;};
 /* いま再生してよい行。答える前は正解と解説を、答えた後は「考えてみよう」を除く */
 function vList(){return (VOICE[V.ch]||[]).filter(x=>{const q=vq(x.k);return !q||(V.ans.has(q.n)?q.p!=="w":q.p!=="a"&&q.p!=="e");});}
+const vHas=k=>(VOICE[V.ch]||[]).some(x=>x.k===k);  /* 声のない行（remake.py --mute）は再生しない */
 const vIdx=L=>Math.max(0,L.findIndex(x=>x.k===V.key));
 function vTarget(k){
   const s=k.slice(V.ch.length+1),$=x=>main.querySelector(x);let m;
@@ -795,6 +796,7 @@ function vEnter(id){
     const h=main.querySelector(".chap-head");if(h)h.insertAdjacentHTML("afterend",box);else main.insertAdjacentHTML("afterbegin",box);
     ve("vstartb").onclick=()=>V.playing?vPause():vPlay();
     main.querySelectorAll(".quiz .q").forEach((c,n)=>{
+      if(!vHas(`${id}_q${n}_q`))return;
       c.querySelector(".opts").insertAdjacentHTML("beforebegin",'<button type="button" class="qv">問題を聞く</button>');
       c.querySelector(".qv").onclick=()=>vGo(`${id}_q${n}_${V.ans.has(n)?"a":"q"}`,true);
     });
@@ -804,14 +806,14 @@ function vEnter(id){
 /* 確認クイズに答えたとき：音声で進めていた問題なら、そのまま解説を読む */
 function vAnswered(n){
   const q=vq(V.key||""),now=V.wait===n||(V.playing&&q&&q.n===n);
-  V.ans.add(n);ve("cq"+n).querySelector(".qv").textContent="解説を聞く";
+  V.ans.add(n);if(!vHas(`${V.ch}_q${n}_q`)){vShow();return;}ve("cq"+n).querySelector(".qv").textContent="解説を聞く";
   if(now)vGo(`${V.ch}_q${n}_a`,true);
   else if(q&&q.n===n&&q.p==="w")vGo(`${V.ch}_q${n}_a`,false);else if(V.wait===null)vShow();
 }
 main.addEventListener("click",e=>{
   const b=e.target.closest(".page .bub,.page .narr");if(!b)return;
   const p=b.closest(".panel"),n=[...main.querySelectorAll(".panel")].indexOf(p);
-  vGo(`${V.ch}_p${n}_${b.classList.contains("narr")?"n":"b"+[...p.querySelectorAll(".bub")].indexOf(b)}`,true);
+  const k=`${V.ch}_p${n}_${b.classList.contains("narr")?"n":"b"+[...p.querySelectorAll(".bub")].indexOf(b)}`;if(vHas(k))vGo(k,true);
 });
 ve("vplay").onclick=()=>V.playing?vPause():vPlay();
 ve("vprev").onclick=()=>{const L=vList();vGo(L[Math.max(0,vIdx(L)-1)].k,V.playing);};

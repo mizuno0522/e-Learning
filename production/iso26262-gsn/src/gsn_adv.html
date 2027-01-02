@@ -1,0 +1,2212 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>マンガで学ぶ GSN &amp; D-Case 応用編</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Maru+Gothic:wght@500;700;900&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#161616; --paper:#fbf8f1; --desk:#e6e0d2;
+  --red:#e8473f; --teal:#1b8a8f; --gold:#f2b632; --navy:#2f4a7a;
+  --tone:radial-gradient(circle,#00000030 1.1px,transparent 1.5px);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--desk);color:var(--ink);font-family:'Zen Maru Gothic','Noto Sans JP',sans-serif;
+  background-image:radial-gradient(circle,#00000010 1px,transparent 1.4px);background-size:9px 9px}
+button{font-family:inherit;cursor:pointer}
+
+/* ---------- top bar ---------- */
+.top{position:sticky;top:0;z-index:20;background:var(--ink);color:#fff}
+.top-in{max-width:1020px;margin:0 auto;display:flex;align-items:center;gap:14px;padding:8px 14px}
+.logo{font-family:'Dela Gothic One';font-size:17px;white-space:nowrap;letter-spacing:.02em}
+.logo b{color:var(--gold);font-weight:400}
+.toc{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;flex:1}
+.toc::-webkit-scrollbar{display:none}
+.toc button{background:#2b2b2b;color:#ddd;border:1px solid #444;border-radius:999px;padding:5px 11px;font-size:12px;white-space:nowrap;font-weight:700}
+.toc button.on{background:var(--gold);color:var(--ink);border-color:var(--gold)}
+.toc button.done:not(.on)::after{content:' ✓';color:var(--gold)}
+.prog{height:4px;background:#333}.prog i{display:block;height:100%;width:0;background:var(--red);transition:width .4s}
+
+main{max-width:1020px;margin:0 auto;padding:22px 14px 90px}
+.book{background:var(--paper);border:3px solid var(--ink);box-shadow:8px 8px 0 var(--ink);padding:20px}
+@media(max-width:680px){.book{padding:12px;box-shadow:4px 4px 0 var(--ink)}}
+
+/* ---------- chapter head ---------- */
+.chead{display:flex;align-items:stretch;gap:0;margin-bottom:16px;border:3px solid var(--ink);background:#fff}
+.chead .no{background:var(--ink);color:#fff;font-family:'Dela Gothic One';font-size:15px;padding:14px 16px;display:flex;flex-direction:column;justify-content:center;align-items:center;min-width:92px;line-height:1.1}
+.chead .no big{font-size:38px;color:var(--gold)}
+.chead .tt{padding:12px 18px;display:flex;flex-direction:column;justify-content:center;background-image:var(--tone);background-size:7px 7px}
+.chead h2{margin:0;font-family:'Dela Gothic One';font-weight:400;font-size:clamp(20px,3.4vw,30px);line-height:1.3;background:#fff;display:inline;padding:0 6px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.chead p{margin:8px 0 0;font-size:14px;font-weight:700}
+.chead p span{background:#fff;padding:1px 6px}
+
+/* ---------- manga page ---------- */
+.page{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
+.panel{position:relative;border:3px solid var(--ink);background:#fff;min-height:240px;display:flex;flex-direction:column;overflow:hidden;padding:12px 12px 0}
+.panel.full{grid-column:span 6}.panel.half{grid-column:span 3}.panel.wide{grid-column:span 4}.panel.narrow{grid-column:span 2}
+@media(max-width:680px){.panel{grid-column:span 6!important}}
+.bg-tone{background-image:var(--tone);background-size:7px 7px}
+.bg-speed{background:repeating-conic-gradient(from 0deg at 50% 78%,#fff 0deg 3.2deg,#00000018 3.2deg 4deg)}
+.bg-flash{background:radial-gradient(ellipse at 50% 80%,#fff 0 26%,transparent 27%),repeating-conic-gradient(from 0deg at 50% 80%,#fff 0deg 4deg,#0000002a 4deg 5deg)}
+.bg-dark{background:#1d1d1f;background-image:radial-gradient(circle,#ffffff22 1px,transparent 1.5px);background-size:7px 7px}
+.bg-warm{background:linear-gradient(#fff 0,#fbf3e2 100%)}
+.bg-sun{background:radial-gradient(circle at 80% 10%,#fff6d8 0,#fff 55%)}
+.panel.inset{background:#fff}
+.narr{align-self:flex-start;background:#fffbe6;border:2px solid var(--ink);padding:5px 10px;font-size:13px;margin-bottom:12px;font-family:'Noto Sans JP';font-weight:500;box-shadow:2px 2px 0 var(--ink);max-width:92%;position:relative;z-index:3}
+.bg-dark .narr{background:#fff}
+.bubbles{flex:1;display:flex;flex-direction:column;gap:18px;position:relative;z-index:2;padding-top:6px}
+.bub{position:relative;max-width:80%;min-width:96px;background:#fff;border:2.5px solid var(--ink);border-radius:22px;padding:11px 15px 10px;font-size:15px;line-height:1.6;font-weight:700}
+.bub.l{align-self:flex-start}.bub.r{align-self:flex-end}.bub.c{align-self:center}
+.bub::before{content:'';position:absolute;bottom:-16px;left:26px;border-style:solid;border-width:16px 9px 0 9px;border-color:var(--ink) transparent transparent transparent}
+.bub::after{content:'';position:absolute;bottom:-11px;left:28.6px;border-style:solid;border-width:11.5px 6.4px 0 6.4px;border-color:#fff transparent transparent transparent}
+.bub.r::before{left:auto;right:26px}.bub.r::after{left:auto;right:28.6px}
+.bub.c::before{left:calc(50% - 9px)}.bub.c::after{left:calc(50% - 6.4px)}
+.bub.think{border-radius:50% / 46%;padding:14px 22px;font-weight:500;font-style:normal}
+.bub.think::before,.bub.think::after{border:2.5px solid var(--ink);background:#fff;border-radius:50%}
+.bub.think::before{width:14px;height:14px;bottom:-20px;left:30px}
+.bub.think::after{width:8px;height:8px;bottom:-32px;left:22px}
+.bub.think.r::before{left:auto;right:30px}.bub.think.r::after{left:auto;right:22px}
+.bub.shout{font-weight:900;font-size:17px;border-width:3px;border-radius:8px;box-shadow:0 0 0 4px #fff,0 0 0 6.5px var(--ink);transform:rotate(-1deg)}
+.bub.soft{border-style:dashed;font-weight:500}
+.bub .who{position:absolute;top:-11px;left:14px;font-size:10.5px;background:var(--ink);color:#fff;padding:1px 7px;border-radius:8px;font-weight:700;letter-spacing:.05em}
+.bub.r .who{left:auto;right:14px}
+.bub em{font-style:normal;background:linear-gradient(transparent 58%,#ffd96a 58%)}
+.bub strong{color:var(--red)}
+.cast{display:flex;justify-content:space-between;align-items:flex-end;margin:4px -12px 0;position:relative;z-index:1;pointer-events:none}
+.cast .slot{width:clamp(96px,18vw,136px);flex:none}
+.cast .slot.c{margin:0 auto}
+.cast .mid{flex:1;display:flex;justify-content:center;align-items:flex-end}
+.chr{display:block;width:100%;height:auto;overflow:visible}
+.sfx{position:absolute;z-index:4;font-family:'Dela Gothic One';font-size:34px;color:#fff;-webkit-text-stroke:2.2px var(--ink);paint-order:stroke fill;text-shadow:3px 3px 0 var(--ink);pointer-events:none;white-space:nowrap}
+.sfx.pos-m{bottom:70px;left:50%;transform:translateX(-50%) rotate(-7deg)}
+.sfx.pos-tr{top:8px;right:12px;transform:rotate(9deg)}
+.sfx.pos-tl{top:8px;left:12px;transform:rotate(-9deg)}
+.sfx.red{color:var(--red)}.sfx.gold{color:var(--gold)}.sfx.teal{color:#7fe0e3}
+.gsnwrap{background:#fff;border:2px solid var(--ink);overflow-x:auto;padding:6px;margin-bottom:12px;position:relative;z-index:2}
+.gsnwrap svg{display:block;margin:0 auto;height:auto}
+.gsnwrap.scroll::before{content:'← 横にスクロールできます →';position:sticky;left:0;display:block;font-size:11px;color:#1b8a8f;font-weight:700;text-align:center;margin-bottom:2px}
+.cap{font-size:12px;font-family:'Noto Sans JP';color:#555;margin:-6px 0 10px;text-align:center}
+
+/* ---------- lesson / lab ---------- */
+.lesson{margin-top:26px;background:#fff;border:3px solid var(--ink);padding:22px 22px 18px;font-family:'Noto Sans JP';font-size:15px;line-height:1.85;position:relative}
+.lesson .tag{position:absolute;top:-16px;left:16px;background:var(--teal);color:#fff;font-family:'Dela Gothic One';font-size:14px;padding:4px 14px;border:3px solid var(--ink)}
+.lesson h4{font-size:16px;margin:16px 0 6px;border-left:6px solid var(--red);padding-left:8px}
+.lesson h4:first-of-type{margin-top:4px}
+.lesson ul,.lesson ol{padding-left:1.3em;margin:6px 0}
+.lesson li{margin:3px 0}
+.lesson b.k{background:linear-gradient(transparent 60%,#ffe28a 60%)}
+.lesson table{border-collapse:collapse;width:100%;font-size:13.5px;margin:8px 0}
+.lesson th,.lesson td{border:1.5px solid var(--ink);padding:6px 8px;text-align:left;vertical-align:top}
+.lesson th{background:#f1ede2}
+.tablewrap{overflow-x:auto}
+.mini{display:inline-block;vertical-align:middle}
+.lab{margin-top:26px;border:3px dashed var(--teal);background:#f3fbfb;padding:20px;position:relative;font-family:'Noto Sans JP'}
+.lab .tag{position:absolute;top:-16px;left:16px;background:var(--gold);color:var(--ink);font-family:'Dela Gothic One';font-size:14px;padding:4px 14px;border:3px solid var(--ink)}
+.lab p.q{margin:2px 0 12px;font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.chip{border:2.5px solid var(--ink);background:#fff;border-radius:999px;padding:7px 14px;font-weight:700;font-size:14px;box-shadow:2px 2px 0 var(--ink)}
+.chip.on{background:var(--ink);color:#fff}
+.chip:active{transform:translate(2px,2px);box-shadow:none}
+.labout{display:grid;grid-template-columns:1fr;gap:12px}
+.coach{display:flex;gap:10px;align-items:flex-start}
+.coach .face{width:72px;flex:none}
+.coach .bub{max-width:none;flex:1;font-size:14px;align-self:center}
+.coach .bub::before{left:-16px;bottom:auto;top:18px;border-width:9px 16px 9px 0;border-color:transparent var(--ink) transparent transparent}
+.coach .bub::after{left:-11px;bottom:auto;top:20.5px;border-width:6.5px 11.5px 6.5px 0;border-color:transparent #fff transparent transparent}
+.btn{font-family:'Dela Gothic One';font-size:15px;border:3px solid var(--ink);background:var(--red);color:#fff;padding:9px 18px;box-shadow:3px 3px 0 var(--ink)}
+.btn.alt{background:#fff;color:var(--ink)}
+.btn:active{transform:translate(3px,3px);box-shadow:none}
+.goals{display:grid;gap:8px;margin:10px 0}
+.gcard{display:flex;gap:10px;align-items:center;background:#fff;border:2px solid var(--ink);padding:8px 12px;font-weight:500;transition:all .4s}
+.gcard .gid{font-family:'Dela Gothic One';font-size:13px;background:var(--ink);color:#fff;padding:2px 7px;flex:none}
+.gcard .note{margin-left:auto;font-size:12px;color:var(--teal);font-weight:700}
+.gcard.merged{opacity:.45;text-decoration:line-through}
+.gcard.merged .note{color:var(--red);text-decoration:none}
+.term{border-bottom:3px solid;cursor:pointer;padding:0 1px;font-weight:700}
+.term.t1{border-color:#e8473f}.term.t2{border-color:#1b8a8f}.term.t3{border-color:#f2b632}.term.t4{border-color:#6b5b95}
+.term.fixed{background:#e8f6f0;border-color:#2e9e6b}
+.tip{font-size:13px;min-height:22px;color:#333;margin:4px 0}
+.gloss{display:none}
+.gloss.show{display:block;animation:pop .4s}
+@keyframes pop{from{opacity:0;transform:translateY(6px)}to{opacity:1}}
+
+/* ---------- cover ---------- */
+.cover{text-align:center;position:relative;overflow:hidden;background:#fff;border:3px solid var(--ink);padding:26px 16px 0;
+  background-image:repeating-conic-gradient(from 0deg at 50% 100%,#fff 0deg 4deg,#00000010 4deg 5deg)}
+.cover .kicker{display:inline-block;background:var(--ink);color:#fff;font-weight:900;padding:4px 14px;font-size:13px;letter-spacing:.1em}
+.cover h1{font-family:'Dela Gothic One';font-weight:400;font-size:clamp(30px,6.4vw,58px);line-height:1.15;margin:14px 0 6px;color:#fff;-webkit-text-stroke:3px var(--ink);paint-order:stroke fill;text-shadow:5px 5px 0 var(--ink)}
+.cover h1 .r{color:var(--red)}.cover h1 .g{color:var(--gold)}
+.cover .sub{font-weight:900;font-size:clamp(15px,2.4vw,20px);background:#fff;display:inline-block;padding:2px 10px;border:2.5px solid var(--ink);transform:rotate(-1deg)}
+.cover .trio{display:flex;justify-content:center;align-items:flex-end;gap:0;margin-top:18px}
+.cover .trio .slot{width:clamp(90px,19vw,170px)}
+.cover .trio .slot.big{width:clamp(110px,23vw,200px)}
+.intro{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin-top:20px}
+.card{background:#fff;border:3px solid var(--ink);padding:12px;display:flex;gap:10px;align-items:center}
+.card .face{width:70px;flex:none}
+.card h5{margin:0;font-size:16px;font-family:'Dela Gothic One';font-weight:400}
+.card p{margin:3px 0 0;font-size:12.5px;line-height:1.55;font-family:'Noto Sans JP'}
+.goalsbox{margin-top:20px;background:#fff;border:3px solid var(--ink);padding:16px 20px;font-family:'Noto Sans JP';font-size:15px;line-height:1.8}
+.goalsbox h3{margin:0 0 6px;font-family:'Dela Gothic One';font-weight:400;font-size:18px}
+.three{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:10px 0 2px}
+.three div{border:2.5px solid var(--ink);padding:10px 12px;background:#fffbe6;box-shadow:3px 3px 0 var(--ink)}
+.three div b{display:block;font-family:'Dela Gothic One';font-weight:400;font-size:16px;color:var(--red)}
+.start{text-align:center;margin:22px 0 4px}
+
+/* ---------- nav ---------- */
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:26px;flex-wrap:wrap}
+.nav .btn{min-width:150px}
+
+/* ---------- quiz ---------- */
+.qcard{background:#fff;border:3px solid var(--ink);padding:16px 18px;margin-bottom:14px;font-family:'Noto Sans JP'}
+.qcard h4{margin:0 0 10px;font-size:15.5px;line-height:1.6}
+.qcard h4 span{font-family:'Dela Gothic One';font-weight:400;background:var(--ink);color:#fff;padding:1px 8px;margin-right:8px}
+.opts{display:grid;gap:7px}
+.opt{text-align:left;background:#fff;border:2px solid var(--ink);padding:9px 12px;font-size:14px;font-family:'Noto Sans JP';font-weight:500;border-radius:4px}
+.opt:hover:not([disabled]){background:#fffbe6}
+.opt.ok{background:#e6f6ee;border-color:#2e9e6b;font-weight:700}
+.opt.ng{background:#fdecea;border-color:var(--red)}
+.opt[disabled]{cursor:default}
+.fb{margin-top:10px;font-size:14px;line-height:1.7;display:none;border-left:5px solid var(--teal);padding:4px 10px;background:#f3fbfb}
+.fb.show{display:block}
+.score{background:#fff;border:3px solid var(--ink);padding:18px;display:flex;gap:16px;align-items:center;margin-top:18px}
+.score .face{width:110px;flex:none}
+.score h3{margin:0;font-family:'Dela Gothic One';font-weight:400;font-size:24px}
+.cheat{margin-top:20px;background:var(--ink);color:#fff;padding:20px;border:3px solid var(--ink);font-family:'Noto Sans JP'}
+.cheat h3{margin:0 0 12px;font-family:'Dela Gothic One';font-weight:400;font-size:22px;color:var(--gold)}
+.cheat .three div{background:#fff;color:var(--ink);box-shadow:3px 3px 0 var(--gold)}
+.cheat p{font-size:14px;line-height:1.8;margin:12px 0 0;color:#ddd}
+.chead .part{display:inline-block;background:var(--red);color:#fff;font-weight:900;font-size:12px;padding:2px 10px;margin-bottom:6px;align-self:flex-start;border:2px solid var(--ink)}
+.parts{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;margin-top:12px}
+.parts div{border:2.5px solid var(--ink);padding:10px 12px;background:#fff;font-size:14px;line-height:1.6}
+.parts b{font-family:'Dela Gothic One';font-weight:400;font-size:17px;color:var(--teal)}
+.parts small{color:#555}
+.three.four{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+.meter{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 10px;font-size:14px}
+.meter .bar{flex:0 1 240px;height:14px;border:2px solid var(--ink);background:#ffd9d6;display:block;min-width:120px}
+.meter .bar i{display:block;height:100%;background:#4caf7a;transition:width .5s}
+.meter .plus{color:var(--red);font-weight:700}
+.rolecard{display:flex;gap:16px;align-items:center;background:#fff;border:3px solid var(--ink);padding:14px 18px;animation:pop .35s}
+.rolecard .face{width:96px;flex:none}
+.rolecard h5{margin:0 0 6px;font-family:'Dela Gothic One';font-weight:400;font-size:17px}
+.rolecard ul{margin:0;padding-left:1.2em;line-height:1.8;font-size:14.5px}
+@media(max-width:520px){.rolecard{flex-direction:column;align-items:flex-start}}
+.logo .ed{font-family:'Zen Maru Gothic';font-weight:900;font-size:12px;background:var(--gold);color:var(--ink);padding:2px 8px;border-radius:4px;margin-left:4px;vertical-align:2px}
+.xlink{margin-top:20px;display:flex;gap:16px;align-items:center;background:#fffbe6;border:3px solid var(--ink);padding:16px 18px;box-shadow:5px 5px 0 var(--ink)}
+.xlink .face{width:84px;flex:none}
+.xlink h4{margin:0 0 4px;font-family:'Dela Gothic One';font-weight:400;font-size:19px}
+.xlink p{margin:0 0 10px;font-size:14px;font-family:'Noto Sans JP';line-height:1.7}
+.xlink a.btn{display:inline-block;text-decoration:none}
+@media(max-width:520px){.xlink{flex-direction:column;align-items:flex-start}}
+.nexts{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.nx{display:flex;gap:10px;align-items:flex-start;background:#fff;border:2.5px solid var(--ink);padding:10px}
+.nx .face{width:60px;flex:none}.nx b{font-family:'Dela Gothic One';font-weight:400;font-size:15px}
+.nx p{font-size:12.5px;margin:4px 0 8px}.nx .btn{font-size:13px;padding:5px 12px}
+.harag .hrow{display:flex;gap:10px;align-items:flex-start;margin-bottom:6px}.harag .hrow>b{font-family:'Dela Gothic One';font-size:20px;width:22px;padding-top:4px}
+.harag .chips{margin-bottom:4px}.harag .chip{font-size:12.5px;padding:5px 10px}
+.asil{display:flex;align-items:center;gap:12px;margin:8px 0 14px;font-size:16px;font-weight:700}
+.asil b{color:#fff;font-family:'Dela Gothic One';font-weight:400;font-size:22px;padding:4px 16px;border:3px solid var(--ink);box-shadow:3px 3px 0 var(--ink)}
+.areas{background:#fff;border:2.5px solid var(--ink);padding:12px}
+.arow{display:flex;align-items:center;gap:10px;margin:6px 0}.arow em{font-style:normal;font-weight:900;width:34px}
+.abar{flex:1;display:flex;height:64px;border:2px solid var(--ink)}
+.abar>div{display:flex;align-items:center;justify-content:center;text-align:center;font-size:12px;border-right:2px solid var(--ink);transition:flex .6s;overflow:hidden;min-width:0}
+.abar>div:last-child{border-right:none}.abar b{font-size:15px}
+.asum{text-align:right;font-weight:700;margin-top:6px}.asum b{color:var(--red);font-size:20px}
+.vtin{display:flex;gap:18px;flex-wrap:wrap;margin-bottom:12px;font-weight:700}
+.vtin select{font-size:15px;padding:4px 6px;border:2px solid var(--ink);font-family:inherit}
+.vtout{background:#fff;border:3px solid var(--ink);padding:14px;font-size:16px;margin-bottom:12px}
+.vtout b{font-family:'Dela Gothic One';font-weight:400;font-size:26px;color:var(--red);margin:0 6px}.vtout small{display:block;color:#666;margin-top:4px}
+.htmlwrap{padding:14px}
+.flow{display:flex;align-items:stretch;gap:4px;flex-wrap:wrap;justify-content:center}
+.fl{border:2.5px solid var(--ink);padding:8px 10px;font-size:13px;text-align:center;min-width:110px;flex:1;line-height:1.5}
+.fl small{display:block;font-size:10.5px;color:#666;font-weight:700}
+.fa{align-self:center;font-size:14px}
+@media(max-width:680px){.flow{flex-direction:column}.fa{transform:rotate(90deg)}}
+.lc{font-size:13px;display:grid;gap:8px}.lc small{display:block;font-size:10.5px;color:#666;font-weight:700}
+.lc-mgmt{background:var(--ink);color:#fff;padding:6px 10px;text-align:center;font-weight:700}
+.lc-main{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.lc-b{border:2px solid var(--ink);padding:8px;text-align:center;font-weight:700}
+.lc-b span{display:block;font-weight:400;font-size:11.5px}.lc-split{display:grid;gap:6px}
+.lc-sup{display:grid;grid-template-columns:1fr 1fr;gap:6px}.lc-sup div{border:2px dashed var(--ink);padding:6px 8px;background:#fafafa}
+.lc-note{font-size:11.5px;color:#555;text-align:center}
+@media(max-width:680px){.lc-main,.lc-sup{grid-template-columns:1fr}}
+.rstack{display:grid;gap:6px}.rstack div{border:2.5px solid var(--ink);padding:8px 12px;font-size:13.5px}
+.rstack div:nth-child(2){margin-left:4%}.rstack div:nth-child(3){margin-left:8%}.rstack div:nth-child(4){margin-left:12%}
+.rstack b{display:inline-block;min-width:120px;font-family:'Dela Gothic One';font-weight:400}
+.ecu{border:3px solid var(--ink);max-width:620px;margin:0 auto}.ecu-t{background:var(--ink);color:#fff;padding:5px 10px;font-weight:700;text-align:center}
+.ecu-in{display:flex;gap:8px;padding:12px;align-items:stretch}.pt{flex:1;border:2.5px solid var(--ink);padding:14px;text-align:center;font-size:14px}
+.pt b{display:block;font-family:'Dela Gothic One';font-weight:400;font-size:18px}
+.wall{background:repeating-linear-gradient(45deg,#ffd966 0 8px,#161616 8px 16px);color:#fff;font-weight:900;font-size:12px;padding:10px 6px;display:flex;align-items:center;text-align:center;text-shadow:0 0 3px #000,0 0 3px #000}
+.dia{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center;font-size:13px;line-height:1.7}
+.dc{border:2.5px solid var(--ink);padding:10px}.dc b{display:block;font-size:14px}
+.dm{text-align:center;border:2.5px dashed var(--ink);padding:8px;background:#fffbe6}.dm b{font-family:'Dela Gothic One';font-weight:400;font-size:20px;color:var(--red)}
+@media(max-width:680px){.dia{grid-template-columns:1fr}}
+.sl{display:grid;gap:8px;margin-bottom:12px}.sl label{display:grid;grid-template-columns:1fr 70px;gap:4px 10px;font-weight:700;font-size:13.5px}
+.sl input{grid-column:1/3;width:100%}.sl b{text-align:right;color:var(--teal)}
+.tl{background:#fff;border:2.5px solid var(--ink);padding:16px 12px 10px;margin-bottom:12px}
+.tlrow{display:flex;gap:8px;align-items:center}.tlrow>span{font-weight:700;font-size:12px}
+.tlbar{position:relative;flex:1;height:34px;border:2px solid var(--ink);display:flex;background:#fafafa}
+.tlbar>div{border-right:2px solid var(--ink);font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;overflow:hidden;transition:width .3s}
+.tlbar i{position:absolute;top:-10px;bottom:-10px;border-left:3px solid var(--red);transition:left .3s}
+.tlbar i em{position:absolute;top:-8px;left:4px;font-style:normal;font-size:11px;font-weight:900;color:var(--red);background:#fff}
+.tlres{margin-top:12px;font-weight:700;font-size:15px}.tlres.ok{color:#2e9e6b}.tlres.ng{color:var(--red)}
+.sorts{display:grid;gap:8px}.srow{display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:#fff;border:2px solid var(--ink);padding:8px 10px}
+.srow>span{flex:1 1 260px;font-size:14px;font-weight:500}.srow .chips{margin:0}.srow .chip{font-size:12.5px;padding:5px 10px}
+.srow em{font-style:normal;font-size:12.5px;font-weight:700}.srow.ok{background:#e6f6ee}.srow.ng{background:#fdecea}
+.arch{background:#fff;border:2.5px solid var(--ink);padding:14px;margin:4px 0 12px;text-align:center}
+.ar-req{border:2.5px solid var(--ink);display:inline-block;padding:6px 14px;font-weight:700;background:#fff1c9}
+.ar-ch{display:flex;gap:16px;justify-content:center;margin:14px 0}.ch{border:2.5px solid var(--ink);padding:10px 18px;min-width:150px;background:#e8f2fb}
+.ch b{display:block;font-family:'Dela Gothic One';font-weight:400;font-size:16px}
+.ar-pw{padding:8px;border:2.5px solid var(--ink);font-weight:700}.ar-pw.bad{background:#ffd9d6}.ar-pw.good{background:#e3f4e9}
+table.fm select{font-size:13px;padding:2px 4px;border:2px solid var(--ink);font-family:inherit}
+.fmres{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0}
+.fmres div{border:3px solid var(--ink);padding:10px;background:#fff;text-align:center}.fmres div.ok{background:#e6f6ee}.fmres div.ng{background:#fdecea}
+.fmres small{display:block;font-weight:700}.fmres b{display:block;font-family:'Dela Gothic One';font-weight:400;font-size:22px}.fmres span{font-size:12px}
+@media(max-width:520px){.fmres{grid-template-columns:1fr}}
+.lab p.q small{display:block;font-weight:400;font-size:12px;color:#555;margin-top:4px}
+.ab{border-bottom:1.6px dotted var(--teal);cursor:help}
+.ab.jg{border-bottom-color:#c08a00}
+.abx{font-size:.8em;font-weight:500;color:#5a5a5a;font-style:normal;letter-spacing:0}
+.bub strong .abx,.bub em .abx{color:#5a5a5a;background:none}
+#tipbox{position:absolute;display:none;z-index:60;background:#fff;border:2.5px solid var(--ink);box-shadow:4px 4px 0 var(--ink);padding:10px 12px;font-family:'Noto Sans JP';font-size:13px;line-height:1.6}
+#tipbox.show{display:block;animation:pop .2s}
+#tipbox b{font-family:'Dela Gothic One';font-weight:400;font-size:17px;margin-right:6px}
+#tipbox small{color:#666}#tipbox i{display:block;font-style:normal;color:var(--teal);font-weight:700;font-size:12.5px}
+#tipbox p{margin:4px 0 0}
+.abbrs{font-size:11.5px;font-family:'Noto Sans JP';background:#f3f8f9;border:1.5px dashed #8fb3b5;padding:6px 10px;margin:-2px 0 12px;line-height:1.75;position:relative;z-index:2}
+.abbrs b{margin-right:8px;color:var(--teal)}.abbrs span{display:inline-block;margin-right:14px}
+.abbrs em{font-style:normal;font-weight:700;margin-right:4px}
+.hintline{background:#fff;border:2.5px solid var(--ink);padding:10px 14px;font-family:'Noto Sans JP';font-size:14px;line-height:1.7;margin:16px 0 0}
+.hintline .demo{border-bottom:1.6px dotted var(--teal)}
+.evt{background:#fff;border:2.5px solid var(--ink);padding:10px 12px;margin-bottom:12px;font-size:13px}
+.evt>b{color:var(--teal)}
+.evt table{border-collapse:collapse;width:100%;margin-top:8px;font-size:12.5px}
+.evt th,.evt td{border:1.5px solid var(--ink);padding:5px 7px;text-align:left;vertical-align:top}
+.evt th{background:#f1ede2}.evt tr.ok td{background:#f3faf6}.evt tr.hit td{background:#fff}
+.evt td.chg{background:#ffd9d6!important}.evt td.chg s{color:#777}
+.evt td.jd{font-weight:700;white-space:nowrap}.evt tr.hit td.jd{color:var(--red)}.evt tr.ok td.jd{color:#2e9e6b}
+.src{font-size:12px;color:#555;font-family:'Noto Sans JP';margin-top:18px;line-height:1.7}
+.src a{color:var(--teal)}
+</style>
+</head>
+<body>
+<div class="top">
+  <div class="top-in">
+    <div class="logo">GSN<b>×</b>D-Case <span class="ed">応用編</span></div>
+    <nav class="toc" id="toc"></nav>
+  </div>
+  <div class="prog"><i id="prog"></i></div>
+</div>
+<main><div class="book" id="book"></div></main>
+
+<script>
+const EDITION='advanced', BASIC_URL='https://mizuno0522.github.io/e-Learning/gsn/basic/', ADV_URL='https://mizuno0522.github.io/e-Learning/gsn/advanced/', FUSA_URL='https://mizuno0522.github.io/e-Learning/gsn/fusa/', SOTIF_URL='https://mizuno0522.github.io/e-Learning/gsn/sotif/', FSB_URL='https://mizuno0522.github.io/e-Learning/iso26262/', FSA_URL='https://mizuno0522.github.io/e-Learning/iso26262/advanced/';
+const URLS={BASIC:'https://mizuno0522.github.io/e-Learning/gsn/basic/',ADV:'https://mizuno0522.github.io/e-Learning/gsn/advanced/',FUSA:'https://mizuno0522.github.io/e-Learning/gsn/fusa/',SOTIF:'https://mizuno0522.github.io/e-Learning/gsn/sotif/',FSB:'https://mizuno0522.github.io/e-Learning/iso26262/',FSA:'https://mizuno0522.github.io/e-Learning/iso26262/advanced/'};
+/* =========================================================
+   キャラクター（すべてオリジナル）
+   ========================================================= */
+const CH = {
+  haruto:{name:'ハルト',coat:'#2f4a7a',tie:'#e8473f',role:'ADAS制御開発・入社4年目。根拠集めは得意だが、説明がまとまらないのが悩み。'},
+  minami:{name:'ミナミ',coat:'#1b8a8f',role:'安全アーキテクト。GSNとD-Caseで社内の合意形成を進めてきた先輩。'},
+  kuroda:{name:'クロダ部長',coat:'#3d3d3d',tie:'#6b5b95',role:'設計レビューの承認者。「で、それは安全と言えるのか？」が口ぐせ。'},
+  ken:{name:'ケン',coat:'#e39b2d',role:'車両評価部。実車試験のプロ。言葉の使い方が設計部門と少し違う。'},
+  lin:{name:'リン',coat:'#6b4fa0',role:'Tier1サプライヤのレーダ担当（応用編から登場）。技術は確かだが、前提の伝え方に悩む。'}
+};
+const HAIR = {
+  haruto:{
+    front:'<path d="M28,62 C22,40 32,20 52,16 L47,5 L62,13 L70,2 L75,15 C91,18 100,36 92,62 C90,53 87,47 83,42 L79,51 L72,40 L65,49 L58,38 L51,49 L44,40 L38,51 L34,45 C31,50 29,56 28,62 Z" fill="#1a1a1a"/><path d="M44,25 Q52,20 60,22" stroke="#fff" stroke-width="2.5" fill="none" stroke-linecap="round"/>'
+  },
+  minami:{
+    back:'<path d="M23,95 C16,60 20,22 60,20 C100,22 104,60 97,95 C90,99 82,97 79,93 L41,93 C38,97 30,99 23,95 Z" fill="#3a2a22" stroke="#111" stroke-width="2.5"/>',
+    front:'<path d="M30,60 C27,35 41,23 60,23 C80,23 93,35 90,60 C85,51 79,45 75,38 C70,47 60,51 49,51 C55,47 58,43 58,38 C50,47 40,53 30,60 Z" fill="#3a2a22"/><path d="M42,32 Q50,27 58,28" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" opacity=".7"/><rect x="74" y="33" width="14" height="5" rx="2" fill="#f2b632" stroke="#111" stroke-width="1.5" transform="rotate(28 81 35)"/>'
+  },
+  kuroda:{
+    front:'<path d="M30,57 C28,36 42,26 60,26 C78,26 92,36 90,57 C88,47 84,41 80,38 C72,34 66,40 60,38 C54,40 46,34 40,38 C36,42 32,48 30,57 Z" fill="#b9bdc4" stroke="#111" stroke-width="2.2"/><path d="M50,44 q10,-3 20,0" stroke="#111" stroke-width="1.4" fill="none"/>'
+  },
+  lin:{
+    back:'<path d="M84,30 C106,30 114,62 105,94 C101,106 91,102 94,91 C99,70 96,50 84,42 Z" fill="#2b2f4a" stroke="#111" stroke-width="2.5"/>',
+    front:'<path d="M30,58 C28,34 42,22 60,22 C78,22 92,34 90,58 L86,49 L80,54 L76,45 L70,52 L64,43 L58,52 L52,44 L46,53 L40,45 L34,54 Z" fill="#2b2f4a"/><circle cx="88" cy="33" r="4.5" fill="#e8473f" stroke="#111" stroke-width="1.5"/><path d="M42,30 Q50,26 57,27" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" opacity=".6"/>'
+  },
+  ken:{
+    front:'<path d="M30,47 L27,62 L34,55 Z M90,47 L93,62 L86,55 Z" fill="#222"/><path d="M30,47 C30,28 44,19 60,19 C76,19 90,28 90,47 Z" fill="#2f7d6d" stroke="#111" stroke-width="2.5"/><path d="M24,46 L96,46 Q101,50 94,53 L26,53 Q19,50 24,46 Z" fill="#245f53" stroke="#111" stroke-width="2.5"/><circle cx="60" cy="34" r="5" fill="#fff" stroke="#111" stroke-width="1.5"/>'
+  }
+};
+function face(who, expr='normal', opt={}){
+  const c = CH[who], h = HAIR[who];
+  const bw = who==='kuroda'?4.2:3;
+  const st = 'stroke="#111" stroke-width="2.5"';
+  let s = `<svg viewBox="0 0 120 140" class="chr" aria-hidden="true"${opt.flip?' style="transform:scaleX(-1)"':''}>`;
+  // body
+  s += `<path d="M12,141 C14,116 33,103 60,103 C87,103 106,116 108,141 Z" fill="${c.coat}" ${st}/>`;
+  s += `<rect x="52" y="86" width="16" height="22" fill="#fff" ${st}/>`;
+  s += `<path d="M46,104 L60,126 L74,104 Z" fill="#fff" ${st}/>`;
+  if(c.tie) s += `<path d="M57.5,110 L62.5,110 L65,131 L60,138 L55,131 Z" fill="${c.tie}" stroke="#111" stroke-width="1.6"/>`;
+  if(who==='ken') s += `<rect x="76" y="114" width="16" height="10" rx="2" fill="#fff" stroke="#111" stroke-width="1.6"/><path d="M79,119 h10" stroke="#111" stroke-width="1.4"/>`;
+  if(who==='minami') s += `<path d="M36,112 L36,141 M84,112 L84,141" stroke="#0f5f63" stroke-width="2"/><rect x="74" y="116" width="12" height="16" fill="#fff" stroke="#111" stroke-width="1.5"/><path d="M76,121 h8 M76,125 h6" stroke="#111" stroke-width="1"/>`;
+  if(who==='lin') s += `<path d="M50,105 L56,124 M70,105 L64,124" stroke="#111" stroke-width="1.6"/><rect x="53" y="122" width="14" height="11" rx="1.5" fill="#fff" stroke="#111" stroke-width="1.5"/><path d="M56,126 h8" stroke="#6b4fa0" stroke-width="2"/>`;
+  if(h.back) s += h.back;
+  // ears + face
+  s += `<ellipse cx="30" cy="67" rx="5" ry="8" fill="#fff" ${st}/><ellipse cx="90" cy="67" rx="5" ry="8" fill="#fff" ${st}/>`;
+  s += `<ellipse cx="60" cy="62" rx="30" ry="33" fill="#fff" ${st}/>`;
+  s += h.front;
+  // features
+  const BR = {
+    n:['M42,55 Q48,52 54,55','M66,55 Q72,52 78,55'],
+    up:['M42,51 Q48,47 54,51','M66,51 Q72,47 78,51'],
+    worry:['M42,56 L54,51','M66,51 L78,56'],
+    angry:['M42,50 L54,56','M66,56 L78,50'],
+    quiz:['M42,55 Q48,52 54,55','M66,51 Q72,47 78,50']
+  };
+  const brow = k => `<path d="${BR[k][0]}" stroke="#111" stroke-width="${bw}" fill="none" stroke-linecap="round"/><path d="${BR[k][1]}" stroke="#111" stroke-width="${bw}" fill="none" stroke-linecap="round"/>`;
+  const dotEyes = (ry=5,dx=0,dy=0) => `<ellipse cx="${48+dx}" cy="${66+dy}" rx="3.6" ry="${ry}" fill="#111"/><ellipse cx="${72+dx}" cy="${66+dy}" rx="3.6" ry="${ry}" fill="#111"/><circle cx="${49.2+dx}" cy="${64+dy}" r="1.2" fill="#fff"/><circle cx="${73.2+dx}" cy="${64+dy}" r="1.2" fill="#fff"/>`;
+  const blush = `<ellipse cx="39" cy="77" rx="6" ry="3" fill="#f4a6a0" opacity=".7"/><ellipse cx="81" cy="77" rx="6" ry="3" fill="#f4a6a0" opacity=".7"/>`;
+  const mY = who==='kuroda'?3:0;
+  let f='';
+  switch(expr){
+    case 'smile':
+      f = brow('up')+`<path d="M42,68 Q48,61 54,68 M66,68 Q72,61 78,68" stroke="#111" stroke-width="3" fill="none" stroke-linecap="round"/>`+
+          `<path d="M50,${80+mY} Q60,${95+mY} 70,${80+mY} Q60,${84+mY} 50,${80+mY} Z" fill="#e8736b" ${st} stroke-linejoin="round"/>`+blush; break;
+    case 'surprised':
+      f = brow('up')+`<circle cx="48" cy="66" r="6.5" fill="#fff" ${st}/><circle cx="72" cy="66" r="6.5" fill="#fff" ${st}/><circle cx="48" cy="66" r="3" fill="#111"/><circle cx="72" cy="66" r="3" fill="#111"/>`+
+          `<ellipse cx="60" cy="${87+mY}" rx="5" ry="6.5" fill="#333" ${st}/>`; break;
+    case 'troubled':
+      f = brow('worry')+dotEyes(4.4)+`<path d="M51,${87+mY} q4.5,-3.5 9,0 q4.5,3.5 9,0" stroke="#111" stroke-width="2.5" fill="none" stroke-linecap="round"/>`+
+          `<path d="M90,36 Q97,47 90,52 Q83,47 90,36 Z" fill="#bfe3ff" stroke="#111" stroke-width="1.8"/>`; break;
+    case 'angry':
+      f = brow('angry')+dotEyes(4.6)+`<path d="M51,${89+mY} Q60,${82+mY} 69,${89+mY}" stroke="#111" stroke-width="2.8" fill="none" stroke-linecap="round"/>`+
+          `<g stroke="#e8473f" stroke-width="2.6" fill="none" stroke-linecap="round"><path d="M80,26 q4,6 0,11"/><path d="M91,26 q-4,6 0,11"/><path d="M78,28 q7.5,4 15,0"/><path d="M78,35 q7.5,-4 15,0"/></g>`; break;
+    case 'think':
+      f = brow('quiz')+dotEyes(4.6,2,-2)+`<path d="M54,${86+mY} Q60,${84+mY} 66,${87+mY}" stroke="#111" stroke-width="2.5" fill="none" stroke-linecap="round"/>`; break;
+    case 'shock':
+      f = brow('worry')+`<circle cx="48" cy="66" r="6.5" fill="#fff" ${st}/><circle cx="72" cy="66" r="6.5" fill="#fff" ${st}/><circle cx="48" cy="66" r="1.6" fill="#111"/><circle cx="72" cy="66" r="1.6" fill="#111"/>`+
+          `<path d="M49,${89+mY} Q54.5,${82+mY} 60,${89+mY} Q65.5,${82+mY} 71,${89+mY}" stroke="#111" stroke-width="2.6" fill="#fff" stroke-linecap="round"/>`+
+          `<g stroke="#111" stroke-width="1.6"><path d="M41,40 v14"/><path d="M47,38 v13"/><path d="M53,37 v12"/><path d="M67,37 v12"/><path d="M73,38 v13"/><path d="M79,40 v14"/></g>`; break;
+    case 'confident':
+      f = brow('quiz')+`<path d="M43,66 Q48,63 53,66" stroke="#111" stroke-width="3" fill="none" stroke-linecap="round"/>`+dotEyes(4.4).split('<ellipse')[0]+
+          `<ellipse cx="48" cy="67.5" rx="3.6" ry="3.4" fill="#111"/><ellipse cx="72" cy="66" rx="3.6" ry="5" fill="#111"/><circle cx="73.2" cy="64" r="1.2" fill="#fff"/>`+
+          `<path d="M51,${84+mY} Q62,${91+mY} 71,${81+mY}" stroke="#111" stroke-width="2.8" fill="none" stroke-linecap="round"/>`+
+          `<path d="M102,30 l3,8 l8,3 l-8,3 l-3,8 l-3,-8 l-8,-3 l8,-3 Z" fill="#f2b632" stroke="#111" stroke-width="1.4"/>`; break;
+    default:
+      f = brow('n')+dotEyes()+`<path d="M54,${84+mY} Q60,${88+mY} 66,${84+mY}" stroke="#111" stroke-width="2.5" fill="none" stroke-linecap="round"/>`;
+  }
+  s += f;
+  if(who==='kuroda') s += `<path d="M48,${80} Q54,75 60,78.5 Q66,75 72,80 Q66,84 60,81.5 Q54,84 48,80 Z" fill="#8d8f94" stroke="#111" stroke-width="1.6"/>`;
+  if(who==='minami') s += `<g fill="none" stroke="#111" stroke-width="2.2"><rect x="38.5" y="58.5" width="19" height="15" rx="4.5"/><rect x="62.5" y="58.5" width="19" height="15" rx="4.5"/><path d="M57.5,65 L62.5,65 M38.5,64 L31,62 M81.5,64 L89,62"/></g><path d="M41,61 l4,0" stroke="#fff" stroke-width="2"/>`;
+  s += '</svg>';
+  return s;
+}
+const PAPERS = `<svg viewBox="0 0 150 90" style="width:clamp(90px,16vw,140px)" aria-hidden="true">
+ <g stroke="#111" stroke-width="2.2"><rect x="14" y="58" width="122" height="14" fill="#fff" transform="rotate(-3 75 65)"/><rect x="20" y="46" width="112" height="14" fill="#f3efe4" transform="rotate(4 75 53)"/><rect x="10" y="34" width="120" height="14" fill="#fff" transform="rotate(-2 75 41)"/><rect x="24" y="22" width="106" height="14" fill="#f3efe4" transform="rotate(5 75 29)"/><rect x="18" y="74" width="116" height="14" fill="#fff"/></g>
+ <g font-family="Noto Sans JP" font-size="8" font-weight="700" fill="#111"><text x="30" y="32" transform="rotate(5 75 29)">FMEA</text><text x="22" y="44" transform="rotate(-2 75 41)">HILS試験</text><text x="30" y="56" transform="rotate(4 75 53)">シミュレーション</text><text x="24" y="69" transform="rotate(-3 75 65)">実車評価</text><text x="26" y="84">要求仕様書</text></g></svg>`;
+
+/* =========================================================
+   GSN 描画エンジン（GSN Community Standard の記号に準拠した簡易版）
+   t: G=ゴール, S=戦略, Sn=ソリューション(根拠), C=コンテキスト, A=前提, J=正当化
+   k: 子ノード（SupportedBy）, ctx: 横に付くノード（InContextOf）
+   u: 未展開, w: 警告タグ, ghost: 本来あるべき欠落, hl: 強調
+   ========================================================= */
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+function wrapText(s,n){
+  const out=[];
+  String(s).split('\n').forEach(seg=>{let cur='',w=0;const toks=seg.match(/[A-Za-z0-9\/\.\-]+|[\s\S]/g)||[];for(const tk of toks){const cw=/^[\x00-\x7F]+$/.test(tk)?tk.length*0.58:1;if(w+cw>n&&cur){out.push(cur);cur='';w=0;}cur+=tk;w+=cw;}if(cur)out.push(cur);});
+  for(let i=1;i<out.length;i++){while(out[i]&&'、。）」』・ー：'.includes(out[i][0])){out[i-1]+=out[i][0];out[i]=out[i].slice(1);}}
+  return out.filter(x=>x);
+}
+function gsn(tree, o={}){
+  const HG=o.hg||22, VG=48, SG=22, M=18, LH=17;
+  const rows=[];
+  const clone = JSON.parse(JSON.stringify(tree));
+  const cw = s => [...String(s)].reduce((a,c)=>a+(/[\x00-\x7F]/.test(c)?0.6:1),0);
+  function sz(n){
+    const T={G:[12,196],S:[12,214],Sn:[5,0],C:[11,176],A:[10,168],J:[10,168]}[n.t];
+    n.lines=wrapText(n.x,T[0]);
+    const L=n.lines.length;
+    if(n.t==='G'){n.w=T[1];n.h=30+L*LH+(n.away?22:0);}
+    else if(n.t==='S'){n.w=T[1];n.h=30+L*LH;}
+    else if(n.t==='Sn'){const ml=Math.max(...n.lines.map(cw));const r=Math.max(40,L*9+20,ml*7+12)+(n.mon?6:0);n.w=n.h=r*2;n.r=r;}
+    else if(n.t==='C'){n.w=T[1];n.h=16+L*16;}
+    else {n.w=T[1];n.h=26+L*16;}
+  }
+  function measure(n,d){
+    sz(n);n.d=d;
+    let sideW=0,sideH=0;
+    (n.ctx||[]).forEach(c=>{sz(c);sideW=Math.max(sideW,c.w);sideH+=c.h+14;});
+    if(sideH) sideH-=14;
+    n.sideW=sideW;n.sideH=sideH;
+    rows[d]=Math.max(rows[d]||0,n.h,sideH);
+    let w=0;(n.k||[]).forEach((c,i)=>{measure(c,d+1);w+=c.sw+(i?HG:0);});
+    n.childW=w;
+    const self=n.w+(sideW?2*(SG+sideW):0);
+    n.sw=Math.max(w,self);
+  }
+  measure(clone,0);
+  const rowY=[];let y=M+12;rows.forEach((h,i)=>{rowY[i]=y;y+=h+VG;});
+  const H=y-VG+M+28, W=clone.sw+2*M;
+  function place(n,x){
+    n.cx=x+n.sw/2;n.cy=rowY[n.d]+rows[n.d]/2;
+    let cx=x+(n.sw-n.childW)/2;
+    (n.k||[]).forEach(c=>{place(c,cx);cx+=c.sw+HG;});
+    let sy=n.cy-n.sideH/2;const sx=n.cx+n.w/2+SG;
+    (n.ctx||[]).forEach(c=>{c.cx=sx+c.w/2;c.cy=sy+c.h/2;sy+=c.h+14;});
+  }
+  place(clone,M);
+  let edges='',nodes='';
+  const INK='#161616';
+  const ST={hit:'#ffd9d6',chk:'#fff1c9',ok:'#e3f4e9'};
+  function txt(n,cy,color){
+    const L=n.lines.length,start=cy-(L*LH)/2+LH*0.74;
+    return `<text x="${n.cx}" text-anchor="middle" font-size="12.5" font-weight="500" fill="${color}">`+n.lines.map((l,i)=>`<tspan x="${n.cx}" y="${start+i*LH}">${esc(l)}</tspan>`).join('')+`</text>`;
+  }
+  function tag(text,color,right,top){
+    const tw=cw(text)*11+16, tx=right-tw+10, ty=top-12;
+    return `<g><rect x="${tx}" y="${ty}" width="${tw}" height="20" rx="10" fill="${color}" stroke="${INK}" stroke-width="1.5"/><text x="${tx+tw/2}" y="${ty+14}" font-size="11" font-weight="700" fill="#fff" text-anchor="middle">${esc(text)}</text></g>`;
+  }
+  function drawNode(n){
+    const x=n.cx-n.w/2,y=n.cy-n.h/2;
+    const ghost=n.ghost, sc=ghost?'#a3a3a3':(n.st==='hit'?'#e8473f':INK), sw=n.st==='hit'?3:2, tc=ghost?'#8a8a8a':INK;
+    const side=(n.t==='C'||n.t==='A'||n.t==='J');
+    let fill = side?'#f6f9fb':(n.t==='S'?'#eef7f7':'#fff');
+    if(n.hl) fill='#fff1c9';
+    if(n.warn&&!side) fill='#fff0ee';
+    if(n.st) fill=ST[n.st];
+    const dash=ghost?' stroke-dasharray="6 4"':'';
+    const k=`stroke="${sc}" stroke-width="${sw}"${dash}`;
+    let s='';
+    const idTag=(tx,ty,anchor='start')=>n.id?`<text x="${tx}" y="${ty}" font-size="10" font-weight="700" fill="${ghost?'#999':'#6b6b6b'}" text-anchor="${anchor}">${esc(n.id)}</text>`:'';
+    if(n.t==='G'){
+      s+=`<rect x="${x}" y="${y}" width="${n.w}" height="${n.h}" fill="${fill}" ${k}/>`;
+      s+=idTag(x+6,y+13);s+=txt(n,n.cy+6-(n.away?11:0),tc);
+      if(n.away){const by=y+n.h-22;
+        s+=`<path d="M${x},${by} H${x+n.w}" stroke="${INK}" stroke-width="1.6"/><rect x="${x+7}" y="${by+6}" width="15" height="10" fill="#fff" stroke="${INK}" stroke-width="1.4"/><rect x="${x+5}" y="${by+4}" width="6" height="4" fill="#fff" stroke="${INK}" stroke-width="1.2"/>`;
+        s+=`<text x="${x+28}" y="${by+15}" font-size="10.5" font-weight="700" fill="${INK}">${esc(n.away)}</text>`;}
+    }else if(n.t==='S'){
+      const kk=14;
+      s+=`<polygon points="${x+kk},${y} ${x+n.w},${y} ${x+n.w-kk},${y+n.h} ${x},${y+n.h}" fill="${fill}" ${k}/>`;
+      s+=idTag(x+kk+6,y+13);s+=txt(n,n.cy+6,tc);
+    }else if(n.t==='Sn'){
+      s+=`<circle cx="${n.cx}" cy="${n.cy}" r="${n.r}" fill="${fill}" ${k}/>`;
+      if(n.mon) s+=`<circle cx="${n.cx}" cy="${n.cy}" r="${n.r-6}" fill="none" stroke="${INK}" stroke-width="1.4" stroke-dasharray="4 3"/>`;
+      s+=idTag(n.cx,n.cy-n.r+(n.mon?20:14),'middle');s+=txt(n,n.cy+5,tc);
+    }else if(n.t==='C'){
+      s+=`<rect x="${x}" y="${y}" width="${n.w}" height="${n.h}" rx="${Math.min(n.h/2,18)}" fill="${fill}" ${k}/>`;
+      s+=idTag(x+4,y-4);s+=txt(n,n.cy,tc);
+    }else{
+      s+=`<ellipse cx="${n.cx}" cy="${n.cy}" rx="${n.w/2}" ry="${n.h/2}" fill="${fill}" ${k}/>`;
+      s+=idTag(x+10,y-4);s+=txt(n,n.cy,tc);
+      s+=`<text x="${x+n.w-4}" y="${y+n.h+4}" font-family="Dela Gothic One" font-size="15" fill="${INK}">${n.t}</text>`;
+    }
+    if(n.u){const b=n.cy+n.h/2;s+=`<polygon points="${n.cx},${b} ${n.cx+11},${b+11} ${n.cx},${b+22} ${n.cx-11},${b+11}" fill="#fff" stroke="${INK}" stroke-width="2"/>`;}
+    const right=(n.t==='Sn')?n.cx+n.r:x+n.w; const ty=(n.t==='Sn')?y-8:y;
+    if(n.warn) s+=tag(n.warn,'#e8473f',right,ty);
+    else if(n.badge) s+=tag(n.badge[0],n.badge[1],right,ty);
+    else if(n.st==='hit') s+=tag('要再確認','#e8473f',right,ty);
+    return s;
+  }
+  function walk(n){
+    nodes+=drawNode(n);
+    const bottom=n.cy+n.h/2;
+    (n.k||[]).forEach(c=>{
+      const top=c.cy-c.h/2, mid=rowY[c.d]-VG/2;
+      const col=c.ghost?'#a3a3a3':INK, dash=c.ghost?' stroke-dasharray="5 4"':'';
+      edges+=`<path d="M${n.cx},${bottom} V${mid} H${c.cx} V${top-9}" fill="none" stroke="${col}" stroke-width="1.8"${dash}/>`;
+      edges+=`<polygon points="${c.cx},${top} ${c.cx-6},${top-11} ${c.cx+6},${top-11}" fill="${col}"/>`;
+      walk(c);
+    });
+    (n.ctx||[]).forEach(c=>{
+      const x1=n.cx+n.w/2-(n.t==='S'?7:0), L=c.cx-c.w/2;
+      edges+=`<path d="M${x1},${n.cy} H${L-22} V${c.cy} H${L-11}" fill="none" stroke="${INK}" stroke-width="1.8"/>`;
+      edges+=`<polygon points="${L},${c.cy} ${L-11},${c.cy-6} ${L-11},${c.cy+6}" fill="#fff" stroke="${INK}" stroke-width="1.6"/>`;
+      nodes+=drawNode(c);
+    });
+  }
+  walk(clone);
+  const minW=Math.min(W, o.minW||560);
+  return `<svg viewBox="0 0 ${W} ${H}" style="width:100%;max-width:${W}px;min-width:${minW}px" font-family="Noto Sans JP" role="img" aria-label="${esc(o.label||'GSN図')}">${edges}${nodes}</svg>`;
+}
+
+/* =========================================================
+   GSN データ（用語は本教材の用語集に統一）
+   ========================================================= */
+const TOP = 'AEBシステムは定義したODDにおいて十分に安全である';
+const TREES = {
+  basic:{t:'G',id:'G1',x:TOP,ctx:[{t:'C',id:'C1',x:'「十分に安全」＝不合理なリスクがないこと'},{t:'C',id:'C2',x:'ODD：一般道・高速道／昼夜／乾燥〜湿潤路面'}],k:[
+    {t:'S',id:'S1',x:'識別したハザードごとに議論する',ctx:[{t:'J',id:'J1',x:'ハザードはHARAで網羅的に識別した'}],k:[
+      {t:'G',id:'G2',x:'不要作動のリスクは許容範囲内である',k:[{t:'Sn',id:'Sn1',x:'FTA結果'}]},
+      {t:'G',id:'G3',x:'不作動のリスクは許容範囲内である',k:[{t:'Sn',id:'Sn2',x:'実車評価報告'}]},
+      {t:'G',id:'G4',x:'制動力不足のリスクは許容範囲内である',u:1}
+    ]}
+  ]},
+  messy:{t:'G',id:'G1',x:'AEBは十分に安全である',k:[
+    {t:'G',id:'G2',x:'センサが正しく動く',warn:'粒度：部品'},
+    {t:'G',id:'G3',x:'ソフトにバグがない',warn:'示せる？'},
+    {t:'G',id:'G4',x:'雨の日でも止まる',warn:'条件の一部'},
+    {t:'G',id:'G5',x:'テストを十分にした',warn:'根拠と混在'},
+    {t:'G',id:'？',x:'不要作動のときは…？',ghost:1}
+  ]},
+  cause:{t:'G',id:'G1',x:TOP,k:[
+    {t:'S',id:'S1',x:'危険事象の原因ごとに議論する（観点：原因）',hl:1,ctx:[{t:'C',id:'C3',x:'原因の分類：E/E故障／性能限界／予見可能な誤使用'},{t:'J',id:'J1',x:'ISO 26262とISO 21448の適用範囲に基づき網羅的'}],k:[
+      {t:'G',id:'G2',x:'E/E故障によるリスクは十分に低い'},
+      {t:'G',id:'G3',x:'性能限界によるリスクは十分に低い'},
+      {t:'G',id:'G4',x:'予見可能な誤使用によるリスクは十分に低い'}
+    ]}
+  ]}
+};
+const VIEWS = {
+  none:{label:'観点なし（思いつき）',tree:TREES.messy,face:'troubled',
+    say:'思いつきで並べると、<strong>粒度がバラバラ</strong>で、根拠（テストした）と主張が混ざり、<strong>「不要作動」が抜けている</strong>ことにも気づけないの。しかも「なぜこの4つ？」と聞かれても答えられない。'},
+  hazard:{label:'ハザード別',tree:{t:'G',id:'G1',x:TOP,k:[{t:'S',id:'S1',x:'識別したハザードごとに議論する（観点：ハザード）',hl:1,ctx:[{t:'C',id:'C3',x:'ハザードリスト HL-AEB'},{t:'J',id:'J1',x:'HARAで網羅的に識別した'}],k:[
+      {t:'G',id:'G2',x:'不要作動のリスクは許容範囲内である'},{t:'G',id:'G3',x:'不作動のリスクは許容範囲内である'},{t:'G',id:'G4',x:'制動力不足のリスクは許容範囲内である'}]}]},face:'smile',
+    say:'<em>「何が起きると危ないか」</em>で分ける王道の観点。網羅性の根拠はHARA（ハザード分析・リスクアセスメント）。トップゴール直下で最もよく使うよ。'},
+  cause:{label:'原因別',tree:TREES.cause,face:'confident',
+    say:'<em>「なぜ危険になるか」</em>で分ける観点。故障は機能安全（ISO 26262）、性能限界はSOTIF（ISO 21448）と、<strong>規格の守備範囲と対応づけて合意しやすい</strong>のが強み。'},
+  comp:{label:'構成要素別',tree:{t:'G',id:'G1',x:'AEBシステムは技術安全要求を満たす',k:[{t:'S',id:'S1',x:'AEBシステムの構成要素ごとに議論する（観点：構成）',hl:1,ctx:[{t:'C',id:'C3',x:'構成：前方センサ／AEB ECU／ブレーキアクチュエータ'}],k:[
+      {t:'G',id:'G2',x:'前方センサは割り当てた要求を満たす'},{t:'G',id:'G3',x:'AEB ECUは割り当てた要求を満たす'},{t:'G',id:'G4',x:'ブレーキアクチュエータは割り当てた要求を満たす'},{t:'G',id:'G5',x:'構成要素間のインタフェースは要求を満たす',hl:1}]}]},face:'think',
+    say:'<em>「どの部品が担うか」</em>で分ける観点。担当部署に枝を割り当てやすい。ただし部品ごとに分けると<strong>つなぎ目（インタフェース）が抜けやすい</strong>から、G5を必ず足すのがコツ。'},
+  life:{label:'ライフサイクル別',tree:{t:'G',id:'G1',x:TOP,k:[{t:'S',id:'S1',x:'ライフサイクルの段階ごとに議論する（観点：段階）',hl:1,k:[
+      {t:'G',id:'G2',x:'開発段階で安全が作り込まれている'},{t:'G',id:'G3',x:'製造段階で安全が維持されている'},{t:'G',id:'G4',x:'運用・保守段階（ソフトウェア更新を含む）で安全が維持される'}]}]},face:'normal',
+    say:'<em>「いつ安全が損なわれうるか」</em>で分ける観点。ソフトウェア更新や市場での監視まで含めて議論したいときに効く。D-Caseが大事にする<strong>運用中の説明責任</strong>とも相性がいいよ。'}
+};
+const TEMPLATES = [
+  {name:'ハザード分解型',when:'トップゴール直下。「何が起きると危ないか」で漏れなく分けたいとき',
+   tpl:{t:'G',id:'G',x:'{対象}は{ODD}において十分に安全である',k:[{t:'S',id:'S',x:'識別した各ハザードについて議論する',ctx:[{t:'C',id:'C',x:'{ハザードリスト}'},{t:'J',id:'J',x:'{分析手法}で網羅的に識別した'}],k:[{t:'G',id:'G',x:'{ハザード1}のリスクは許容範囲内である'},{t:'G',id:'G',x:'{ハザードn}のリスクは許容範囲内である'}]}]},
+   inst:TREES.basic},
+  {name:'原因別型（故障×性能限界×誤使用）',when:'機能安全とSOTIFの両方を一つの論証で扱いたいとき',
+   tpl:{t:'G',id:'G',x:'{ハザード}のリスクは十分に低い',k:[{t:'S',id:'S',x:'{ハザード}の原因ごとに議論する',ctx:[{t:'J',id:'J',x:'{適用規格}の範囲で原因を網羅'}],k:[{t:'G',id:'G',x:'{E/E故障}による{ハザード}は十分に低い'},{t:'G',id:'G',x:'{性能限界}による{ハザード}は十分に低い'},{t:'G',id:'G',x:'{予見可能な誤使用}による{ハザード}は十分に低い'}]}]},
+   inst:{t:'G',id:'G2',x:'不要作動のリスクは十分に低い',k:[{t:'S',id:'S2',x:'不要作動の原因ごとに議論する',ctx:[{t:'J',id:'J2',x:'ISO 26262とISO 21448の範囲で原因を網羅'}],k:[{t:'G',id:'G5',x:'E/E故障による不要作動は十分に低い',k:[{t:'Sn',id:'Sn1',x:'FTA結果'}]},{t:'G',id:'G6',x:'物標の誤検知による不要作動は十分に低い',k:[{t:'Sn',id:'Sn2',x:'誤検知率評価'}]},{t:'G',id:'G7',x:'予見可能な誤使用による不要作動は十分に低い',u:1}]}]}},
+  {name:'構成要素分解型',when:'要求を部品・担当に割り当てて確認したいとき（インタフェースを忘れずに）',
+   tpl:{t:'G',id:'G',x:'{システム}は{要求}を満たす',k:[{t:'S',id:'S',x:'{システム}の構成要素ごとに議論する',ctx:[{t:'C',id:'C',x:'{構成図}'}],k:[{t:'G',id:'G',x:'{構成要素1}は割り当てた要求を満たす'},{t:'G',id:'G',x:'{構成要素n}は割り当てた要求を満たす'},{t:'G',id:'G',x:'構成要素間のインタフェースは要求を満たす'}]}]},
+   inst:VIEWS.comp.tree},
+  {name:'要求→設計→検証型',when:'一つの要求について「正しく作り、正しく確かめた」ことを示したいとき',
+   tpl:{t:'G',id:'G',x:'{対象}は{要求}を満たす',k:[{t:'S',id:'S',x:'要求の妥当性・設計・検証の段階ごとに議論する',k:[{t:'G',id:'G',x:'{要求}は妥当かつ完全である'},{t:'G',id:'G',x:'{設計}は{要求}を満たすよう作られている'},{t:'G',id:'G',x:'{検証}で{要求}への適合を確認した'}]}]},
+   inst:{t:'G',id:'G8',x:'AEB ECUは減速指令の応答時間要求を満たす',k:[{t:'S',id:'S3',x:'要求の妥当性・設計・検証の段階ごとに議論する',k:[{t:'G',id:'G9',x:'応答時間要求は妥当かつ完全である',k:[{t:'Sn',id:'Sn3',x:'要求レビュー記録'}]},{t:'G',id:'G10',x:'ソフトウェア設計は応答時間要求を満たすよう作られている',k:[{t:'Sn',id:'Sn4',x:'タイミング解析'}]},{t:'G',id:'G11',x:'HILS試験で応答時間要求への適合を確認した',k:[{t:'Sn',id:'Sn5',x:'HILS試験報告'}]}]}]}},
+  {name:'ODD条件別型',when:'性能限界の枝で「どんな条件でも大丈夫か」を示したいとき',
+   tpl:{t:'G',id:'G',x:'{機能}は{ODD}の全条件で{性能}を満たす',k:[{t:'S',id:'S',x:'ODDの条件ごとに議論する',ctx:[{t:'C',id:'C',x:'{ODD定義書}'}],k:[{t:'G',id:'G',x:'{条件1}で{性能}を満たす'},{t:'G',id:'G',x:'{条件n}で{性能}を満たす'}]}]},
+   inst:{t:'G',id:'G3',x:'前方センサはODDの全条件で物標を検知できる',k:[{t:'S',id:'S4',x:'ODDの条件ごとに議論する',ctx:[{t:'C',id:'C2',x:'ODD定義書 ODD-AEB'}],k:[{t:'G',id:'G12',x:'雨天で物標を検知できる',k:[{t:'Sn',id:'Sn6',x:'雨天実車評価'}]},{t:'G',id:'G13',x:'夜間で物標を検知できる',k:[{t:'Sn',id:'Sn7',x:'夜間シミュレーション'}]},{t:'G',id:'G14',x:'逆光で物標を検知できる',u:1}]}]}}
+];
+const FINAL = {t:'G',id:'G1',x:TOP,ctx:[{t:'C',id:'C1',x:'用語集 AEB-GL（AEBシステム＝前方センサ／AEB ECU／ブレーキアクチュエータ）'},{t:'C',id:'C2',x:'ODD：一般道・高速道／昼夜／乾燥〜湿潤路面'}],k:[
+  {t:'S',id:'S1',x:'危険事象の原因ごとに議論する（観点：原因）',hl:1,ctx:[{t:'J',id:'J1',x:'ISO 26262とISO 21448の適用範囲に基づき網羅的'}],k:[
+    {t:'G',id:'G2',x:'E/E故障によるリスクは十分に低い',k:[{t:'Sn',id:'Sn1',x:'FMEA・FTA結果'},{t:'Sn',id:'Sn2',x:'HW/SW検証報告'}]},
+    {t:'G',id:'G3',x:'性能限界によるリスクは十分に低い',k:[{t:'S',id:'S2',x:'ODDの条件ごとに議論する（観点：ODD）',k:[
+      {t:'G',id:'G5',x:'雨天で物標を検知できる',k:[{t:'Sn',id:'Sn3',x:'雨天実車評価'}]},
+      {t:'G',id:'G6',x:'夜間で物標を検知できる',k:[{t:'Sn',id:'Sn4',x:'夜間シミュレーション'}]}]}]},
+    {t:'G',id:'G4',x:'予見可能な誤使用によるリスクは十分に低い',u:1,hl:1}
+  ]}
+]};
+
+/* =========================================================
+   ストーリー
+   panel: s=サイズ, bg=背景, n=ナレーション, b=[話者,側,台詞,種別], c=[人物,表情,側], sfx=[文字,位置,色], d=GSN, prop
+   ========================================================= */
+const CHAPTERS = [
+ {id:'cover',menu:'表紙'},
+ {id:'prologue',menu:'プロローグ',no:'序',title:'その資料、「安全」って言えるの？',sub:'根拠は山ほどあるのに、なぜ伝わらない？',
+  panels:[
+   {s:'full',bg:'tone',n:'ミライ自動車 R&Dセンター。新しいAEB（自動緊急ブレーキ）機能の設計レビュー。',
+    b:[['kuroda','r','で、この新しいAEB……結局「安全」だと言えるのかね？'],['haruto','l','は、はい！ FMEAも、HILS試験も、シミュレーションも、全部ここにそろえてあります！']],
+    c:[['haruto','troubled','l'],['kuroda','normal','r']],prop:'papers',sfx:['ドサッ','pos-tr','']},
+   {s:'half',bg:'warm',b:[['kuroda','r','資料が多いのはわかった。だが、<em>どれが何を示しているのか</em>が見えない。']],c:[['kuroda','angry','r']]},
+   {s:'half',bg:'warm',b:[['ken','l','評価部としては「システム」のテストは全部終わってますけど……'],['haruto','r','（え、ケンさんの言う「システム」って車両？ ECU？）','think']],c:[['ken','normal','l'],['haruto','think','r']]},
+   {s:'full',bg:'speed',n:'――議論は1時間、平行線のまま。',b:[['kuroda','c','今日は結論を出せない。次回までに<strong>筋道を立てて</strong>説明してくれ。','shout']],c:[['haruto','shock','c']],sfx:['ガーン','pos-tr','teal']},
+   {s:'wide',bg:'sun',n:'休憩スペースにて',b:[['minami','r','おつかれ。だいぶ揉めてたね。'],['haruto','l','ミナミさん……。根拠はあるんです。でも、伝わらなくて。']],c:[['haruto','troubled','l'],['minami','smile','r']]},
+   {s:'narrow',bg:'tone',b:[['minami','c','根拠が足りないんじゃない。<em>主張と根拠のつながり</em>が見えてないんだよ。']],c:[['minami','confident','c']]},
+   {s:'full',bg:'flash',b:[['minami','r','GSNで、議論を<strong>地図</strong>にしてみようか。'],['haruto','l','じー・えす・えぬ……？']],c:[['haruto','surprised','l'],['minami','confident','r']],sfx:['キラーン','pos-m','gold']}
+  ],
+  lesson:`<h4>この話のポイント</h4>
+   <p>安全の説明がうまくいかない原因は、<b class="k">「根拠が足りない」より「論理の筋道が見えない」「言葉がずれている」</b>ことの方が多いものです。</p>
+   <ul><li>資料（根拠）が<b>どの主張を支えているか</b>が示されていない</li>
+   <li>参加者が<b>同じ言葉で違うもの</b>を指している（例：「システム」＝車両？ECU？）</li>
+   <li>どこまで合意できていて、どこが争点なのかが<b>指させない</b></li></ul>
+   <p>これから、GSNとD-Caseで3つの課題を一つずつ解いていきます。</p>`},
+ {id:'ch1',menu:'第1話',no:'1',title:'GSNは「議論の地図」',sub:'主張・分け方・根拠を、一枚の図に',
+  panels:[
+   {s:'full',bg:'warm',b:[['minami','r','GSNは「ゴール構造表記法」（Goal Structuring Notation）の略。「何を主張するか」と「なぜそう言えるか」を図で表す記法だよ。'],['haruto','l','図で……ですか。']],c:[['haruto','normal','l'],['minami','smile','r']]},
+   {s:'full',bg:'',d:'basic',cap:'▲ GSNの例：上から「主張 → 分け方 → 根拠」の順に読む',b:[['minami','r','四角が<strong>ゴール（主張）</strong>、平行四辺形が<strong>戦略（どう分けるか）</strong>、丸が<strong>根拠</strong>。横の角丸は<strong>前提となる情報</strong>ね。']],c:[['minami','normal','r']]},
+   {s:'half',bg:'sun',b:[['haruto','l','あっ！ 資料の山が、木の「葉っぱ」に収まるんだ！']],c:[['haruto','surprised','l']],sfx:['パァッ','pos-tr','gold']},
+   {s:'half',bg:'tone',b:[['minami','r','そう。それに、まだ根拠がない所は◇（未展開）で<em>正直に見せられる</em>の。']],c:[['minami','confident','r']]},
+   {s:'full',bg:'warm',b:[['minami','r','それからD-Case。GSNをベースに日本で研究開発された手法で、関係者（ステークホルダー）の<em>合意形成</em>と<em>説明責任</em>に重きを置いているの。'],['haruto','l','合意形成……まさにさっき失敗したやつだ……','think']],c:[['haruto','think','l'],['minami','normal','r']]},
+   {s:'full',bg:'flash',b:[['minami','c','図があれば「<strong>どこに異論があるのか</strong>」を指させる。全部まとめて「ダメ」と言われずに済むんだよ。','shout']],c:[['minami','smile','c']]}
+  ],
+  lesson:'LESSON_NODES'},
+ {id:'ch2',menu:'第2話',no:'2',title:'ゴール分解 ― 大きな主張を、確かめられる大きさに',sub:'子ゴールがそろえば、親ゴールが言える',
+  panels:[
+   {s:'full',bg:'warm',b:[['haruto','l','トップゴールは「AEBシステムは十分に安全である」。……で、これをどう分けるんです？'],['minami','r','そこがGSNのいちばん大事なところ。<em>ゴール分解</em>だよ。']],c:[['haruto','think','l'],['minami','normal','r']]},
+   {s:'half',bg:'tone',b:[['minami','c','ルールは一つ。<strong>子ゴールを全部満たせば、親ゴールが言える</strong>こと。']],c:[['minami','confident','c']]},
+   {s:'half',bg:'speed',b:[['haruto','c','じゃあ思いついた順に……「センサが正しく動く」「バグがない」「雨でも止まる」「テストした」！']],c:[['haruto','smile','c']],sfx:['カキカキ','pos-tr','']},
+   {s:'full',bg:'',d:'messy',cap:'▲ ハルトの最初の分解（赤タグはミナミのツッコミ）',b:[['minami','r','じゃあ聞くね。部長に「<strong>不要作動</strong>のときは？」って聞かれたら、どこで答える？']],c:[['minami','think','r']]},
+   {s:'half',bg:'dark',b:[['haruto','c','……どこにも、ない。']],c:[['haruto','shock','c']],sfx:['ズーン','pos-tr','teal']},
+   {s:'half',bg:'warm',b:[['minami','c','思いつきの分解は、<em>抜け・重なり・粒度のズレ</em>が出る。しかも「なぜこの分け方？」に答えられないの。']],c:[['minami','normal','c']]}
+  ],
+  lesson:`<h4>よいゴール分解の4条件</h4>
+   <ol><li><b class="k">十分性</b>：子ゴールがすべて成り立てば、親ゴールが成り立つ（抜けがない）</li>
+   <li><b class="k">独立性</b>：子ゴール同士が重ならない（同じことを二度言わない）</li>
+   <li><b class="k">粒度の一致</b>：兄弟ゴールの抽象度がそろっている</li>
+   <li><b class="k">説明可能性</b>：「なぜこの分け方なのか」を言える ← <b>第3話の「観点」</b></li></ol>
+   <h4>ゴールは「命題」で書く</h4>
+   <p>ゴールは<b>真か偽かを判定できる文</b>で書きます。作業や話題を書くと、根拠で確かめられません。</p>
+   <div class="tablewrap"><table><tr><th>✕ よくない書き方</th><th>◯ よい書き方</th></tr>
+   <tr><td>センサの試験をする（作業）</td><td>前方センサは雨天で物標を検知できる</td></tr>
+   <tr><td>ソフトウェアについて（話題）</td><td>AEB ECUのソフトウェアは割り当てた安全要求を満たす</td></tr>
+   <tr><td>テストを十分にした（根拠の混入）</td><td>→ 根拠（丸ノード）として、ゴールの下につなぐ</td></tr></table></div>`},
+ {id:'ch3',menu:'第3話',no:'3',title:'観点 ― 分け方に名前をつける',sub:'中身の前に、まず「切り口」で合意する',
+  panels:[
+   {s:'full',bg:'warm',b:[['minami','r','そこで<em>観点</em>。分解するとき、<strong>どの切り口で分けるか</strong>を先に決めて、戦略ノードに書くの。'],['haruto','l','切り口……「ハザードごと」とか「部品ごと」とか？']],c:[['haruto','think','l'],['minami','normal','r']]},
+   {s:'full',bg:'',d:'cause',cap:'▲ 観点「原因」で分解した例。網羅性の根拠を「J（正当化）」に書く',b:[['minami','r','観点を「原因」に決めると、子ゴールは思いつきじゃなく<em>導出</em>できる。']],c:[['minami','confident','r']]},
+   {s:'half',bg:'sun',b:[['haruto','l','あっ、さっきの「雨でも止まる」は<strong>性能限界</strong>の下に入るのか！']],c:[['haruto','surprised','l']],sfx:['ハッ','pos-tr','gold']},
+   {s:'half',bg:'tone',b:[['minami','r','「バグがない」も<strong>E/E故障</strong>（ソフトウェアの系統的故障）の下に位置づけられるね。']],c:[['minami','smile','r']]},
+   {s:'full',bg:'warm',b:[['minami','r','もう一つ大事なこと。レビューでは、中身の前に<em>観点で合意する</em>の。'],['haruto','l','観点で……合意？']],c:[['haruto','normal','l'],['minami','confident','r']]},
+   {s:'wide',bg:'flash',b:[['minami','c','「原因で分ける。この3つで漏れはない」と最初に握れれば、あとは<strong>一枝ずつ確認するだけ</strong>。議論が迷子にならないんだよ。','shout']],c:[['minami','smile','c']]},
+   {s:'narrow',bg:'tone',b:[['haruto','c','（部長とも、まず「観点」から握ればいいのか……！）','think']],c:[['haruto','think','c']]}
+  ],
+  lab:'viewpoint',
+  lesson:`<h4>観点の書き方</h4>
+   <ul><li>戦略ノードに<b class="k">「〈観点〉ごとに議論する」</b>と書く（例：識別したハザードごとに議論する）</li>
+   <li>観点の<b>網羅性の根拠</b>は、コンテキスト（C）や正当化（J）として横に付ける</li>
+   <li><b class="k">1つの戦略には1つの観点</b>。「ハザード別」と「部品別」を同じ階層で混ぜない</li>
+   <li>階層が変われば観点を変えてよい（例：原因別 → その下でODD条件別）</li></ul>
+   <h4>よく使う観点</h4>
+   <div class="tablewrap"><table><tr><th>観点</th><th>問い</th><th>網羅性の根拠の例</th></tr>
+   <tr><td>ハザード</td><td>何が起きると危ないか</td><td>HARAの結果</td></tr>
+   <tr><td>原因</td><td>なぜ危険になるか</td><td>ISO 26262／ISO 21448の適用範囲</td></tr>
+   <tr><td>構成要素</td><td>どの部品が担うか</td><td>システム構成図（＋インタフェース）</td></tr>
+   <tr><td>ODD条件</td><td>どんな環境でも大丈夫か</td><td>ODD定義書</td></tr>
+   <tr><td>開発段階</td><td>正しく作り、正しく確かめたか</td><td>開発プロセス（V字）</td></tr>
+   <tr><td>ライフサイクル</td><td>いつ安全が損なわれうるか</td><td>開発・製造・運用・保守の定義</td></tr></table></div>
+   <h4>合意形成の進め方</h4>
+   <p>① まず<b>観点</b>に合意 → ② 観点の<b>網羅性</b>に合意 → ③ 各枝の<b>根拠</b>を確認。この順番にすると、異論が出ても「どの階層の、どの枝の話か」を特定できます。</p>`},
+ {id:'ch4',menu:'第4話',no:'4',title:'言葉をそろえる ― 異音同義語と同音異義語',sub:'1つの概念に、1つの言葉',
+  panels:[
+   {s:'full',bg:'warm',n:'翌日。評価部のケンがやってきた。',b:[['ken','l','ハルトさん、昨日の件。「システムテスト」は全部済んでますよ。'],['haruto','r','それって、AEBのECU単体？ それとも車両？'],['ken','l','え、車両に決まってるじゃないですか。']],c:[['ken','surprised','l'],['haruto','think','r']]},
+   {s:'half',bg:'dark',b:[['haruto','c','僕の資料だと「システム」＝ECUなんです……']],c:[['haruto','troubled','c']]},
+   {s:'half',bg:'tone',b:[['minami','c','それが<em>同音異義語</em>。<strong>同じ言葉で、違うもの</strong>を指してる。']],c:[['minami','confident','c']],sfx:['ピタッ','pos-tr','']},
+   {s:'full',bg:'warm',b:[['minami','r','逆もあるよ。ハルト君の資料、「物標」「障害物」「ターゲット」「対象物」……全部同じもの？'],['haruto','l','……たぶん、同じです。'],['minami','r','それが<em>異音同義語</em>。<strong>違う言葉で、同じもの</strong>を指してる。']],c:[['haruto','shock','l'],['minami','normal','r']]},
+   {s:'full',bg:'speed',b:[['minami','c','GSNは言葉で論理をつなぐ道具。言葉がぶれると、<strong>同じゴールが重複</strong>したり、<strong>別物を同じと誤解して抜けが隠れたり</strong>するの。','shout']],c:[['minami','normal','c']]},
+   {s:'half',bg:'sun',b:[['minami','l','ルールはシンプル。<em>1つの概念に1つの言葉</em>。決めた言葉は用語集にして、コンテキストノードから参照する。']],c:[['minami','smile','l']]},
+   {s:'half',bg:'sun',b:[['haruto','r','まず<strong>自分の中で</strong>言葉を使い分けないことから、ですね！']],c:[['haruto','smile','r']],sfx:['よしっ','pos-tl','gold']}
+  ],
+  lab:'terms',
+  lesson:`<h4>2種類の「言葉のずれ」</h4>
+   <div class="tablewrap"><table><tr><th></th><th>異音同義語</th><th>同音異義語</th></tr>
+   <tr><td><b>状態</b></td><td>違う言葉 → 同じもの</td><td>同じ言葉 → 違うもの</td></tr>
+   <tr><td><b>GSNで起きること</b></td><td>同じゴールが重複し、図が膨らむ</td><td>合意したつもりで中身がずれ、抜けが隠れる</td></tr>
+   <tr><td><b>R&Dでありがちな例</b></td><td>物標／障害物／ターゲット<br>自車／自車両／エゴ車<br>警報／警告／アラート</td><td>システム（車両／ECU／機能）<br>故障（fault／failure の混同）<br>検証（verification／validation）<br>要求（顧客要求／システム要求／技術安全要求）</td></tr></table></div>
+   <h4>実務のコツ</h4>
+   <ul><li><b class="k">用語集をコンテキストノードで参照</b>し、GSNのどこからでも定義に戻れるようにする</li>
+   <li>ゴール文は<b>「〈主語〉は〈条件〉において〈性質〉である」</b>の型にそろえる</li>
+   <li>似ているが<b>違う概念は、違う言葉のまま定義して区別</b>する（例：検知＝存在を捉える／認識＝種別まで判定する）</li>
+   <li>他部署と議論する前に、まず<b>自分の資料の中で</b>ゆれをなくす</li></ul>`},
+ {id:'ch5',menu:'第5話',no:'5',title:'雛型 ― ゼロから考えない',sub:'型に当てはめてから、見直す',
+  panels:[
+   {s:'full',bg:'warm',b:[['haruto','l','観点も言葉もわかりました。でも、毎回ゼロから観点を考えるのって大変じゃないですか？'],['minami','r','だから<em>雛型</em>があるの。']],c:[['haruto','troubled','l'],['minami','smile','r']]},
+   {s:'half',bg:'tone',b:[['minami','c','よく使う分解の形をパターンとして用意しておく。<strong>{ }の部分を埋めれば</strong>骨格ができるよ。']],c:[['minami','normal','c']]},
+   {s:'half',bg:'sun',b:[['haruto','c','テンプレートか！ それなら速い！']],c:[['haruto','surprised','c']],sfx:['おおっ','pos-tr','gold']},
+   {s:'full',bg:'speed',b:[['minami','r','ただし、雛型は<em>考える出発点</em>。当てはめたら必ず「<strong>この観点で漏れはないか</strong>」「<strong>言葉は用語集どおりか</strong>」を見直してね。','shout'],['haruto','l','埋めて終わり、じゃないんですね。']],c:[['haruto','think','l'],['minami','confident','r']]}
+  ],
+  lab:'templates',
+  lesson:`<h4>雛型を使った分解の手順</h4>
+   <ol><li><b>トップゴールと前提を書く</b>：対象・ODD・「十分に安全」の定義をコンテキストに置く</li>
+   <li><b>雛型を選ぶ</b>＝観点を選ぶ（ハザード／原因／構成要素／開発段階／ODD条件…）</li>
+   <li><b>{ }を用語集の言葉で埋める</b>：ここで言葉をゆらさない</li>
+   <li><b class="k">見直す</b>：十分性・独立性・粒度を確認し、合わない所は調整する（例：構成要素型にインタフェースを足す）</li>
+   <li><b>葉のゴールに根拠をつなぐ</b>：まだ無ければ◇（未展開）で残課題として明示する</li></ol>
+   <h4>雛型の組み合わせ</h4>
+   <p>上位はハザード別・原因別、中位は構成要素別・開発段階別、下位はODD条件別……のように<b class="k">階層ごとに雛型を積み重ねる</b>と、大きな論証も同じ「形」で読めるようになり、レビューする側の負担も下がります。</p>`},
+ {id:'epilogue',menu:'エピローグ',no:'終',title:'再レビュー',sub:'「どこの話か」がわかれば、判断できる',
+  panels:[
+   {s:'full',bg:'tone',n:'2週間後。再レビュー。',b:[['haruto','l','本日は、まず分解の<em>観点</em>について合意をいただきたいです。'],['kuroda','r','ほう。']],c:[['haruto','confident','l'],['kuroda','think','r']]},
+   {s:'full',bg:'',d:'final',cap:'▲ ハルトの新しいGSN（観点：原因 → ODD条件、用語集をC1で参照）'},
+   {s:'half',bg:'warm',b:[['kuroda','c','原因で3つに分けて、根拠はISOの適用範囲か。<strong>よし、観点は合意しよう。</strong>']],c:[['kuroda','normal','c']]},
+   {s:'half',bg:'warm',b:[['ken','c','「AEBシステム」はC1の用語集の定義ですね。評価部も同じ言葉で書きます！']],c:[['ken','smile','c']]},
+   {s:'full',bg:'sun',b:[['kuroda','r','では……G4「誤使用」の枝がまだ未展開だな。ここは次回までに。'],['haruto','l','はい！ ◇で明示してあるので、残課題もひと目でわかります。']],c:[['haruto','smile','l'],['kuroda','normal','r']]},
+   {s:'wide',bg:'flash',b:[['kuroda','c','前回とは見違えたな。議論が「どこの話か」わかると、こちらも判断できる。']],c:[['kuroda','smile','c']]},
+   {s:'narrow',bg:'sun',b:[['minami','c','やったね！']],c:[['minami','smile','c']],sfx:['ニッ','pos-tr','gold']},
+   {s:'full',bg:'tone',n:'こうして、ハルトの「安全の地図」づくりが始まった――。（応用編へつづく）',b:[['haruto','c','観点で分けて、言葉をそろえて、雛型から始める。次は誤使用の枝だ！']],c:[['haruto','confident','c']]}
+  ]},
+ {id:'quiz',menu:'確認テスト'}
+];
+
+/* =========================================================
+   応用編のGSNデータ
+   ========================================================= */
+Object.assign(TREES,{
+  supplier:{t:'G',id:'G2',x:'E/E故障によるリスクは十分に低い',k:[{t:'S',id:'S3',x:'AEBシステムの構成要素ごとに議論する（観点：構成）',k:[
+    {t:'G',id:'G8',x:'前方レーダはASIL Bの安全要求を満たす',away:'Tier1：レーダ安全ケース',ctx:[{t:'A',id:'A1',x:'車両側で電源電圧を監視し、異常時はレーダ出力を使わない'}]},
+    {t:'G',id:'G9',x:'AEB ECUは割り当てた安全要求を満たす',k:[{t:'Sn',id:'Sn2',x:'HW/SW検証報告'}]},
+    {t:'G',id:'G10',x:'車両側の電源電圧監視は仮定A1どおり実装されている',hl:1,badge:['OEMが引き受け','#1b8a8f'],k:[{t:'Sn',id:'Sn8',x:'電源監視の検証報告'}]}
+  ]}]},
+  ops:{t:'G',id:'G3',x:'性能限界によるリスクは十分に低い',k:[{t:'S',id:'S2',x:'ODDの条件ごとに議論する（観点：ODD）',k:[
+    {t:'G',id:'G5',x:'雨天で物標を正しく検知できる',k:[{t:'Sn',id:'Sn3',x:'雨天実車評価'}]},
+    {t:'G',id:'G7',x:'逆光で物標を正しく検知できる',warn:'市場で疑義',ctx:[{t:'A',id:'A2',x:'逆光条件はシミュレーションで代表できる',warn:'前提が崩れた'}],k:[{t:'Sn',id:'Sn5',x:'逆光シミュレーション'},{t:'Sn',id:'Sn9',x:'モニタ：不要作動の発生率',mon:1,hl:1}]}
+  ]}]},
+  regs:{t:'G',id:'G0',x:'車両は定義したODDにおいて不合理なリスクがない',k:[{t:'S',id:'Sa',x:'ライフサイクルの段階ごとに議論する（観点：段階）',k:[
+    {t:'G',id:'Ga',x:'出荷時点で不合理なリスクがない',k:[{t:'S',id:'Sb',x:'リスクの源ごとに議論する（観点：リスクの源）',hl:1,ctx:[{t:'J',id:'Jb',x:'各規格の適用範囲を組み合わせて網羅'}],k:[
+      {t:'G',id:'G1',x:'E/E故障によるリスクは十分に低い',badge:['ISO 26262','#2f4a7a']},
+      {t:'G',id:'G2',x:'性能限界・誤使用によるリスクは十分に低い',badge:['ISO 21448','#2f4a7a']},
+      {t:'G',id:'G3',x:'サイバー攻撃によるリスクは十分に低い',badge:['ISO/SAE 21434','#6b4fa0']}
+    ]}]},
+    {t:'G',id:'Gb',x:'運用中も不合理なリスクがない状態が維持される',badge:['運用中の監視','#1b8a8f'],u:1}
+  ]}]}
+});
+const CHG_TREE={t:'G',id:'G1',x:TOP,ctx:[{t:'C',id:'C2',x:'ODD：一般道・高速道／昼夜／乾燥〜湿潤路面'}],k:[
+  {t:'S',id:'S1',x:'危険事象の原因ごとに議論する（観点：原因）',k:[
+    {t:'G',id:'G2',x:'E/E故障によるリスクは十分に低い',k:[{t:'Sn',id:'Sn1',x:'FMEA・FTA結果'},{t:'Sn',id:'Sn2',x:'HW/SW検証報告'}]},
+    {t:'G',id:'G3',x:'性能限界によるリスクは十分に低い',k:[{t:'S',id:'S2',x:'ODDの条件ごとに議論する',k:[
+      {t:'G',id:'G5',x:'雨天で物標を正しく検知できる',k:[{t:'Sn',id:'Sn3',x:'雨天実車評価'}]},
+      {t:'G',id:'G6',x:'夜間で物標を正しく検知できる',k:[{t:'Sn',id:'Sn4',x:'夜間シミュレーション'}]},
+      {t:'G',id:'G7',x:'逆光で物標を正しく検知できる',k:[{t:'Sn',id:'Sn5',x:'逆光シミュレーション'}]}]}]},
+    {t:'G',id:'G4',x:'予見可能な誤使用によるリスクは十分に低い',k:[{t:'Sn',id:'Sn6',x:'ユーザビリティ評価'}]}
+  ]}]};
+/* 根拠ごとの「適用条件」と「合否基準」（学習用の例） */
+const EVID={
+  Sn1:{n:'FMEA・FTA結果',goal:'G2',ap:'旧型カメラ／AEB ECU 基板 rev.B',cr:'単一の故障で不要作動に至らない'},
+  Sn2:{n:'HW/SW検証報告',goal:'G2',ap:'AEB ECU ソフトウェア v2.1',cr:'全テストケース合格、構造カバレッジ目標を達成'},
+  Sn3:{n:'雨天実車評価',goal:'G5',ap:'旧型カメラ／ソフトウェア v2.1／降雨 20mm/h まで',cr:'不要作動の頻度が目標値以下'},
+  Sn4:{n:'夜間シミュレーション',goal:'G6',ap:'旧型カメラのセンサモデル／ソフトウェア v2.1',cr:'物標の検知率が目標値以上'},
+  Sn5:{n:'逆光シミュレーション',goal:'G7',ap:'旧型カメラのセンサモデル／ソフトウェア v2.1',cr:'誤検知による不要作動が目標値以下'},
+  Sn6:{n:'ユーザビリティ評価',goal:'G4',ap:'現行の警報表示・警報音',cr:'誤使用につながる操作が見つからない'}
+};
+const CHANGES={
+  cam:{label:'前方カメラを新型に変更',face:'think',ev:{Sn1:['ap','新型カメラ'],Sn3:['ap','新型カメラ'],Sn4:['ap','新型カメラのセンサモデル'],Sn5:['ap','新型カメラのセンサモデル']},
+    say:'カメラが変わると、<strong>Sn1・Sn3〜Sn5の適用条件</strong>（旧型カメラ）が成り立たなくなる。だから再確認。ECUのソフトウェア検証（Sn2）や誤使用の評価（Sn6）は、<em>適用条件も合否基準も変わっていない</em>から再利用できるよ。'},
+  sw:{label:'制動判断の閾値をソフトウェア更新',face:'normal',ev:{Sn2:['ap','ソフトウェア v3.0'],Sn3:['ap','ソフトウェア v3.0'],Sn4:['ap','ソフトウェア v3.0'],Sn5:['ap','ソフトウェア v3.0']},
+    say:'ソフトウェアの版が上がると、<strong>v2.1を前提にした根拠（Sn2〜Sn5）</strong>の適用条件が崩れる。FMEA・FTA（Sn1）と誤使用の評価（Sn6）は前提が同じなので再利用。<em>「なぜ再確認か」を適用条件で説明</em>できるね。'},
+  crit:{label:'不要作動の目標値を厳しくする',face:'confident',ev:{Sn3:['cr','目標値を従来の半分に'],Sn5:['cr','目標値を従来の半分に']},
+    say:'クルマもソフトウェアも同じでも、<strong>合否基準</strong>が変われば、過去の結果が新しい基準を満たすとは限らない。不要作動を見ている<strong>Sn3とSn5</strong>は再判定。検知率を見ているSn4は基準が変わらないので再利用できるよ。'},
+  odd:{label:'ODDに積雪路面を追加',face:'confident',ev:{},extra:['C2'],add:1,
+    say:'<strong>前提（C2：ODD）</strong>が広がると、観点「ODD条件」の下に<strong>新しい子ゴール（G8）</strong>が必要になる。でも、雨天・夜間・逆光の根拠は<em>適用条件も合否基準も変わっていない</em>ので、そのまま再利用できるの。'}
+};
+Object.values(CHANGES).forEach(c=>{c.seeds=[...Object.keys(c.ev),...(c.extra||[])];});
+function applyChange(tree,ch){
+  const t=JSON.parse(JSON.stringify(tree));
+  if(ch.add){const s2=t.k[0].k[1].k[0];s2.k.push({t:'G',id:'G8',x:'積雪路面で物標を正しく検知できる',ghost:1,badge:['追加が必要','#e8473f']});}
+  let total=0,reuse=0;
+  (function mark(n){
+    let hit=ch.seeds.includes(n.id);
+    let inner=false;
+    (n.ctx||[]).forEach(c=>{if(ch.seeds.includes(c.id)){c.st='hit';inner=true;}});
+    (n.k||[]).forEach(c=>{if(mark(c))inner=true;});
+    if(n.ghost) inner=true;
+    if(n.t==='Sn'){total++;if(!hit)reuse++;}
+    n.st= n.ghost?undefined:(hit?'hit':(inner?'chk':'ok'));
+    if(hit&&ch.ev&&ch.ev[n.id]&&ch.ev[n.id][0]==='cr') n.badge=['要再判定','#e8473f'];
+    return hit||inner;
+  })(t);
+  return {tree:t,total,reuse};
+}
+const ROLES=[
+  {who:'haruto',face:'smile',label:'設計者',pts:['自分の設計が「どの主張を支えるためのものか」を説明できる','レビュー指摘が「どの枝の話か」はっきりし、手戻りが減る','変更時に、再確認の範囲を根拠をもって示せる']},
+  {who:'ken',face:'smile',label:'評価者',pts:['試験の目的（どの主張の根拠か）が明確になる','根拠が足りない枝が見え、試験計画を先回りできる','一つの試験を、複数の規格の根拠として使い回せる']},
+  {who:'kuroda',face:'normal',label:'承認者・マネージャー',pts:['判断に必要な論点（観点・仮定・未展開）が一枚で見える','判断の理由が記録として残り、後から説明できる','残課題を◇（未展開）として管理できる']},
+  {who:'lin',face:'smile',label:'サプライヤー',pts:['責任範囲と前提（仮定）を明確に伝えられる','ノウハウを開示せずに、主張のレベルで接続できる','部品・仕様の変更時にモジュール単位で差し替えられる']},
+  {who:'minami',face:'confident',label:'品証・法規・認証対応',pts:['規格・法規が求める論証（セーフティケース等）の骨格になる','安全・セキュリティ・AIの論証を一枚の地図に統合できる','審査や当局説明でも「まず観点から」説明できる']},
+  {who:'haruto',face:'surprised',label:'若手・新人',pts:['ベテランの観点を、雛型として学べる','製品全体の安全の考え方を俯瞰できる','他部署と同じ言葉（用語集）で話せる']}
+];
+
+/* =========================================================
+   応用編のストーリー
+   ========================================================= */
+const ADV_CHAPTERS=[
+ {id:'a1',menu:'第1話',no:'1',part:'応用編',title:'サプライヤとつながる論証',sub:'つなぎ目の「仮定」を見落とさない',
+  panels:[
+   {s:'full',bg:'tone',n:'量産開発がスタート。Tier1サプライヤから、レーダ担当のリンがやってきた。',b:[['lin','r','当社の前方レーダは、ISO 26262に従って<em>ASIL B</em>で開発済みです！'],['haruto','l','心強い！ じゃあG2「E/E故障」の枝は、これで決まりですね！']],c:[['haruto','smile','l'],['lin','confident','r']]},
+   {s:'half',bg:'warm',b:[['minami','c','待って。その主張は、<strong>どんな前提</strong>の上に成り立ってる？']],c:[['minami','think','c']]},
+   {s:'half',bg:'warm',b:[['lin','c','ええと……「車両側で電源電圧を監視して、異常時はレーダ出力を使わない」という前提です。仕様書の付録に……']],c:[['lin','troubled','c']]},
+   {s:'full',bg:'dark',b:[['haruto','c','付録……読んでない……']],c:[['haruto','shock','c']],sfx:['ギクッ','pos-tr','teal']},
+   {s:'full',bg:'',d:'supplier',cap:'▲ サプライヤの論証を「モジュール」として参照し、つなぎ目の仮定A1をOEMのゴールG10として引き受ける',b:[['minami','r','サプライヤの安全ケースは<em>モジュール</em>として参照する。そして、つなぎ目の<strong>仮定</strong>は、OEM側のゴールとして引き受けるの。']],c:[['minami','confident','r']]},
+   {s:'half',bg:'sun',b:[['lin','l','これなら、どこまでが当社で、どこからがOEMさんの責任か、ひと目でわかりますね！']],c:[['lin','smile','l']]},
+   {s:'half',bg:'sun',b:[['haruto','r','中身のノウハウは見せなくても、<em>主張と前提</em>だけでつながれるんだ！']],c:[['haruto','surprised','r']],sfx:['なるほど','pos-m','gold']}
+  ],
+  lesson:`<h4>OEMとサプライヤをつなぐ論証</h4>
+   <ul><li>ISO 26262では、OEMとサプライヤの役割分担を<b>開発インタフェース合意書（DIA）</b>で取り決めます。GSNは、その分担を「主張と前提のつながり」として見える化します。</li>
+   <li>特定の車両を想定せずに開発された部品（<b>SEooC</b>：Safety Element out of Context）では、サプライヤが置いた<b class="k">仮定</b>が車両側で成り立つことを、OEMが確認する必要があります。</li>
+   <li>GSN標準のモジュール拡張では、別の論証モジュールにあるゴールを<b>アウェイゴール</b>（下に帯がついたゴール）として参照できます。</li></ul>
+   <h4>メリット</h4>
+   <div class="tablewrap"><table><tr><th>メリット</th><th>どういうことか</th></tr>
+   <tr><td>責任分界が明確になる</td><td>どの主張をどちらが支えるかが、図の上で分かれる</td></tr>
+   <tr><td>前提の伝え漏れを防げる</td><td>仮定ノードが「付録の一文」ではなく、論証の一部として目に入る</td></tr>
+   <tr><td>ノウハウを守れる</td><td>サプライヤは中身を開示せず、主張と前提のレベルで接続できる</td></tr>
+   <tr><td>差し替えやすい</td><td>部品やサプライヤが変わっても、モジュール単位で入れ替えられる</td></tr></table></div>
+   <h4>実務のコツ</h4>
+   <ul><li>受け取った論証の<b class="k">仮定を一覧にし、一つずつOEM側のゴールかコンテキストとして受け止める</b>（放置しない）</li>
+   <li>モジュールの境界では<b>用語集もすり合わせる</b>（基礎編・第4話の「システム」問題は、サプライヤとの間でも起きます）</li></ul>`},
+ {id:'a2',menu:'第2話',no:'2',part:'応用編',title:'変更に強い論証 ― 影響分析と再利用',sub:'「全部やり直し」から「差分だけ確認」へ',
+  panels:[
+   {s:'full',bg:'warm',n:'半年後。',b:[['kuroda','r','新型SUVにも、このAEBを展開する。前方カメラも新型に変わる。……評価は全部やり直しかね？'],['haruto','l','前回の根拠、どこまで使えるんだろう……']],c:[['haruto','troubled','l'],['kuroda','think','r']]},
+   {s:'half',bg:'tone',b:[['minami','c','GSNがあれば、変更が<em>どの根拠に効くか</em>を、矢印をさかのぼってたどれるよ。']],c:[['minami','confident','c']]},
+   {s:'half',bg:'sun',b:[['haruto','c','根拠 → ゴール → 上のゴール……。逆向きに読むんですね！']],c:[['haruto','surprised','c']],sfx:['ピコン','pos-tr','gold']},
+   {s:'full',bg:'warm',b:[['ken','l','評価部としては、前の車種の<strong>雨天実車評価</strong>がまだ使えるのかが知りたいです。何を見れば判断できますか？'],['minami','r','根拠ごとに2つ見るの。その根拠が成り立つ前提の<em>適用条件</em>と、合格と言える<em>合否基準</em>。']],c:[['ken','think','l'],['minami','confident','r']]},
+   {s:'half',bg:'tone',b:[['minami','c','<strong>どちらかが変わったら再確認</strong>。どちらも変わっていなければ<strong>再利用</strong>できる。']],c:[['minami','normal','c']]},
+   {s:'half',bg:'sun',b:[['ken','c','雨天評価の適用条件は「旧型カメラ」……。カメラが変わるなら、再確認ですね！']],c:[['ken','surprised','c']],sfx:['ハッ','pos-tr','gold']}
+  ],
+  lab:'change',
+  panels2:[
+   {s:'full',bg:'flash',b:[['haruto','l','全部やり直しじゃない！ <strong>赤い所</strong>に集中すればいいんだ！'],['kuroda','r','<em>差分だけを、根拠をもってレビュー</em>できるわけか。それは助かる。']],c:[['haruto','smile','l'],['kuroda','smile','r']]},
+   {s:'full',bg:'warm',b:[['minami','c','車種をまたいで共通の部分はモジュールにして使い回す。<strong>プラットフォーム開発</strong>や<strong>ソフトウェア更新</strong>とも相性がいいの。']],c:[['minami','smile','c']]},
+   {s:'full',bg:'tone',b:[['ken','l','でも、影響をこんなにすぐたどれたのは、なぜなんですか？'],['minami','r','論証構造を<em>モデル</em>として持っていて、試験報告や解析結果を、ID と版で各ゴールに<strong>トレース</strong>しているから。根拠の版が変われば、どの主張に効くかがすぐにわかるの。']],c:[['ken','think','l'],['minami','confident','r']]},
+   {s:'half',bg:'sun',b:[['ken','c','評価部の試験報告も、モデルにつながった「部品」なんですね！']],c:[['ken','surprised','c']],sfx:['ナルホド','pos-tr','gold']},
+   {s:'half',bg:'sun',b:[['haruto','c','図は説明のための絵じゃなくて、<em>論証のモデル</em>なんだ！']],c:[['haruto','smile','c']]}
+  ],
+  lesson:`<h4>GSNを使った影響分析の手順</h4>
+   <ol><li><b>変更点</b>を書き出す（部品、ソフトウェア、ODD、目標値……）</li>
+   <li>各根拠の<b class="k">適用条件と合否基準</b>を変更点と照らし合わせ、どちらかが変わる根拠と、変わる前提（C・A）に印をつける</li>
+   <li>矢印を<b class="k">さかのぼり</b>、その根拠が支えるゴールを「要再確認」にする</li>
+   <li>印のつかなかった枝は<b>再利用</b>。その判断理由も記録しておく</li>
+   <li>前提が変わった場合は、<b>観点の網羅性</b>を見直す（新しい子ゴールが要らないか）</li></ol>
+   <h4>メリット</h4>
+   <ul><li>再評価の範囲を<b class="k">根拠をもって絞れる</b>。「念のため全部」をやめられる</li>
+   <li>派生車種、プラットフォーム展開、ソフトウェア更新のスピードが上がる</li>
+   <li>「なぜここは再評価しなかったのか」が記録に残り、監査や後からの説明に強くなる</li></ul>
+   <p style="font-size:13.5px">※ソフトウェア更新は国連規則UN R156（ソフトウェアアップデートとその管理システム）の対象でもあります。影響範囲を論証として示せることは、更新の管理にも役立ちます。</p>
+   <h4>論証構造をモデルとして持ち、根拠をトレースする</h4>
+   <p>影響分析や再利用ができるのは、<b class="k">論証構造そのものをモデルとして持ち、根拠（エビデンス）をトレースしている</b>からです。図を「説明のための絵」で終わらせないことがポイントです。</p>
+   <h4>根拠を「丸」で終わらせない：適用条件と合否基準</h4>
+   <p>根拠が「正しい」と言えるのは、<b>その根拠が成り立つ前提（適用条件）</b>と、<b>合格と言える基準（合否基準）</b>がそろっているときです。この2つを根拠ごとに明示しておくと、<b class="k">再利用できるかどうかを、理由つきで判断</b>できます。</p>
+   <div class="tablewrap"><table><tr><th>根拠ノード</th><th>トレース先</th><th>適用条件</th><th>合否基準</th><th>支えるゴール</th><th>カメラ変更時</th></tr>
+   <tr><td>Sn3 雨天実車評価</td><td>EVAL-0412 第2版</td><td>旧型カメラ／ソフトウェア v2.1／降雨 20mm/h まで</td><td>不要作動の頻度が目標値以下</td><td>G5</td><td><b>要再確認</b>（適用条件が変化）</td></tr>
+   <tr><td>Sn6 ユーザビリティ評価</td><td>EVAL-0107 第1版</td><td>現行の警報表示・警報音</td><td>誤使用につながる操作が見つからない</td><td>G4</td><td><b>再利用</b>（どちらも変化なし）</td></tr></table></div>
+   <h4>再利用できるかの判断</h4>
+   <div class="tablewrap"><table><tr><th>適用条件</th><th>合否基準</th><th>判断</th></tr>
+   <tr><td>変わらない</td><td>変わらない</td><td><b>再利用</b>できる（判断理由を記録）</td></tr>
+   <tr><td>変わる</td><td>—</td><td><b>再確認</b>：新しい条件で試験・解析をやり直すか、条件の違いが結果に影響しないことを示す</td></tr>
+   <tr><td>変わらない</td><td>変わる</td><td><b>再判定</b>：過去のデータを新しい基準で判定し直す。足りなければ追加の確認</td></tr></table></div>
+   <ul><li>根拠は<b>ID と版</b>でトレースし、<b>適用条件と合否基準もあわせて記録</b>する。変更点と照らし合わせるだけで、影響分析が進む</li>
+   <li>用語・前提（ODD など）は<b>モデルの一か所で定義</b>して参照する。二重定義にすると、変更の漏れが起きる</li>
+   <li>MBSE（モデルベースシステムズエンジニアリング）に取り組んでいる場合は、ゴールや前提を要求モデル・構造モデルの要素とつなぐと、設計変更から論証への影響もたどれるようになる。OMG（オブジェクト・マネジメント・グループ）のSACM（構造化保証ケースメタモデル）のように、論証そのものをモデルとして扱う標準もある</li></ul>
+   <p style="font-size:13px">※表の文書IDは架空の例です。</p>`},
+ {id:'a3',menu:'第3話',no:'3',part:'応用編',title:'出荷してからが本番 ― 運用とD-Case',sub:'論証を見張り続け、崩れたら直して、合意をとり直す',
+  panels:[
+   {s:'full',bg:'tone',n:'発売から3か月。市場から報告が入った。',b:[['ken','l','販売店経由で3件。いずれも<strong>トンネルの出口</strong>で、AEBが不要作動しかけたそうです。'],['kuroda','r','原因は？ ほかの車両も同じなのか？ 今日中に説明が要る！','shout']],c:[['ken','troubled','l'],['kuroda','angry','r']],sfx:['ザワッ','pos-m','teal']},
+   {s:'half',bg:'dark',b:[['haruto','c','（どこから調べれば……！）','think']],c:[['haruto','shock','c']]},
+   {s:'half',bg:'warm',b:[['minami','c','慌てないで。GSNの<em>前提</em>から見ていこう。']],c:[['minami','normal','c']]},
+   {s:'full',bg:'',d:'ops',cap:'▲ 市場データで仮定A2が崩れたことがわかった（Sn9の二重丸は、本講座での「運用中モニタ」の表し方）',b:[['haruto','l','逆光の根拠はシミュレーションだけ……。「トンネル出口の急な明るさの変化」は、<strong>仮定A2の想定外</strong>だったんだ！']],c:[['haruto','surprised','l']]},
+   {s:'full',bg:'warm',b:[['kuroda','r','つまり、まず疑うべきは「逆光」の枝。ほかの枝の根拠は生きている、ということだな。'],['haruto','l','はい。対策のソフトウェア更新と実車での逆光評価をG7の根拠に加えて、<em>更新した論証</em>で再合意をお願いします。']],c:[['haruto','confident','l'],['kuroda','normal','r']]},
+   {s:'full',bg:'flash',b:[['minami','c','これがD-Caseの大事な考え方。<strong>出荷して終わりじゃない</strong>。運用中のデータで論証を見張り続けて、崩れたら直して、合意をとり直すの。','shout']],c:[['minami','smile','c']]}
+  ],
+  lesson:`<h4>D-Caseの2つのサイクル</h4>
+   <p>D-Caseが生まれたDEOSプロジェクトでは、システムは使われ続ける間に変わっていく「開いたシステム」だと考えます。そのため、論証を一度作って終わりにせず、2つのサイクルで回し続けます。</p>
+   <ul><li><b>変化対応サイクル</b>：要求や環境の変化を受けて、関係者の合意をとり直し、論証とシステムを更新する</li>
+   <li><b>障害対応サイクル</b>：障害の兆しを監視して未然に防ぎ、起きたときは素早く対応して、原因と対策を説明する</li></ul>
+   <h4>運用中の監視と論証をつなぐ</h4>
+   <ul><li>自律走行製品の安全規格UL 4600は、<b>安全性能指標（SPI）</b>を使って、市場データでセーフティケースの妥当性を監視し続けることを求めています。事故などの<b>結果を見る指標</b>だけでなく、ヒヤリハットのような<b>兆しを見る指標</b>も重視しています。</li>
+   <li>2026年6月に国連WP.29で採択された自動運転システム（ADS）の規則も、<b>運用中の監視と報告</b>を求めています。</li></ul>
+   <h4>実務のコツ</h4>
+   <ul><li>仮定（A）と前提（C）の一つひとつに、<b class="k">「何のデータを見れば崩れたとわかるか」</b>を決めておく</li>
+   <li>市場で問題が起きたら、まず<b>前提と仮定</b>から疑う。影響範囲を枝で示すと、説明と判断が速くなる</li></ul>`},
+ {id:'a4',menu:'第4話',no:'4',part:'応用編',title:'規格・法規と「論証」',sub:'一枚の地図で、安全・セキュリティ・認可をつなぐ',
+  panels:[
+   {s:'full',bg:'sun',n:'ある朝。',b:[['kuroda','r','国連のWP.29で、自動運転システム（ADS）の国際的な規則が採択された。メーカーには<em>セーフティケース</em>が求められるそうだ。'],['haruto','l','セーフティケース……。それって、僕らが書いているGSNのことですか？']],c:[['haruto','think','l'],['kuroda','normal','r']]},
+   {s:'full',bg:'warm',b:[['minami','c','セーフティケースは「<strong>主張・論証・根拠</strong>」で安全を示すもの。GSNはそれを書くための代表的な記法だよ。規則がGSNを指定しているわけじゃないけど、相性は抜群なの。']],c:[['minami','normal','c']]},
+   {s:'full',bg:'',d:'regs',cap:'▲ 規格の守備範囲を「観点」にして、一枚の論証に統合する例（階層ごとに観点を変えている）',b:[['minami','r','自動車の安全・セキュリティの規格は、どれも<em>論証</em>を求めてる。だから、一枚の地図に統合できるの。']],c:[['minami','confident','r']]},
+   {s:'half',bg:'tone',b:[['ken','c','評価部の一つの試験が、どの規格のどの主張の根拠なのか、つながって見えますね。']],c:[['ken','surprised','c']]},
+   {s:'half',bg:'tone',b:[['haruto','c','規格ごとに別々の資料で、同じ説明をくり返さなくていいんだ！']],c:[['haruto','smile','c']]},
+   {s:'full',bg:'flash',b:[['kuroda','r','認証機関や当局にも、同じ地図で説明できるわけだな。'],['minami','l','はい。<em>まず観点で合意</em>は、社外の審査でも同じですよ。']],c:[['minami','smile','l'],['kuroda','confident','r']]}
+  ],
+  lesson:`<h4>規格・法規が求める「論証」</h4>
+   <div class="tablewrap"><table><tr><th>規格・法規</th><th>対象</th><th>論証に関わる要求（概要）</th></tr>
+   <tr><td><b>ISO 26262</b></td><td>機能安全（E/E故障）</td><td>安全ケース（safety case）を作業成果物として作成する</td></tr>
+   <tr><td><b>ISO 21448</b></td><td>SOTIF（性能限界・予見可能な誤使用）</td><td>残存リスクが受け入れられることを、根拠をもって示す</td></tr>
+   <tr><td><b>ISO/SAE 21434</b></td><td>サイバーセキュリティ</td><td>サイバーセキュリティケース（論証＋作業成果物）を作成する</td></tr>
+   <tr><td><b>ISO/PAS 8800</b>（2024年12月発行）</td><td>AIを使う安全関連システム</td><td>AIシステムの<b>保証論証</b>に1章をあてている。ISO 26262・ISO 21448と組み合わせて使う</td></tr>
+   <tr><td><b>UL 4600</b></td><td>自律走行製品</td><td>セーフティケースを中心にした規格。SPIで運用中も妥当性を監視する</td></tr>
+   <tr><td><b>UN GTR No.26／UN R185</b>（2026年6月 WP.29採択）</td><td>自動運転システム（レベル3〜5）</td><td>セーフティケース、安全管理システム（SMS）、運用中の監視・報告</td></tr>
+   <tr><td><b>EU 2022/1426</b></td><td>完全自動運転車のADS型式認可（EU）</td><td>メーカーの安全コンセプト文書と、その検証結果を審査する</td></tr></table></div>
+   <p style="font-size:13.5px">※いずれもGSNの使用を義務づけてはいません。適用範囲や要求の詳細は、必ず各原文で確認してください。</p>
+   <h4>統合するメリット</h4>
+   <ul><li><b class="k">一つの試験結果を、複数の主張の根拠として</b>使い回せる（重複作業が減る）</li>
+   <li>安全とセキュリティの<b>境界</b>（例：「不正な減速指令」は故障でもあり攻撃でもある）を、一枚の図で議論できる</li>
+   <li>社内レビュー、認証機関、当局のどこに対しても、<b>同じ地図・同じ観点</b>で説明できる</li></ul>`},
+ {id:'a5',menu:'第5話',no:'5',part:'応用編',title:'チームの共通言語へ',sub:'GSN／D-Caseを組織の力にする',
+  panels:[
+   {s:'full',bg:'tone',n:'1年後。社内勉強会。講師はハルト。',b:[['haruto','c','GSNとD-Caseを使い始めて、何が変わったか。立場ごとに聞いてみました！']],c:[['haruto','confident','c']]},
+   {s:'half',bg:'warm',b:[['ken','c','試験が「どの主張の根拠か」わかるから、目的のはっきりしない試験が減りました。']],c:[['ken','smile','c']]},
+   {s:'half',bg:'warm',b:[['lin','c','サプライヤとしては、前提の伝え漏れがなくなりました。']],c:[['lin','smile','c']]},
+   {s:'half',bg:'sun',b:[['kuroda','c','<em>判断の理由が残る</em>のがありがたい。数年後に「なぜ安全と判断したか」と問われても答えられる。']],c:[['kuroda','smile','c']]},
+   {s:'half',bg:'sun',b:[['minami','c','ベテランの頭の中にあった観点が、<strong>雛型</strong>として残る。技術の伝承にもなるの。']],c:[['minami','smile','c']]},
+   {s:'full',bg:'flash',b:[['haruto','c','GSNは書類づくりの道具じゃない。みんなで<strong>納得をつくる共通言語</strong>なんだ！','shout']],c:[['haruto','smile','c']],sfx:['ドン！','pos-tr','red']}
+  ],
+  lab:'roles',
+  panels2:[
+   {s:'full',bg:'tone',n:'――おわり。あなたの職場でも、まずはトップゴールを1つ書くところから。',b:[['minami','l','観点で分けて、'],['ken','c','言葉をそろえて、'],['haruto','r','雛型から始めよう！']],c:[['minami','smile','l'],['haruto','smile','r']]}
+  ],
+  lesson:`<h4>よくある落とし穴</h4>
+   <div class="tablewrap"><table><tr><th>落とし穴</th><th>何がまずいか</th><th>対策</th></tr>
+   <tr><td>出荷直前に<b>後付け</b>で書く</td><td>設計判断に使われず、書類づくりで終わる</td><td>構想段階でトップ2階層を書き、レビューで使う</td></tr>
+   <tr><td><b>根拠の羅列</b>だけ</td><td>なぜ十分なのかという論証がない</td><td>戦略ノードに観点を書き、網羅性の理由をJに書く</td></tr>
+   <tr><td>図が<b>巨大</b>になる</td><td>誰も全体を読めず、合意できない</td><td>関係者と目的を絞り、モジュールに分ける</td></tr>
+   <tr><td>仮定・前提の<b>放置</b></td><td>崩れても気づけない</td><td>仮定ごとに確認先と監視データを決める</td></tr>
+   <tr><td>一度作って<b>更新しない</b></td><td>現物と論証がずれていく</td><td>変更管理・市場監視の手順に組み込む</td></tr></table></div>
+   <h4>導入の5ステップ</h4>
+   <ol><li>1つの機能で、<b>トップゴールと上位2階層</b>だけ書いてみる</li>
+   <li>使っている言葉を書き出し、<b>用語集</b>をつくる</li>
+   <li>よく使う分解を<b>雛型ライブラリ</b>にまとめる</li>
+   <li>設計レビューで<b class="k">まず観点に合意する</b>運用を始める</li>
+   <li>サプライヤ連携、<b>変更管理、市場監視</b>へと広げる</li></ol>`}
+];
+const ADV_QUIZ=[
+ {q:'サプライヤから受け取った部品（SEooC）の論証に「車両側で電源電圧を監視する」という仮定があった。OEMとして最も適切な対応は？',o:['サプライヤの責任なので、特に対応しない','仮定をOEM側のゴールとして引き受け、実装を確かめる根拠をつなぐ','図を簡単にするため、仮定ノードを削除する','念のため、サプライヤの試験をすべてやり直す'],a:1,e:'つなぎ目の<b>仮定は、OEM側で成り立つことを確認する必要があります</b>。放置すると「前提の伝え漏れ」がそのまま安全上の抜けになります。'},
+ {q:'前方カメラを新型に変更する。GSNを使った影響分析として最も適切なのは？',o:['変更とは関係なく、すべての評価をやり直す','変更が効く根拠に印をつけ、矢印をさかのぼって再確認が必要なゴールを特定する','トップゴールの文言だけを書き換える','新しいGSNをゼロから作り直す'],a:1,e:'根拠 → ゴール → 上位ゴールと<b>逆向きにたどる</b>ことで、再確認の範囲を根拠をもって絞り、ほかの枝は再利用できます。'},
+ {q:'D-Caseの考え方で、出荷後に大切にすることは？',o:['出荷したら論証は保管だけしておく','運用中のデータで前提や仮定を見張り、崩れたら論証を更新して合意をとり直す','市場の不具合は品質部門だけで対応し、論証とは切り離す','不具合が出たらトップゴールを取り下げる'],a:1,e:'D-Caseは<b>変化対応・障害対応のサイクル</b>で論証を回し続けます。仮定ごとに「何のデータを見れば崩れたとわかるか」を決めておくのがコツです。'},
+ {q:'規格・法規とGSNの関係として、正しいのはどれ？',o:['すべての自動車規格がGSNの使用を義務づけている','規格・法規は論証（セーフティケース等）を求めており、GSNはそれを書く代表的な記法の一つ','GSNはISO 26262専用の記法である','法規ではセーフティケースは求められていない'],a:1,e:'ISO 26262の安全ケース、ISO/SAE 21434のサイバーセキュリティケース、2026年採択の国連ADS規則のセーフティケースなど、<b>論証は広く求められています</b>。ただしGSNの使用は義務ではありません。'},
+ {q:'GSN導入でよくある「落とし穴」はどれ？',o:['まず1つの機能の上位2階層から書いてみる','出荷直前に、資料をそろえるためだけに後付けで書く','用語集をつくって参照する','設計レビューで観点に合意してから中身を確認する'],a:1,e:'後付けのGSNは設計判断に使われず、<b>書類づくりで終わって</b>しまいます。構想段階から書き、レビューで使うのが効果的です。'}
+];
+
+/* =========================================================
+   機能安全編（ISO 26262）
+   ========================================================= */
+Object.assign(TREES,{
+  fsSg:{t:'G',id:'G1',x:'AEBシステムの故障による不合理なリスクがない',ctx:[{t:'C',id:'C1',x:'アイテム定義 AEB-ID'},{t:'C',id:'C2',x:'HARA結果（講座用の仮の評価）'}],k:[
+    {t:'S',id:'S1',x:'安全目標ごとに議論する（観点：安全目標）',hl:1,ctx:[{t:'J',id:'J1',x:'HARAで危険事象を網羅的に評価した'}],k:[
+      {t:'G',id:'SG1',x:'意図しない急制動を防止する',badge:['ASIL C（仮）','#2f4a7a']},
+      {t:'G',id:'SG2',x:'必要時に制動指令が失われることを防止する',badge:['ASIL B（仮）','#2f4a7a']}
+    ]}]},
+  fsReq:{t:'G',id:'SG1',x:'意図しない急制動を防止する',ctx:[{t:'C',id:'C3',x:'安全状態：AEBを無効化しドライバへ通知'},{t:'C',id:'C4',x:'FTTI：故障発生から安全状態までの許容時間'}],k:[
+    {t:'S',id:'S2',x:'故障の検出と対処の仕組みごとに議論する（観点：安全メカニズム）',hl:1,k:[
+      {t:'G',id:'G2',x:'前方センサの故障を検出し、FTTI内に安全状態へ移行する',k:[{t:'Sn',id:'Sn1',x:'故障注入試験'}]},
+      {t:'G',id:'G3',x:'AEB ECU内部の故障を検出し、FTTI内に安全状態へ移行する',k:[{t:'Sn',id:'Sn2',x:'FMEDA'}]},
+      {t:'G',id:'G4',x:'通信の故障（欠落・化け・遅延）を検出し、FTTI内に安全状態へ移行する',u:1}
+    ]}]},
+  fsHw:{t:'G',id:'SG1',x:'意図しない急制動を防止する',k:[{t:'S',id:'S3',x:'故障の種類ごとに議論する（観点：故障の性質）',hl:1,ctx:[{t:'J',id:'J2',x:'ISO 26262はランダムHW故障と系統的故障を区別して扱う'}],k:[
+      {t:'G',id:'G5',x:'ランダムハードウェア故障による違反の確率は目標値未満である',k:[{t:'Sn',id:'Sn3',x:'SPFM・LFM評価'},{t:'Sn',id:'Sn4',x:'PMHF計算'}]},
+      {t:'G',id:'G6',x:'系統的故障は開発プロセスで十分に排除されている',k:[{t:'Sn',id:'Sn5',x:'SW検証報告'}]},
+      {t:'G',id:'G7',x:'従属故障の影響は十分に低い',k:[{t:'Sn',id:'Sn6',x:'従属故障解析'}]}
+    ]}]},
+  fsCase:{t:'G',id:'G0',x:'AEBシステムは機能安全を達成している',k:[{t:'S',id:'S4',x:'プロダクト・プロセス・確認の3面で議論する',hl:1,k:[
+      {t:'G',id:'Ga',x:'プロダクト：すべての安全目標が満たされている',badge:['第1〜4話','#2f4a7a'],u:1},
+      {t:'G',id:'Gb',x:'プロセス：ISO 26262の要求に従って開発された',k:[{t:'Sn',id:'Sn7',x:'機能安全監査報告'}]},
+      {t:'G',id:'Gc',x:'確認：作業成果物と達成度が独立に確認された',k:[{t:'Sn',id:'Sn8',x:'確認レビュー記録'},{t:'Sn',id:'Sn9',x:'機能安全アセスメント報告'}]}
+    ]}]}
+});
+const FUSA_CHAPTERS=[
+ {id:'f1',menu:'第1話',no:'1',part:'機能安全編',title:'故障したら、どうなる？ ― HARAと安全目標',sub:'危険の大きさを見積もり、ASILを決める',
+  panels:[
+   {s:'full',bg:'tone',n:'新しいAEBの開発。機能安全の作業が始まった。',b:[['kuroda','r','ハルト君、今回のAEBは機能安全の対象だ。まずHARAから頼む。'],['haruto','l','HARA……ハザード分析とリスクアセスメント、でしたよね。']],c:[['haruto','think','l'],['kuroda','normal','r']]},
+   {s:'half',bg:'warm',b:[['minami','c','機能安全が扱うのは「<em>故障したら、どうなるか</em>」。E/Eシステムの故障が引き起こす危険を考えるの。']],c:[['minami','normal','c']]},
+   {s:'half',bg:'sun',b:[['haruto','c','たとえば、故障して<strong>意図しない急制動</strong>が起きたら、後ろの車に追突されるかも……']],c:[['haruto','troubled','c']]},
+   {s:'full',bg:'warm',b:[['minami','r','その危険事象を<strong>S（重大度）</strong>・<strong>E（遭遇する頻度）</strong>・<strong>C（ドライバが回避できるか）</strong>の3つで評価すると、<em>ASIL</em>が決まる。'],['haruto','l','ASILはAからDまで。Dがいちばん厳しいんですよね。']],c:[['haruto','normal','l'],['minami','confident','r']]},
+   {s:'full',bg:'',d:'fsSg',cap:'▲ HARAの結果から安全目標を立て、GSNのトップに置く（ASILは講座用の仮の値）',b:[['minami','r','そして危険事象ごとに<em>安全目標</em>を立てる。GSNなら、観点「安全目標」でトップゴールを分解できるね。']],c:[['minami','smile','r']]}
+  ],
+  lab:'hara',
+  lesson:`<h4>HARAの流れ</h4>
+   <ol><li><b>アイテム定義</b>：対象システムの機能・境界・前提を決める（GSNではコンテキストに置く）</li>
+   <li><b>危険事象の特定</b>：故障による誤った振る舞い（機能不全）と運転状況を組み合わせる</li>
+   <li><b>S・E・Cの評価</b>：重大度S0〜S3、遭遇頻度E0〜E4、制御可能性C0〜C3</li>
+   <li><b class="k">ASILの決定</b>：ASIL A〜D、またはQM（品質管理の範囲で十分）</li>
+   <li><b>安全目標</b>：危険事象を防ぐ・緩和する、最上位の安全要求。ASILを引き継ぐ</li></ol>
+   <h4>GSNで書くときのコツ</h4>
+   <ul><li>トップ直下の観点は<b class="k">「安全目標ごと」</b>。網羅性の根拠（J）はHARAの結果</li>
+   <li>S・E・Cの判断理由は議論になりやすい。<b>正当化（J）やコンテキスト（C）に残す</b>と、レビューで「どこに異論があるか」を指させる</li></ul>
+   <p style="font-size:13.5px">※本講座の安全目標とASILは学習用の仮の例です。実際の評価は、社内の手順と専門家のレビューにもとづいて行ってください。</p>`},
+ {id:'f2',menu:'第2話',no:'2',part:'機能安全編',title:'安全目標から要求へ ― 詳細化とFTTI',sub:'「何を守るか」を「どう守るか」に落とす',
+  panels:[
+   {s:'full',bg:'warm',b:[['haruto','l','安全目標「意図しない急制動を防止する」……。で、設計では何をすればいいんだろう？'],['minami','r','安全目標を、<em>機能安全要求</em>、<em>技術安全要求</em>、<em>ハードウェア・ソフトウェアの要求</em>へと、段階的に詳しくしていくの。']],c:[['haruto','think','l'],['minami','normal','r']]},
+   {s:'half',bg:'tone',b:[['minami','c','カギは「故障を<strong>検出</strong>して、<strong>安全状態</strong>へ移す」こと。それを<strong>FTTI</strong>以内にやる。']],c:[['minami','confident','c']]},
+   {s:'half',bg:'sun',b:[['haruto','c','FTTI……故障が起きてから危険事象になるまでの、許される時間ですね！']],c:[['haruto','surprised','c']],sfx:['ハッ','pos-tr','gold']},
+   {s:'full',bg:'',d:'fsReq',cap:'▲ 観点「安全メカニズム」で分解。安全状態とFTTIをコンテキストで定義し、すべての子ゴールが同じ言葉を使う',b:[['minami','r','安全状態とFTTIは<strong>コンテキストで一度だけ定義</strong>して、子ゴールはそれを参照する。基礎編の「言葉をそろえる」と同じだね。']],c:[['minami','smile','r']]},
+   {s:'full',bg:'flash',b:[['haruto','l','通信の故障の枝はまだ◇（未展開）……。どこが手薄か、ひと目でわかる！'],['kuroda','r','要求のつながりが見えれば、<em>トレーサビリティ</em>の確認も楽になるな。']],c:[['haruto','smile','l'],['kuroda','normal','r']]}
+  ],
+  lesson:`<h4>要求の詳細化の階層</h4>
+   <div class="tablewrap"><table><tr><th>階層</th><th>何を決めるか</th><th>例</th></tr>
+   <tr><td><b>安全目標</b></td><td>防ぐべき危険事象</td><td>意図しない急制動を防止する</td></tr>
+   <tr><td><b>機能安全要求</b>（機能安全コンセプト）</td><td>どんな機能で守るか</td><td>制動指令の妥当性を確認し、異常時はAEBを無効化する</td></tr>
+   <tr><td><b>技術安全要求</b>（技術安全コンセプト）</td><td>どの要素で、どう実現するか</td><td>AEB ECUは物標情報の整合性を周期ごとに確認する</td></tr>
+   <tr><td><b>HW／SW安全要求</b></td><td>部品・コードの要求</td><td>監視マイコンによるウォッチドッグ</td></tr></table></div>
+   <h4>押さえたい用語</h4>
+   <ul><li><b>安全状態</b>：不合理なリスクがない動作モード（例：AEBを無効化してドライバへ通知）</li>
+   <li><b>FTTI</b>（Fault Tolerant Time Interval）：故障が起きてから、安全機構が働かないと危険事象になりうるまでの最小時間</li>
+   <li><b>安全メカニズム</b>：故障を検出・制御して、安全状態へ移すための仕組み</li></ul>
+   <h4>GSNで書くときのコツ</h4>
+   <ul><li>中間の観点には<b class="k">「安全メカニズムごと」</b>や<b class="k">「要求の階層ごと」</b>がよく使われる</li>
+   <li>安全状態・FTTIなど<b>繰り返し出てくる言葉は、一か所で定義して参照</b>する（二重定義にしない）</li></ul>`},
+ {id:'f3',menu:'第3話',no:'3',part:'機能安全編',title:'ASILを分ける ― 分解と独立性',sub:'冗長にしたら、「独立」まで論じる',
+  panels:[
+   {s:'full',bg:'warm',n:'AEB ECUの設計会議。',b:[['lin','r','ASIL Dの要求をそのまま1つのセンサで満たすのは、正直きついです……'],['haruto','l','じゃあカメラとレーダの2系統にして、<em>ASILを分解</em>すれば……！']],c:[['haruto','smile','l'],['lin','troubled','r']]},
+   {s:'half',bg:'tone',b:[['minami','c','いい案。でも分解には<strong>条件</strong>があるよ。2つの要素が<strong>独立</strong>していること。']],c:[['minami','think','c']]},
+   {s:'half',bg:'dark',b:[['haruto','c','同じ電源から給電してたら……両方いっぺんに止まる！']],c:[['haruto','shock','c']],sfx:['ギクッ','pos-tr','teal']},
+   {s:'full',bg:'flash',b:[['minami','c','だからGSNでは、分解した各要素のゴールに加えて、<em>「要素間に従属故障がない」</em>というゴールを必ず立てるの。基礎編の「インタフェースを忘れない」と同じ発想だね。','shout']],c:[['minami','smile','c']]}
+  ],
+  lab:'decomp',
+  lesson:`<h4>ASIL分解とは</h4>
+   <ul><li>ある安全要求を、<b>十分に独立した冗長な要素</b>に分けて割り当て、各要素のASILを下げる考え方です（ISO 26262-9）。</li>
+   <li>表記は<b>「ASIL B(D)」</b>のように、元のASILを括弧で残します。</li>
+   <li>代表的な分解：<b>D → C(D)+A(D)／B(D)+B(D)／D(D)+QM(D)</b>、<b>C → B(C)+A(C)／C(C)+QM(C)</b>、<b>B → A(B)+A(B)／B(B)+QM(B)</b>、<b>A → A(A)+QM(A)</b></li></ul>
+   <h4>落とし穴</h4>
+   <ul><li><b class="k">独立性の論証が抜ける</b>：共通の電源・クロック・ソフトウェア・設計者などによる従属故障を、従属故障解析（DFA）で確認する</li>
+   <li>分解しても、<b>ハードウェアメトリクスやランダムハードウェア故障の評価は元のASILのまま</b>（第4話）</li></ul>
+   <h4>GSNの雛型</h4>
+   <p>「要素1は〇(D)を満たす」「要素2は〇(D)を満たす」「要素間に従属故障がない」の<b>3本セット</b>を雛型として持っておくと、独立性の抜けを防げます。</p>`},
+ {id:'f4',menu:'第4話',no:'4',part:'機能安全編',title:'ランダム故障と系統的故障',sub:'数字で示すものと、プロセスで示すもの',
+  panels:[
+   {s:'full',bg:'warm',b:[['ken','l','評価部からの質問です。「故障しない」って、どうやって示すんですか？ 試験を何万時間もやるんですか？'],['minami','r','いい質問。故障には<em>2種類</em>あって、示し方が違うの。']],c:[['ken','think','l'],['minami','normal','r']]},
+   {s:'half',bg:'tone',b:[['minami','c','<strong>ランダムハードウェア故障</strong>は、部品が確率的に壊れるもの。だから<em>数字</em>（メトリクス）で示す。']],c:[['minami','confident','c']]},
+   {s:'half',bg:'tone',b:[['minami','c','<strong>系統的故障</strong>は、設計や仕様の誤り。確率では表せないから、<em>開発プロセス</em>と検証で作り込みを防ぐ。']],c:[['minami','normal','c']]},
+   {s:'full',bg:'',d:'fsHw',cap:'▲ 観点「故障の性質」で分解。ランダム故障は数値の根拠、系統的故障はプロセスの根拠、従属故障は解析の根拠でつなぐ',b:[['haruto','l','<strong>観点を「故障の性質」</strong>にすると、どの根拠が何を示しているか、迷わないですね！']],c:[['haruto','smile','l']]},
+   {s:'full',bg:'sun',b:[['ken','l','なるほど。試験は系統的故障を見つけるため、数字はFMEDAで……と役割が分かれてるんですね。'],['kuroda','r','その区別を説明できるだけで、レビューの議論がずいぶん整理されるな。']],c:[['ken','surprised','l'],['kuroda','smile','r']]}
+  ],
+  lesson:`<h4>ハードウェアアーキテクチャメトリクス（ISO 26262-5）</h4>
+   <div class="tablewrap"><table><tr><th>指標</th><th>意味</th><th>ASIL B</th><th>ASIL C</th><th>ASIL D</th></tr>
+   <tr><td><b>SPFM</b>（シングルポイント故障メトリクス）</td><td>単一の故障で安全目標違反に至る故障が、どれだけ安全メカニズムで覆われているか</td><td>≥ 90%</td><td>≥ 97%</td><td>≥ 99%</td></tr>
+   <tr><td><b>LFM</b>（潜在故障メトリクス）</td><td>気づかれずに残る故障（潜在故障）が、どれだけ検出されるか</td><td>≥ 60%</td><td>≥ 80%</td><td>≥ 90%</td></tr>
+   <tr><td><b>PMHF</b></td><td>ランダムHW故障で安全目標に違反する確率（1時間あたり）</td><td>&lt; 10<sup>-7</sup>/h</td><td>&lt; 10<sup>-7</sup>/h</td><td>&lt; 10<sup>-8</sup>/h</td></tr></table></div>
+   <p style="font-size:13.5px">※目標値の扱い（出典の選び方、PMHFに代わる評価方法など）の詳細は、規格の原文で確認してください。</p>
+   <h4>系統的故障への対処</h4>
+   <ul><li>要求のレビュー、設計原則、コーディング規約、単体〜統合の検証など、<b>ASILに応じた手法</b>を開発プロセスに組み込む</li>
+   <li>GSNでは「プロセスに従った」ことを示す根拠（検証報告、レビュー記録、監査結果）をつなぐ</li></ul>
+   <h4>GSNで書くときのコツ</h4>
+   <p><b class="k">「故障の性質」</b>を観点にすると、<b>数値で示す枝</b>（ランダム）、<b>プロセスで示す枝</b>（系統的）、<b>解析で示す枝</b>（従属故障）に分かれ、根拠の種類と役割がはっきりします。</p>`},
+ {id:'f5',menu:'第5話',no:'5',part:'機能安全編',title:'確認方策と安全ケース',sub:'「作った」と「確かめた」を一枚にまとめる',
+  panels:[
+   {s:'full',bg:'tone',n:'量産判断の前。',b:[['kuroda','r','機能安全アセスメントの準備はできているかね？ アセッサーはミナミ君にお願いした。設計チームから独立しているからな。'],['haruto','l','はい！ 安全ケースをGSNでまとめてあります。']],c:[['haruto','confident','l'],['kuroda','normal','r']]},
+   {s:'half',bg:'warm',b:[['minami','c','アセッサーとして聞くね。<em>プロダクト</em>が安全なだけじゃなく、<em>プロセス</em>どおりに作られ、<em>独立に確認</em>された証拠はある？']],c:[['minami','think','c']]},
+   {s:'half',bg:'sun',b:[['haruto','c','3つの面で分けて書いてあります！']],c:[['haruto','smile','c']],sfx:['ドン！','pos-tr','red']},
+   {s:'full',bg:'',d:'fsCase',cap:'▲ 安全ケースのトップ構造の例：プロダクト・プロセス・確認の3面で議論する'},
+   {s:'full',bg:'flash',b:[['minami','r','主張・論証・根拠がつながってる。<strong>どこまで確かめたか</strong>が説明できる安全ケースだね。'],['kuroda','l','これなら量産判断の場でも、同じ地図で議論できる。']],c:[['kuroda','smile','l'],['minami','smile','r']]},
+   {s:'full',bg:'tone',n:'――機能安全編 おわり。',b:[['haruto','c','見積もって、細かくして、分けて、示す。機能安全も、GSNなら一本の筋でつながるんだ！']],c:[['haruto','confident','c']]}
+  ],
+  lesson:`<h4>確認方策（ISO 26262-2）</h4>
+   <div class="tablewrap"><table><tr><th>確認方策</th><th>何を確かめるか</th></tr>
+   <tr><td><b>確認レビュー</b></td><td>作業成果物（HARA、安全コンセプトなど）が規格の要求を満たしているか</td></tr>
+   <tr><td><b>機能安全監査</b></td><td>機能安全に必要なプロセスが、計画どおりに実施されたか</td></tr>
+   <tr><td><b>機能安全アセスメント</b></td><td>アイテムが達成した機能安全を評価する（安全ケースも対象）</td></tr></table></div>
+   <p>いずれも、ASILに応じて<b>作成者から独立した人・組織</b>が行います。</p>
+   <h4>安全ケース</h4>
+   <ul><li>ISO 26262は、作業成果物から集めた根拠にもとづいて、機能安全の達成を論じる<b>安全ケース</b>の作成を求めています。</li>
+   <li>根拠を並べるだけでなく、<b class="k">なぜそれで十分かという論証</b>まで示すことが大切です。GSNはその論証を見える化する代表的な記法です。</li></ul>
+   <h4>規格の動向</h4>
+   <p style="font-size:14px">本講座は現行の第2版（ISO 26262:2018）にもとづいています。第3版の準備が進んでおり、2026年10月には一部のパートのDIS（国際規格案）投票が始まっています。改訂の内容は、発行後に原文で確認してください。</p>`}
+];
+const FUSA_QUIZ=[
+ {q:'ISO 26262のHARAで、ASILを決めるために評価する3つの要素はどれ？',o:['コスト・納期・品質','重大度（S）・遭遇頻度（E）・制御可能性（C）','故障率・診断率・修理時間','性能・信頼性・保守性'],a:1,e:'危険事象ごとに<b>S（重大度）・E（遭遇頻度）・C（制御可能性）</b>を評価し、ASIL A〜DまたはQMを決めます。'},
+ {q:'安全目標から始まる要求の詳細化の順序として正しいのは？',o:['技術安全要求 → 機能安全要求 → 安全目標','安全目標 → 機能安全要求 → 技術安全要求 → HW/SW安全要求','HW/SW要求 → 安全目標 → 機能安全要求','安全目標 → HW/SW要求 → 技術安全要求'],a:1,e:'<b>何を守るか（安全目標）</b>から、<b>どの機能で</b>（機能安全要求）、<b>どの要素で</b>（技術安全要求）、<b>部品・コードで</b>（HW/SW）と詳しくしていきます。'},
+ {q:'ASIL DをB(D)+B(D)に分解した。GSNで必ず追加すべきゴールはどれ？',o:['各要素のコストが妥当である','要素間に従属故障がない（独立性）','要素の数が2つである','ASIL Dの要求を削除した'],a:1,e:'ASIL分解は<b>要素が十分に独立していること</b>が前提です。共通の電源などによる従属故障がないことを、DFAなどの根拠で示します。'},
+ {q:'ランダムハードウェア故障と系統的故障の示し方の違いとして、正しいのは？',o:['どちらも試験時間の長さだけで示す','ランダム故障はメトリクス（SPFM・LFM・PMHFなど）で、系統的故障は開発プロセスと検証で示す','ランダム故障はプロセスで、系統的故障は確率で示す','系統的故障は機能安全の対象外である'],a:1,e:'ランダムHW故障は確率的に起きるので<b>数値</b>で、系統的故障は設計・仕様の誤りなので<b>プロセスと検証</b>で作り込みを防ぎます。'},
+ {q:'機能安全アセスメントについて、正しいのはどれ？',o:['設計者本人が行えばよい','アイテムが達成した機能安全を、作成者から独立した人・組織が評価する','コードの行数を数える活動である','量産後にだけ行う'],a:1,e:'確認方策（確認レビュー・機能安全監査・機能安全アセスメント）は、ASILに応じて<b>独立した人・組織</b>が行います。'}
+];
+
+/* =========================================================
+   SOTIF編（ISO 21448）
+   ========================================================= */
+Object.assign(TREES,{
+  soBefore:{t:'G',id:'G5',x:'雨天で物標を正しく検知できる',warn:'100%と言える？',k:[{t:'Sn',id:'Sn3',x:'雨天実車評価'}]},
+  soTc:{t:'G',id:'G1',x:'不要作動による残存リスクは受け入れ基準を満たす',ctx:[{t:'C',id:'C1',x:'受け入れ基準 AC-1（第3話）'}],k:[
+    {t:'S',id:'S1',x:'トリガー条件ごとに議論する（観点：トリガー条件）',hl:1,ctx:[{t:'C',id:'C2',x:'トリガー条件リスト TC-AEB'},{t:'J',id:'J1',x:'知覚・判断・作動と予見可能な誤使用を体系的に分析'}],k:[
+      {t:'G',id:'G2',x:'TC1：急な輝度変化（トンネル出口）に対するシステムの応答は受け入れ可能である'},
+      {t:'G',id:'G3',x:'TC2：路上の金属物によるレーダ反射に対するシステムの応答は受け入れ可能である'},
+      {t:'G',id:'G4',x:'TC3：予見可能な誤使用（意図的な接近）に対するシステムの応答は受け入れ可能である'}
+    ]}]},
+  soVt:{t:'G',id:'G1',x:'不要作動による残存リスクは受け入れ基準を満たす',ctx:[{t:'C',id:'C1',x:'受け入れ基準 AC-1'}],k:[
+    {t:'S',id:'S2',x:'受け入れ基準から導いた妥当性確認目標で議論する',hl:1,ctx:[{t:'J',id:'J2',x:'目標値は受け入れ基準から統計的に導いた'}],k:[
+      {t:'G',id:'G5',x:'妥当性確認目標（走行距離と信頼度）を達成した',k:[{t:'Sn',id:'Sn1',x:'公道走行データ'}]},
+      {t:'G',id:'G6',x:'走行データはODDを代表している',k:[{t:'Sn',id:'Sn2',x:'走行条件の分布分析'}]},
+      {t:'G',id:'G7',x:'シミュレーションの信頼性は十分である',u:1}
+    ]}]},
+  soKnown:{t:'G',id:'G2',x:'TC1：急な輝度変化に対するシステムの応答は受け入れ可能である',k:[{t:'S',id:'S3',x:'機能改善と検証で議論する（観点：対策と確認）',hl:1,k:[
+      {t:'G',id:'G8',x:'対策：カメラとレーダの融合で、単独センサの誤検知による作動を抑制する',k:[{t:'Sn',id:'Sn4',x:'設計レビュー記録'}]},
+      {t:'G',id:'G9',x:'検証：TC1を含むシナリオで、対策が意図どおり働く',k:[{t:'Sn',id:'Sn5',x:'テストコース評価'},{t:'Sn',id:'Sn6',x:'シミュレーション'}]},
+      {t:'G',id:'G10',x:'残存リスク：TC1起因の不要作動の頻度は目標値以下である',k:[{t:'Sn',id:'Sn7',x:'公道走行データ'}]}
+    ]}]},
+  soUnknown:{t:'G',id:'G11',x:'未知の危険シナリオによる残存リスクは受け入れ基準を満たす',k:[{t:'S',id:'S4',x:'未知のシナリオを探す方法ごとに議論する（観点：探索方法）',hl:1,k:[
+      {t:'G',id:'G12',x:'長距離の公道走行で、新たなトリガー条件が見つからない',k:[{t:'Sn',id:'Sn8',x:'公道走行データ'}]},
+      {t:'G',id:'G13',x:'条件を広く変えたシミュレーションで、危険な振る舞いが見つからない',k:[{t:'Sn',id:'Sn9',x:'ランダム化シミュレーション'}]},
+      {t:'G',id:'G14',x:'市場で新たなトリガー条件を発見し、対処する仕組みがある',k:[{t:'Sn',id:'Sn10',x:'モニタ：市場データ',mon:1,hl:1}]}
+    ]}]}
+});
+const SOTIF_CHAPTERS=[
+ {id:'s1',menu:'第1話',no:'1',part:'SOTIF編',title:'壊れていないのに、危ない',sub:'機能安全の外側にある「意図した機能」の安全',
+  panels:[
+   {s:'full',bg:'tone',n:'市場でのトンネル出口の不要作動（応用編・第3話）。その調査結果が出た。',b:[['ken','l','解析の結果、カメラにもECUにも<strong>故障はありませんでした</strong>。'],['haruto','r','故障していないのに、危ない動きをした……？']],c:[['ken','troubled','l'],['haruto','shock','r']]},
+   {s:'full',bg:'warm',b:[['minami','c','それがSOTIF（Safety Of The Intended Functionality）、<em>意図した機能の安全性</em>の領域。設計どおりに動いていても、<strong>仕様や性能が足りない</strong>ことで危険になる場合を扱うの。']],c:[['minami','normal','c']]},
+   {s:'half',bg:'tone',b:[['minami','c','機能安全は「故障したら？」。SOTIFは「<em>故障していなくても、足りない所は？</em>」']],c:[['minami','confident','c']]},
+   {s:'half',bg:'sun',b:[['haruto','c','センサの性能の限界とか、想定していない状況とか……AEBにはたくさんありそうだ。']],c:[['haruto','think','c']]},
+   {s:'full',bg:'flash',b:[['minami','c','SOTIFでは、シナリオを<strong>「既知か未知か」×「安全か危険か」の4つの領域</strong>で考える。目標は、危険な領域（2と3）を、受け入れられる大きさまで小さくすることだよ。','shout']],c:[['minami','smile','c']]}
+  ],
+  lab:'areas',
+  lesson:`<h4>機能安全とSOTIFの違い</h4>
+   <div class="tablewrap"><table><tr><th></th><th>機能安全（ISO 26262）</th><th>SOTIF（ISO 21448）</th></tr>
+   <tr><td><b>原因</b></td><td>E/Eシステムの故障（ランダム・系統的）</td><td>故障がなくても起きる<b>機能の不十分さ</b>（仕様の不足・性能の不足）と、予見可能な誤使用</td></tr>
+   <tr><td><b>例</b></td><td>ECUの故障で誤った制動指令が出る</td><td>トンネル出口の急な明るさの変化で、カメラが物標を誤って検知する</td></tr>
+   <tr><td><b>示し方</b></td><td>安全メカニズム、メトリクス、プロセス</td><td>トリガー条件の分析、機能改善、既知／未知シナリオの評価</td></tr></table></div>
+   <h4>4つの領域</h4>
+   <ul><li><b>領域1</b>：既知で安全　<b>領域2</b>：既知で危険　<b>領域3</b>：未知で危険　<b>領域4</b>：未知で安全</li>
+   <li>活動の目的は、<b class="k">領域2を評価・改善して減らし、領域3を探索して既知に変え、さらに減らす</b>ことです。</li></ul>
+   <p style="font-size:13.5px">※本編は、ISO 21448:2022の枠組みにもとづく学習用のたたき台です。社内の考え方に合わせて調整してください。</p>`},
+ {id:'s2',menu:'第2話',no:'2',part:'SOTIF編',title:'トリガー条件という観点',sub:'「何が足りないか」と「何がきっかけか」で分ける',
+  panels:[
+   {s:'full',bg:'warm',b:[['haruto','l','基礎編で僕は「<strong>雨天で物標を正しく検知できる</strong>」ってゴールを書きました。あれ、SOTIFだとまずいですか？'],['minami','r','入門としてはわかりやすい例だった。でもSOTIFの目で見ると、気になる所があるの。']],c:[['haruto','think','l'],['minami','normal','r']]},
+   {s:'full',bg:'',d:'soBefore',cap:'▲ 基礎編のゴール。どんな雨でも「正しく」検知できると言い切れるだろうか',b:[['minami','r','性能には限界がある。<strong>どんな雨でも100%</strong>とは言えないよね。SOTIFでは、一定の<em>残存リスク</em>が残ることを前提にして、それが<em>受け入れられるか</em>を論じるの。']],c:[['minami','think','r']]},
+   {s:'half',bg:'tone',b:[['minami','c','カギは<em>トリガー条件</em>。機能の不十分さを引き起こして、危険な振る舞いにつながる状況のこと。']],c:[['minami','confident','c']]},
+   {s:'half',bg:'sun',b:[['haruto','c','トンネル出口の急な明るさの変化は、まさにトリガー条件だ！']],c:[['haruto','surprised','c']],sfx:['ハッ','pos-tr','gold']},
+   {s:'full',bg:'',d:'soTc',cap:'▲ 観点「トリガー条件」で分解。誤使用もトリガー条件の一つとして扱う',b:[['minami','r','観点を<strong>トリガー条件</strong>にすると、子ゴールは「その条件でのシステムの応答は受け入れ可能か」になる。予見可能な<strong>誤使用</strong>も、トリガー条件の一つとして同じ並びに入るよ。']],c:[['minami','smile','r']]},
+   {s:'full',bg:'flash',b:[['haruto','l','ODDの「雨天」は、トリガー条件を探すための<em>材料</em>なんですね。分解の観点そのものじゃなくて。'],['minami','r','その通り！ 基礎編の例は、こう読み替えてね。']],c:[['haruto','smile','l'],['minami','smile','r']]}
+  ],
+  lesson:`<h4>機能の不十分さとトリガー条件</h4>
+   <ul><li><b>機能の不十分さ</b>：<b>仕様の不足</b>（想定していない状況がある）と、<b>性能の不足</b>（センサの検知限界、アルゴリズムの誤り率など）</li>
+   <li><b class="k">トリガー条件</b>：機能の不十分さを引き起こし、危険な振る舞いにつながる特定の状況。<b>予見可能な誤使用</b>もここに含まれる</li>
+   <li>分析では、知覚（センサ）・判断（アルゴリズム）・作動の各要素について、トリガー条件を体系的に洗い出す</li></ul>
+   <h4>基礎編の例の読み替え</h4>
+   <div class="tablewrap"><table><tr><th>基礎編の書き方</th><th>SOTIFらしい書き方</th></tr>
+   <tr><td>観点：ODD条件ごと</td><td>観点：<b>トリガー条件ごと</b>（ODDは洗い出しの材料）</td></tr>
+   <tr><td>雨天で物標を正しく検知できる</td><td>TCn（強い雨による検知性能の低下）に対するシステムの応答は受け入れ可能である</td></tr>
+   <tr><td>誤使用は性能限界と別の枝</td><td>予見可能な誤使用も<b>トリガー条件の一つ</b></td></tr></table></div>`},
+ {id:'s3',menu:'第3話',no:'3',part:'SOTIF編',title:'どこまでなら受け入れられるか',sub:'受け入れ基準と妥当性確認目標',
+  panels:[
+   {s:'full',bg:'warm',b:[['kuroda','r','「受け入れ可能」と言うが、何を基準に受け入れるのかね？'],['haruto','l','そ、それは……']],c:[['haruto','troubled','l'],['kuroda','think','r']]},
+   {s:'half',bg:'tone',b:[['minami','c','まず<em>残存リスクの受け入れ基準</em>を決める。たとえば「不要作動の頻度を、ある値以下にする」というように。']],c:[['minami','normal','c']]},
+   {s:'half',bg:'tone',b:[['minami','c','そこから、どれだけ確認すれば言えるかという<em>妥当性確認目標</em>を導くの。たとえば走行距離と信頼度。']],c:[['minami','confident','c']]},
+   {s:'full',bg:'',d:'soVt',cap:'▲ 受け入れ基準から妥当性確認目標を導き、走行データの代表性まで論じる',b:[['ken','l','評価部としては、<strong>距離だけじゃなく、走った条件がODDを代表しているか</strong>も大事ですね。']],c:[['ken','confident','l']]},
+   {s:'full',bg:'flash',b:[['kuroda','r','基準と目標が先に決まっていれば、「どれだけ試験すれば足りるか」で揉めずに済むな。'],['haruto','l','<em>観点で合意</em>と同じで、<em>基準で合意</em>してから確かめるんですね！']],c:[['haruto','smile','l'],['kuroda','smile','r']]}
+  ],
+  lab:'vt',
+  lesson:`<h4>受け入れ基準と妥当性確認目標</h4>
+   <ul><li><b>受け入れ基準</b>：残存リスクを受け入れられるかどうかの基準。ハザードの特定と評価の結果にもとづいて定める（定性的・定量的のどちらもありうる）</li>
+   <li><b>妥当性確認目標</b>：受け入れ基準を満たすことを示すために達成すべき目標（例：走行距離、シナリオ数）</li>
+   <li>確認手段は、<b>シミュレーション・テストコース・公道走行</b>を組み合わせる。手段を選んだ理由も論証に含める</li></ul>
+   <h4>統計の考え方（例）</h4>
+   <p>事象が一度も起きなかった場合、「発生頻度がλ以下」と信頼度cで言うのに必要な距離は、おおよそ <b class="k">−ln(1−c) ÷ λ</b> です。信頼度95%なら約3÷λ（いわゆる「3の法則」）。演習で試してみましょう。</p>
+   <h4>GSNで書くときのコツ</h4>
+   <ul><li>受け入れ基準は<b>コンテキストで一度だけ定義</b>し、各枝から参照する</li>
+   <li>距離や件数だけでなく、<b>データの代表性</b>や<b>シミュレーションの信頼性</b>もゴールとして立てる</li></ul>`},
+ {id:'s4',menu:'第4話',no:'4',part:'SOTIF編',title:'既知の危険を減らす ― 機能改善',sub:'領域2を、領域1へ',
+  panels:[
+   {s:'full',bg:'warm',b:[['haruto','l','TC1（トンネル出口）の対策、どうしましょう。カメラのアルゴリズムを直すだけで足りるかな……'],['lin','r','レーダ側の情報と組み合わせれば、カメラ単独の誤検知では作動しないようにできますよ！']],c:[['haruto','think','l'],['lin','confident','r']]},
+   {s:'half',bg:'tone',b:[['minami','c','<em>機能改善</em>には、システムの変更のほかに、作動条件を絞る<strong>機能制限</strong>や、ドライバへの<strong>情報提供</strong>などもあるよ。']],c:[['minami','normal','c']]},
+   {s:'half',bg:'sun',b:[['haruto','c','対策しただけじゃなくて、効いたことと、残ったリスクまで示さないと！']],c:[['haruto','confident','c']]},
+   {s:'full',bg:'',d:'soKnown',cap:'▲ 既知のトリガー条件TC1について、対策・検証・残存リスクの3本で論じる',b:[['minami','r','<strong>対策</strong>、<strong>検証</strong>、<strong>残存リスク</strong>の3本セット。これがSOTIFの「既知のシナリオの評価」の雛型になるね。']],c:[['minami','smile','r']]}
+  ],
+  lesson:`<h4>既知の危険シナリオへの対応</h4>
+   <ol><li>トリガー条件ごとに、システムの応答が受け入れ可能かを<b>見積もる</b></li>
+   <li>受け入れられない場合は<b>機能改善</b>：システムの変更（センサの追加・融合、アルゴリズムの改善）、機能制限（作動条件を絞る）、ドライバへの情報提供 など</li>
+   <li>検証と妥当性確認で、<b class="k">対策が効いていること</b>と<b class="k">残存リスクが受け入れ基準を満たすこと</b>を示す</li></ol>
+   <h4>GSNの雛型：既知のトリガー条件</h4>
+   <p>「対策：〇〇で抑制する」「検証：TCを含むシナリオで意図どおり働く」「残存リスク：TC起因の頻度は目標値以下」の<b>3本セット</b>にすると、「対策しただけ」で終わる抜けを防げます。</p>
+   <p style="font-size:13.5px">※センサの融合は、機能安全の観点（第3話のASIL分解など）と設計がつながる部分です。両方の論証で用語と構成をそろえましょう。</p>`},
+ {id:'s5',menu:'第5話',no:'5',part:'SOTIF編',title:'未知に挑み、見張り続ける',sub:'領域3を、既知へ',
+  panels:[
+   {s:'full',bg:'tone',b:[['kuroda','r','既知のトリガー条件はわかった。だが、まだ<strong>誰も知らない</strong>危険な状況は、どう扱う？'],['haruto','l','トンネル出口も、最初は「未知」でした……']],c:[['haruto','troubled','l'],['kuroda','think','r']]},
+   {s:'full',bg:'warm',b:[['minami','c','未知のシナリオは、<em>探しにいく</em>しかない。長距離の公道走行、条件を広く変えたシミュレーション、そして<strong>市場での監視</strong>。見つかったら既知に移して、第4話の流れで対処するの。']],c:[['minami','confident','c']]},
+   {s:'full',bg:'',d:'soUnknown',cap:'▲ 観点「探索方法」で、未知のシナリオによる残存リスクを論じる'},
+   {s:'half',bg:'sun',b:[['ken','c','評価部の走行データが、未知を減らす根拠になるんですね。']],c:[['ken','smile','c']]},
+   {s:'half',bg:'sun',b:[['lin','c','サプライヤのセンサ評価データも、トリガー条件探しに使えます！']],c:[['lin','smile','c']]},
+   {s:'full',bg:'flash',b:[['haruto','c','区別して、見つけて、基準を決めて、減らして、見張る。SOTIFも一枚の地図で語れるんだ！','shout']],c:[['haruto','confident','c']],sfx:['ドン！','pos-tr','red']},
+   {s:'full',bg:'tone',n:'――SOTIF編 おわり。'}
+  ],
+  lesson:`<h4>未知の危険シナリオの評価</h4>
+   <ul><li>未知のシナリオによる残存リスクも、<b class="k">受け入れ基準を満たすこと</b>を検証・妥当性確認の結果で示す必要があります。</li>
+   <li>探索の方法：長距離の公道走行、条件をランダムに変えたシミュレーション、専門家による探索的な試験 など</li>
+   <li>見つかったトリガー条件は<b>既知のリストに加え</b>、機能改善と評価のサイクルに戻す</li></ul>
+   <h4>運用段階の活動</h4>
+   <p>出荷後も市場のデータを監視し、新しいトリガー条件や想定外の振る舞いを見つけて対処します。応用編・第3話の<b>D-Case（Dependability Case）の「見張り続ける」考え方</b>と同じ流れです。</p>
+   <h4>SOTIFの論証の全体像（例）</h4>
+   <p>トップ：「意図した機能による残存リスクは受け入れ基準を満たす」→ 観点「シナリオの領域」で、<b>既知の危険シナリオ</b>（第2・4話）と<b>未知の危険シナリオ</b>（第5話）に分け、受け入れ基準と妥当性確認目標（第3話）をコンテキストとして参照する。</p>`}
+];
+const SOTIF_QUIZ=[
+ {q:'SOTIF（ISO 21448）が主に扱うものはどれ？',o:['E/Eシステムの故障による危険','故障がなくても起きる、機能の不十分さや予見可能な誤使用による危険','サイバー攻撃による危険','車両の製造品質'],a:1,e:'SOTIFは<b>意図した機能の安全性</b>。仕様の不足や性能の不足（機能の不十分さ）と、予見可能な誤使用による危険を扱います。'},
+ {q:'「トリガー条件」の説明として正しいのはどれ？',o:['ECUが起動する条件','機能の不十分さを引き起こし、危険な振る舞いにつながる特定の状況','試験を開始する条件','ASILを決める条件'],a:1,e:'例：トンネル出口の急な輝度変化、路上の金属物によるレーダ反射など。<b>予見可能な誤使用</b>もトリガー条件に含まれます。'},
+ {q:'4つの領域のうち、SOTIFの活動で小さくしたいのはどれ？',o:['領域1（既知で安全）と領域4（未知で安全）','領域2（既知で危険）と領域3（未知で危険）','領域1だけ','領域4だけ'],a:1,e:'既知の危険は<b>評価と機能改善</b>で、未知の危険は<b>探索して既知に変える</b>ことで、受け入れられる大きさまで小さくします。'},
+ {q:'受け入れ基準と妥当性確認目標の関係として正しいのは？',o:['妥当性確認目標を先に決め、受け入れ基準は後から合わせる','残存リスクの受け入れ基準を決め、それを満たすことを示すための目標（走行距離など）を導く','両者は無関係である','受け入れ基準は試験の後に決める'],a:1,e:'<b>基準が先</b>です。基準で合意してから、どれだけ確かめれば言えるかを目標として導きます。'},
+ {q:'基礎編のゴール「雨天で物標を正しく検知できる」を、SOTIFの考え方で書き直すとしたら？',o:['「雨天で物標を必ず100%検知できる」','「強い雨による検知性能の低下（トリガー条件）に対するシステムの応答は受け入れ可能である」','「雨天の試験を実施する」','「雨天については考えない」'],a:1,e:'性能には限界があるため、SOTIFでは<b>トリガー条件に対する応答と残存リスクが受け入れ可能か</b>を論じます。'},
+ {q:'未知の危険シナリオへの取り組みとして、適切でないのはどれ？',o:['長距離の公道走行で探索する','条件を広く変えたシミュレーションで探索する','未知なので論証の対象外とする','市場データを監視し、新しいトリガー条件を見つける'],a:2,e:'未知のシナリオによる残存リスクも<b>受け入れ基準を満たすことを示す</b>必要があります。探索と監視の結果が、その根拠になります。'}
+];
+
+/* =========================================================
+   演習（機能安全編・SOTIF編）
+   ========================================================= */
+function labHara(el){
+  const S=['S0：けがなし','S1：軽傷〜中等傷','S2：重傷（生存の可能性が高い）','S3：生命を脅かす傷害'];
+  const E=['E0：ほぼありえない','E1：非常に低い','E2：低い','E3：中程度','E4：高い'];
+  const C=['C0：一般に制御可能','C1：簡単に制御可能','C2：通常は制御可能','C3：制御困難または不能'];
+  const st={s:3,e:4,c:2};
+  el.innerHTML=`<span class="tag">やってみよう｜ASILを見積もる</span>
+   <p class="q">危険事象「高速道路で、意図しない急制動が起きる」を想定して、S・E・Cを選んでみよう（数値は講座用の練習です）。</p>
+   <div class="harag" id="hg"></div>
+   <div class="asil" id="ha"></div>
+   <div class="coach"><div class="face" id="hf"></div><div class="bub" id="hs"></div></div>`;
+  const row=(k,arr)=>`<div class="hrow"><b>${k.toUpperCase()}</b><div class="chips">${arr.map((t,i)=>`<button class="chip ${st[k]===i?'on':''}" data-k="${k}" data-v="${i}">${t}</button>`).join('')}</div></div>`;
+  const show=()=>{
+    el.querySelector('#hg').innerHTML=row('s',S)+row('e',E)+row('c',C);
+    let asil='QM';
+    if(st.s&&st.e&&st.c){const sum=st.s+st.e+st.c;asil=sum>=10?'D':sum===9?'C':sum===8?'B':sum===7?'A':'QM';}
+    const col={QM:'#7a7a7a',A:'#2e9e6b',B:'#1b8a8f',C:'#e39b2d',D:'#e8473f'}[asil];
+    el.querySelector('#ha').innerHTML=`<span>S${st.s} × E${st.e} × C${st.c} ＝</span><b style="background:${col}">${asil==='QM'?'QM':'ASIL '+asil}</b>`;
+    el.querySelector('#hf').innerHTML=face('minami',asil==='D'||asil==='C'?'think':'smile');
+    el.querySelector('#hs').innerHTML=asil==='QM'?'S・E・Cのどれかが0、または全体として低い場合はQM。通常の品質管理の範囲で扱うよ。':
+      `ASIL ${asil}。どの値を選んだかより、<strong>なぜそう判断したか</strong>が議論の中心になる。${ED&&ED.brand?'判断理由と根拠を、HARAの記録にきちんと残しておこう。':'判断理由はGSNの正当化（J）に残しておこう。'}`;
+  };
+  el.addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(!b)return;st[b.dataset.k]=+b.dataset.v;show();});
+  show();
+}
+function labDecomp(el){
+  const P={D:[['C','A'],['B','B'],['D','QM']],C:[['B','A'],['C','QM']],B:[['A','A'],['B','QM']]};
+  let base='D',pi=1;
+  el.innerHTML=`<span class="tag">やってみよう｜ASILを分解する</span>
+   <p class="q">元のASILと分解パターンを選んでみよう。分解しても必ず必要になるゴールがあります。</p>
+   <div class="chips" id="db"></div><div class="chips" id="dp"></div>
+   <div class="gsnwrap" id="dt"></div>
+   <div class="coach"><div class="face">${face('minami','confident')}</div><div class="bub" id="ds"></div></div>`;
+  const lab=a=>a==='QM'?`QM(${base})`:`ASIL ${a}(${base})`;
+  const show=()=>{
+    el.querySelector('#db').innerHTML=['D','C','B'].map(a=>`<button class="chip ${a===base?'on':''}" data-b="${a}">元のASIL ${a}</button>`).join('');
+    el.querySelector('#dp').innerHTML=P[base].map((p,i)=>`<button class="chip ${i===pi?'on':''}" data-p="${i}">${lab(p[0])} ＋ ${lab(p[1])}</button>`).join('');
+    const p=P[base][pi];
+    const tree={t:'G',id:'G1',x:`物標情報の妥当性確認の要求（ASIL ${base}）を満たす`,k:[{t:'S',id:'S1',x:'分解した冗長要素と独立性で議論する（観点：ASIL分解）',ctx:[{t:'J',id:'J1',x:'ISO 26262-9のASIL分解にもとづく'}],k:[
+      {t:'G',id:'G2',x:`カメラ系は${lab(p[0])}の要求を満たす`},
+      {t:'G',id:'G3',x:`レーダ系は${lab(p[1])}の要求を満たす`},
+      {t:'G',id:'G4',x:'カメラ系とレーダ系の間に従属故障がない（独立性）',hl:1,badge:['忘れがち','#e8473f'],k:[{t:'Sn',id:'Sn1',x:'従属故障解析'}]}]}]};
+    el.querySelector('#dt').innerHTML=gsn(tree,{label:'ASIL分解'});
+    el.querySelector('#ds').innerHTML=`${lab(p[0])}は「ASIL ${p[0]==='QM'?'QM':p[0]}相当で開発し、元はASIL ${base}だった」という意味。<strong>G4の独立性</strong>が示せないと分解は成り立たないよ。また、ハードウェアメトリクスやランダムハードウェア故障の評価は<em>元のASIL ${base}のまま</em>。`;
+    centerDiagrams();
+  };
+  el.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;if(b.dataset.b){base=b.dataset.b;pi=0;}if(b.dataset.p!==undefined)pi=+b.dataset.p;show();});
+  show();
+}
+function labAreas(el){
+  let K=55,h2=0.4,h3=0.5,step=0;
+  el.innerHTML=`<span class="tag">やってみよう｜4つの領域を動かす</span>
+   <p class="q">SOTIFの活動で、4つの領域がどう変わるかを見てみよう。</p>
+   <div class="areas" id="ar"></div>
+   <div style="display:flex;gap:10px;flex-wrap:wrap;margin:12px 0"><button class="btn" id="aexp">未知のシナリオを探索する</button><button class="btn" id="aimp" style="background:var(--teal)">既知の危険を評価・改善する</button><button class="btn alt" id="arst">元に戻す</button></div>
+   <div class="coach"><div class="face" id="af"></div><div class="bub" id="as"></div></div>`;
+  const msgs=['最初は、<strong>未知の領域が大きい</strong>状態。危険な領域2と3を、受け入れられる大きさまで小さくするのが目標だよ。',
+    '探索すると、未知だったシナリオが<strong>既知</strong>に移る。危険なものも見つかるから、<em>領域2は一時的に増える</em>けど、それでいいの。',
+    '既知の危険シナリオを評価して機能改善すると、<strong>領域2が領域1（既知で安全）へ</strong>移る。'];
+  const show=(m)=>{
+    const a1=K*(1-h2),a2=K*h2,U=100-K,a3=U*h3,a4=U*(1-h3);
+    const seg=(w,c,t)=>`<div style="flex:${Math.max(w,0.01)};background:${c}"><span>${t}<br><b>${Math.round(w)}</b></span></div>`;
+    el.querySelector('#ar').innerHTML=`<div class="arow"><em>既知</em><div class="abar">${seg(a1,'#e3f4e9','領域1 安全')}${seg(a2,'#ffd9d6','領域2 危険')}</div></div>
+      <div class="arow"><em>未知</em><div class="abar">${seg(a3,'#f6b3ac','領域3 危険')}${seg(a4,'#eef2f5','領域4 安全')}</div></div>
+      <div class="asum">危険な領域（2＋3）：<b>${Math.round(a2+a3)}</b></div>`;
+    el.querySelector('#af').innerHTML=face('minami',m===0?'normal':m===1?'think':'smile');
+    el.querySelector('#as').innerHTML=msgs[m];
+  };
+  el.querySelector('#aexp').onclick=()=>{if(K<90){const U=100-K,mv=Math.min(15,U-5);const haz=mv*h3;const a2=K*h2+haz;K+=mv;h2=a2/K;}show(1);};
+  el.querySelector('#aimp').onclick=()=>{h2=h2*0.4;show(2);};
+  el.querySelector('#arst').onclick=()=>{K=55;h2=0.4;h3=0.5;show(0);};
+  show(0);
+}
+function labVt(el){
+  el.innerHTML=`<span class="tag">やってみよう｜妥当性確認目標を見積もる</span>
+   <p class="q">受け入れ基準（不要作動の頻度の上限）と信頼度から、不要作動が一度も起きなかった場合に必要な走行距離を見積もってみよう（数値は練習用です）。</p>
+   <div class="vtin"><label>受け入れ基準：不要作動は <select id="vl"><option value="1e5">10万km</option><option value="1e6" selected>100万km</option><option value="1e7">1,000万km</option></select> に1回以下</label>
+   <label>信頼度：<select id="vc"><option value="0.9">90%</option><option value="0.95" selected>95%</option><option value="0.99">99%</option></select></label></div>
+   <div class="vtout" id="vo"></div>
+   <div class="coach"><div class="face">${face('ken','confident')}</div><div class="bub" id="vs"></div></div>`;
+  const fmt=n=>n>=1e4?(Math.round(n/1e4)).toLocaleString()+'万km':Math.round(n).toLocaleString()+'km';
+  const show=()=>{const D=+el.querySelector('#vl').value,c=+el.querySelector('#vc').value;const km=-Math.log(1-c)*D;
+    el.querySelector('#vo').innerHTML=`必要な走行距離（不要作動 0回の場合）：<b>約 ${fmt(km)}</b><small>＝ −ln(1−${c}) × ${fmt(D)}</small>`;
+    el.querySelector('#vs').innerHTML=`公道だけで<strong>${fmt(km)}</strong>はかなりの量。だからシミュレーションやテストコースを組み合わせる。そのときは<em>走った条件がODDを代表しているか</em>、<em>シミュレーションが信頼できるか</em>も、GSNのゴールとして論じる必要があるよ。`;};
+  el.querySelectorAll('select').forEach(s=>s.onchange=show);
+  show();
+}
+
+/* =========================================================
+   編ごとの設定
+   ========================================================= */
+const EDS={
+  advanced:{chapters:ADV_CHAPTERS,quiz:ADV_QUIZ,
+    sub:'応用編 〜自動車メーカー（OEM）の現場で活かす〜',trio:[['lin','smile'],['haruto','confident'],['minami','smile']],cast:['haruto','minami','kuroda','ken','lin'],
+    story:'前回までのあらすじ：AEBの設計レビューで説明に行き詰まったハルトは、ミナミに教わったGSNで「観点」から合意をとり、再レビューを乗り切った。そして量産開発が始まる――。',
+    goalsTitle:'応用編で身につくこと（約25分）',
+    goals:[['つなぐ','サプライヤの論証をモジュールで受け、つなぎ目の仮定を引き受ける（第1話）'],['たどる','変更の影響を根拠からさかのぼり、差分だけを確認する（第2話）'],['見張る','出荷後も前提を市場データで監視し、崩れたら合意をとり直す（第3話）'],['束ねる','規格・法規の守備範囲を観点にして、一枚の地図にする（第4話）']],
+    goalsNote:'第5話では、立場ごとのメリットと組織への定着のさせ方を扱います。各話にまとめノート、2つの演習、最後に確認テスト（QN問）があります。',
+    cheatTitle:'応用編の4つの動詞',
+    cheat:[['つなぐ','サプライヤの論証はモジュールで受け、つなぎ目の仮定を引き受ける'],['たどる','変更は根拠から矢印をさかのぼり、差分だけを確認する'],['見張る','出荷後も前提・仮定を市場データで監視し、崩れたら合意をとり直す'],['束ねる','規格・法規の守備範囲を観点にして、一枚の地図に統合する']],
+    next:'明日からの一歩：受け取っているサプライヤ資料の「前提・仮定」を一覧にして、OEM側で誰が確かめているかを書き出してみましょう。',
+    hint:'特に第1話の“仮定”と第3話の“前提の監視”がカギだよ。」',
+    src:`ISO/PAS 8800:2024 <a href="https://www.iso.org/standard/83303.html">iso.org</a> ／ UL 4600 Edition 3（2023） <a href="https://ulse.org/ul-standards-engagement/autonomous-vehicle-technology/autonomous-trucking-incorporated-third">ulse.org</a> ／ UN ADS GTR・UN R185（WP.29 第199回会合、2026年6月採択） <a href="https://www.connectedautomateddriving.eu/blog/unece-adopts-first-ever-global-rules-allowing-fully-autonomous-vehicles/">connectedautomateddriving.eu</a> ／ EU 2022/1426 <a href="https://eur-lex.europa.eu/eli/reg_impl/2022/1426/oj">eur-lex.europa.eu</a><br>`},
+  fusa:{chapters:FUSA_CHAPTERS,quiz:FUSA_QUIZ,
+    sub:'機能安全編（ISO 26262）〜故障に備える論証〜',trio:[['kuroda','normal'],['haruto','confident'],['lin','smile']],cast:['haruto','minami','kuroda','ken','lin'],
+    story:'基礎編で「観点」から合意をとる方法を学んだハルト。次の課題は、AEBの機能安全。故障したとき、どうやって安全を守り、それをどう示すのか――。',
+    goalsTitle:'機能安全編で身につくこと（約25分）',
+    goals:[['見積もる','HARAで危険事象を評価し、ASILと安全目標を決める（第1話）'],['細かくする','安全目標を要求へ詳細化し、安全状態とFTTIで守る（第2話）'],['分ける','ASILを分解し、独立性まで論じる（第3話）'],['示す','ランダム故障は数値で、系統的故障はプロセスで示し、安全ケースにまとめる（第4・5話）']],
+    goalsNote:'各話にまとめノート、2つの演習、最後に確認テスト（QN問）があります。本編は現行のISO 26262:2018（第2版）にもとづいています。',
+    cheatTitle:'機能安全編の4つの動詞',
+    cheat:[['見積もる','S・E・CでASILを決め、判断理由をJに残す'],['細かくする','安全目標→機能安全要求→技術安全要求→HW/SWへ。安全状態とFTTIは一か所で定義'],['分ける','ASIL分解したら、独立性（従属故障がないこと）のゴールを必ず立てる'],['示す','ランダム故障は数値、系統的故障はプロセス。プロダクト・プロセス・確認の3面で安全ケースに']],
+    next:'明日からの一歩：担当機能の安全目標を1つ選び、観点「安全メカニズム」で子ゴールを書き出してみましょう。',
+    hint:'特に第3話の“独立性”と第4話の“故障の性質”がカギだよ。」',
+    src:`ISO 26262:2018（第2版） ／ ISO/DIS 26262-3（第3版の国際規格案、2026年10月にDIS投票開始） <a href="https://genorma.com/en/standards/iso-dis-26262-3/amp">genorma.com</a><br>※ハードウェアメトリクスの目標値は、ISO 26262-5:2018の表にもとづく一般的な値です。適用の詳細は原文で確認してください。<br>`},
+  sotif:{chapters:SOTIF_CHAPTERS,quiz:SOTIF_QUIZ,
+    sub:'SOTIF編（ISO 21448）〜壊れていなくても安全か〜',trio:[['ken','smile'],['haruto','confident'],['minami','smile']],cast:['haruto','minami','kuroda','ken','lin'],
+    story:'応用編で、市場でのトンネル出口の不要作動を調べたハルトたち。調査の結果、どこも故障していなかった。では、なぜ危険な振る舞いが起きたのか――。',
+    goalsTitle:'SOTIF編で身につくこと（約25分）',
+    goals:[['区別する','機能安全とSOTIFの違い、4つの領域を理解する（第1話）'],['見つける','機能の不十分さとトリガー条件を観点に分解する（第2話）'],['決める','受け入れ基準を決め、妥当性確認目標を導く（第3話）'],['減らす・見張る','既知の危険は機能改善で、未知の危険は探索と市場監視で減らす（第4・5話）']],
+    goalsNote:'各話にまとめノート、2つの演習、最後に確認テスト（QN問）があります。本編はISO 21448:2022の枠組みにもとづく<b>試作版（たたき台）</b>です。社内のSOTIF専門家の意見をもとに更新していきます。',
+    cheatTitle:'SOTIF編の4つの動詞',
+    cheat:[['区別する','故障（機能安全）か、機能の不十分さ（SOTIF）か。4つの領域で考える'],['見つける','観点は「トリガー条件」。予見可能な誤使用もトリガー条件の一つ'],['決める','受け入れ基準で合意してから、妥当性確認目標を導く'],['減らす・見張る','既知の危険は機能改善で、未知の危険は探索と市場監視で']],
+    next:'明日からの一歩：担当機能について、思いつくトリガー条件を「知覚・判断・作動・誤使用」に分けて5つずつ書き出してみましょう。',
+    hint:'特に第2話の“トリガー条件”と第3話の“受け入れ基準”がカギだよ。」',
+    src:`ISO 21448:2022（第1版） <a href="https://www.iso.org/standard/77490.html">iso.org</a><br>`}
+};
+
+/* =========================================================
+   マンガで学ぶ機能安全（独立シリーズ）
+   ========================================================= */
+function flow(items){return `<div class="flow">${items.map((t,i)=>`<div class="fl" style="background:${t[2]||'#fff'}"><small>${t[0]}</small>${t[1]}</div>${i<items.length-1?'<div class="fa">▶</div>':''}`).join('')}</div>`;}
+const LIFECYCLE=`<div class="lc">
+ <div class="lc-mgmt">Part 2　機能安全の管理（安全計画・安全文化・確認方策）</div>
+ <div class="lc-main">
+  <div class="lc-b" style="background:#fff4d6"><small>Part 3</small>概念フェーズ<br><span>アイテム定義・HARA・機能安全コンセプト</span></div>
+  <div class="lc-b" style="background:#e8f2fb"><small>Part 4</small>システムレベルの開発<br><span>技術安全コンセプト・統合・妥当性確認</span></div>
+  <div class="lc-split"><div class="lc-b" style="background:#e9f6ef"><small>Part 5</small>ハードウェア</div><div class="lc-b" style="background:#e9f6ef"><small>Part 6</small>ソフトウェア</div></div>
+  <div class="lc-b" style="background:#f3ecfa"><small>Part 7</small>生産・運用・サービス・廃棄</div>
+ </div>
+ <div class="lc-sup"><div><small>Part 8</small>支援プロセス（構成管理・変更管理・DIA・ツールの信頼性）</div><div><small>Part 9</small>ASILと安全に関する分析（ASIL分解・従属故障解析）</div></div>
+ <div class="lc-note">Part 1 用語／Part 10 ガイドライン／Part 11 半導体／Part 12 二輪車</div></div>`;
+const REQSTACK=`<div class="rstack">
+ <div style="background:#ffe1dc"><b>安全目標</b>意図しない急制動を防止する（ASIL C・仮）</div>
+ <div style="background:#fff1c9"><b>機能安全要求</b>制動指令の妥当性を確認し、異常時はAEBを無効化してドライバに通知する</div>
+ <div style="background:#e8f2fb"><b>技術安全要求</b>AEB ECUは物標情報と制動指令の整合性を周期ごとに監視する</div>
+ <div style="background:#e9f6ef"><b>HW／SW安全要求</b>監視用マイコンのウォッチドッグ／整合性チェックのソフトウェア</div></div>`;
+const FEF=flow([['原因','<b>故障（fault）</b><br>部品の異常、設計の誤り','#ffe1dc'],['内部状態','<b>エラー（error）</b><br>誤った値・状態','#fff1c9'],['外から見える','<b>機能不全（failure）</b><br>求められた機能を果たせない','#e8f2fb'],['車両として','<b>危険事象</b><br>事故につながる状況','#f6b3ac']]);
+const PARTITION=`<div class="ecu"><div class="ecu-t">AEB ECU（1つのマイコン）</div><div class="ecu-in">
+ <div class="pt" style="background:#ffe1dc"><b>ASIL C</b>制動判断</div><div class="wall">メモリ保護<br>時間監視<br>通信の保護</div>
+ <div class="pt" style="background:#eef2f5"><b>QM</b>走行ログ記録</div></div></div>`;
+const DIA=`<div class="dia"><div class="dc" style="background:#e8f2fb"><b>OEM（ミライ自動車）</b>アイテム定義・HARA<br>安全目標・機能安全コンセプト<br>車両への統合と妥当性確認</div>
+ <div class="dm"><b>DIA</b>開発インタフェース合意書<br>⇔<br>責任分担・交換する成果物・<br>窓口・スケジュール</div>
+ <div class="dc" style="background:#f3ecfa"><b>Tier1（レーダ）</b>割り当てられた安全要求の実現<br>HW/SWの開発と検証<br>安全マニュアル・安全分析結果</div></div>`;
+
+const FSB_CHAPTERS=[
+ {id:'prologue',menu:'プロローグ',no:'序',title:'「品質」と何が違うんですか？',sub:'機能安全の世界へようこそ',
+  panels:[
+   {s:'full',bg:'tone',n:'ミライ自動車 R&Dセンター。AEB（自動緊急ブレーキ）の新しいECUの開発が始まった。',b:[['kuroda','r','ハルト君、今回のECUは<em>機能安全</em>の対象だ。ISO 26262に沿って進めてくれ。'],['haruto','l','は、はい！ ……機能安全？ 品質保証とは、何が違うんだろう。','']],c:[['haruto','troubled','l'],['kuroda','normal','r']]},
+   {s:'half',bg:'warm',b:[['haruto','c','ちゃんと作って、ちゃんと試験すれば、それで安全じゃないんですか？']],c:[['haruto','think','c']]},
+   {s:'half',bg:'tone',b:[['minami','c','いい質問。でも、<strong>どんなに丁寧に作っても、部品はいつか壊れる</strong>。そのとき、どうなる？']],c:[['minami','confident','c']]},
+   {s:'full',bg:'dark',b:[['haruto','c','走行中にECUが壊れて、勝手に急ブレーキがかかったら……！']],c:[['haruto','shock','c']],sfx:['ゾクッ','pos-tr','teal']},
+   {s:'full',bg:'flash',b:[['minami','c','機能安全は、<em>故障が起きても、人を危険にさらさない</em>ための考え方と仕組み。いっしょに学んでいこう！','shout']],c:[['minami','smile','c']],sfx:['キラーン','pos-tr','gold']}
+  ],
+  lesson:`<h4>この講座で学ぶこと</h4>
+   <ul><li>機能安全とは何か、品質とどう違うか</li><li>危険の大きさを見積もるHARAと、ASIL</li><li>安全目標から要求へ、安全状態とFTTI</li><li>故障の種類（ランダムハードウェア故障と系統的故障）</li><li>ASILによって開発の何が変わるか</li></ul>
+   <p style="font-size:13.5px">※本講座は現行のISO 26262:2018（第2版）にもとづく入門です。登場する会社・人物・数値は架空、または学習用の例です。</p>`},
+ {id:'b1',menu:'第1話',no:'1',part:'基礎編',title:'機能安全とは',sub:'故障による「不合理なリスク」をなくす',
+  panels:[
+   {s:'full',bg:'warm',b:[['minami','r','ISO 26262では、機能安全を<em>「E/Eシステムの機能不全による危険が原因となる、不合理なリスクがないこと」</em>と定義しているの。'],['haruto','l','「リスクゼロ」じゃなくて、「<strong>不合理な</strong>リスクがない」なんですね。']],c:[['haruto','think','l'],['minami','normal','r']]},
+   {s:'half',bg:'tone',b:[['minami','c','品質は「仕様どおりに作る」こと。機能安全は「<strong>壊れたときも危なくならない</strong>」ように作り、それを<strong>示す</strong>こと。']],c:[['minami','confident','c']]},
+   {s:'half',bg:'sun',b:[['haruto','c','壊れることを前提に設計するのか……！']],c:[['haruto','surprised','c']],sfx:['ハッ','pos-tr','gold']},
+   {s:'full',bg:'',html:LIFECYCLE,cap:'▲ ISO 26262:2018の全体像（12パート）。安全ライフサイクルに沿って、概念から廃棄までを扱う',b:[['minami','r','規格は12のパートに分かれていて、<strong>概念 → システム → ハードウェア・ソフトウェア → 生産・運用</strong>と、ライフサイクル全体をカバーしてるの。']],c:[['minami','smile','r']]},
+   {s:'full',bg:'flash',b:[['haruto','l','製品だけじゃなく、<em>開発のやり方</em>や<em>管理</em>まで決まってるんですね。'],['kuroda','r','そうだ。だから組織として取り組む必要がある。']],c:[['haruto','normal','l'],['kuroda','confident','r']]}
+  ],
+  lesson:`<h4>機能安全の定義（ISO 26262）</h4>
+   <p>E/E（電気・電子）システムの<b>機能不全</b>による<b>危険</b>が原因となる、<b class="k">不合理なリスクがないこと</b>。</p>
+   <h4>品質との違い</h4>
+   <div class="tablewrap"><table><tr><th></th><th>品質</th><th>機能安全</th></tr>
+   <tr><td><b>主な問い</b></td><td>仕様どおりに作れているか</td><td>故障しても人を危険にさらさないか</td></tr>
+   <tr><td><b>前提</b></td><td>不具合をなくす</td><td>不具合は残りうる・部品はいつか壊れる、と考える</td></tr>
+   <tr><td><b>やること</b></td><td>品質管理・検査</td><td>危険の見積もり、安全メカニズム、故障の解析、独立した確認</td></tr></table></div>
+   <h4>押さえたいポイント</h4>
+   <ul><li>対象は<b>乗用車などの量産車に搭載されるE/Eシステム</b>（第2版でトラック・バス・二輪車にも拡大）</li>
+   <li>製品だけでなく、<b>開発プロセスと組織の管理</b>（安全計画、役割、安全文化）も求められる</li>
+   <li>故障がなくても起きる危険（センサの性能限界など）は、<b>SOTIF（ISO 21448）</b>が扱う</li></ul>`},
+ {id:'b2',menu:'第2話',no:'2',part:'基礎編',title:'アイテム定義とHARA',sub:'危険の大きさを見積もり、ASILと安全目標を決める',
+  panels:[
+   {s:'full',bg:'warm',b:[['minami','r','最初にやるのは<em>アイテム定義</em>。何を対象にするか、機能・境界・前提をはっきりさせるの。'],['haruto','l','AEBの機能、つながるセンサやブレーキ、想定する道路……ですね。']],c:[['haruto','think','l'],['minami','normal','r']]},
+   {s:'full',bg:'',html:flow([['Step 1','アイテム定義','#fff'],['Step 2','危険事象の特定<br><span style="font-size:11px">機能不全×運転状況</span>','#fff4d6'],['Step 3','S・E・Cの評価','#e8f2fb'],['Step 4','ASILの決定','#ffe1dc'],['Step 5','安全目標','#e9f6ef']]),cap:'▲ HARA（ハザード分析とリスクアセスメント）の流れ',b:[['minami','r','次に<em>HARA</em>。故障による誤った振る舞いと、運転状況を組み合わせて<strong>危険事象</strong>を洗い出すの。']],c:[['minami','confident','r']]},
+   {s:'half',bg:'tone',b:[['haruto','c','「高速道路で、意図しない急制動」……後続車に追突されるかも。']],c:[['haruto','troubled','c']]},
+   {s:'half',bg:'tone',b:[['minami','c','それを<strong>S（重大度）・E（遭遇頻度）・C（制御可能性）</strong>で評価する。']],c:[['minami','normal','c']]},
+   {s:'full',bg:'flash',b:[['minami','c','結果が<em>ASIL</em>（A〜D、またはQM）。そして危険事象を防ぐ<em>安全目標</em>を立てる。ここが、すべての出発点になるよ。','shout']],c:[['minami','smile','c']]}
+  ],
+  lab:'hara',
+  lesson:`<h4>S・E・Cの区分</h4>
+   <div class="tablewrap"><table><tr><th>区分</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th></tr>
+   <tr><td><b>S</b> 重大度</td><td>けがなし</td><td>軽傷〜中等傷</td><td>重傷（生存の可能性が高い）</td><td>生命を脅かす傷害・致命傷</td><td>—</td></tr>
+   <tr><td><b>E</b> 遭遇頻度</td><td>ほぼありえない</td><td>非常に低い</td><td>低い</td><td>中程度</td><td>高い</td></tr>
+   <tr><td><b>C</b> 制御可能性</td><td>一般に制御可能</td><td>簡単に制御可能</td><td>通常は制御可能</td><td>制御困難または不能</td><td>—</td></tr></table></div>
+   <h4>ASILと安全目標</h4>
+   <ul><li>ASILは<b>A（低）〜D（高）</b>。どれかが0なら、または全体として低ければ<b>QM</b>（通常の品質管理で十分）</li>
+   <li><b class="k">安全目標</b>は、危険事象を防ぐ・緩和するための最上位の安全要求。ASILを引き継ぎ、以降のすべての要求の出発点になる</li>
+   <li>S・E・Cの判断理由は議論になりやすい。<b>根拠と理由を記録に残す</b>ことが大切</li></ul>`},
+ {id:'b3',menu:'第3話',no:'3',part:'基礎編',title:'安全目標から要求へ',sub:'安全状態とFTTIで「どう守るか」を決める',
+  panels:[
+   {s:'full',bg:'warm',b:[['haruto','l','安全目標は「意図しない急制動を防止する」。でも、設計では具体的に何をすれば……'],['minami','r','安全目標を、<em>段階的に詳しい要求</em>に落としていくの。']],c:[['haruto','think','l'],['minami','normal','r']]},
+   {s:'full',bg:'',html:REQSTACK,cap:'▲ 安全要求の階層。上から下へ「何を守るか」→「どう実現するか」に詳しくなる'},
+   {s:'half',bg:'tone',b:[['minami','c','カギは「故障を<strong>検出</strong>して、<strong>安全状態</strong>へ移す」こと。たとえば、AEBを止めてドライバに知らせる。']],c:[['minami','confident','c']]},
+   {s:'half',bg:'sun',b:[['haruto','c','でも、ゆっくり検出してたら間に合わない……？']],c:[['haruto','troubled','c']]},
+   {s:'full',bg:'flash',b:[['minami','c','そう！ 故障が起きてから危険事象になるまでの時間が<em>FTTI</em>。<strong>検出の時間＋対応の時間</strong>を、その中に収めるの。','shout']],c:[['minami','smile','c']]}
+  ],
+  lab:'ftti',
+  lesson:`<h4>安全要求の階層</h4>
+   <ul><li><b>安全目標</b>（概念フェーズ）→ <b>機能安全要求</b>（機能安全コンセプト）→ <b>技術安全要求</b>（技術安全コンセプト）→ <b>HW／SW安全要求</b></li>
+   <li>上位の要求と下位の要求の<b class="k">つながり（トレーサビリティ）</b>を保つ</li></ul>
+   <h4>時間に関する用語（ISO 26262:2018）</h4>
+   <div class="tablewrap"><table><tr><th>用語</th><th>意味</th></tr>
+   <tr><td><b>FTTI</b>（Fault Tolerant Time Interval）</td><td>故障が起きてから、安全機構が働かないと危険事象になりうるまでの最小の時間</td></tr>
+   <tr><td><b>FDTI</b>（故障検出時間）</td><td>故障が起きてから、検出されるまでの時間</td></tr>
+   <tr><td><b>FRTI</b>（故障反応時間）</td><td>検出してから、安全状態（または緊急動作）に移るまでの時間</td></tr>
+   <tr><td><b>FHTI</b>（故障処理時間）</td><td>FDTI＋FRTI。<b class="k">FTTIを超えてはいけない</b></td></tr></table></div>
+   <h4>安全状態と安全メカニズム</h4>
+   <ul><li><b>安全状態</b>：不合理なリスクがない動作モード（例：AEBを無効化してドライバに通知）</li>
+   <li><b>安全メカニズム</b>：故障を検出・制御して安全状態に移す仕組み（例：ウォッチドッグ、値の整合性チェック、冗長化）</li></ul>`},
+ {id:'b4',menu:'第4話',no:'4',part:'基礎編',title:'故障の種類',sub:'ランダムハードウェア故障と系統的故障',
+  panels:[
+   {s:'full',bg:'warm',b:[['ken','l','評価部から質問です。「壊れても大丈夫」って、試験を何万時間もやって確かめるんですか？'],['minami','r','いい質問。故障には<em>2種類</em>あって、対処の仕方が違うの。']],c:[['ken','think','l'],['minami','normal','r']]},
+   {s:'full',bg:'',html:FEF,cap:'▲ 故障（fault）→ エラー（error）→ 機能不全（failure）→ 危険事象の連鎖。安全メカニズムは途中でこの連鎖を断ち切る'},
+   {s:'half',bg:'tone',b:[['minami','c','<strong>ランダムハードウェア故障</strong>は、部品が確率的に壊れるもの。だから<em>確率と数値</em>で扱う。']],c:[['minami','confident','c']]},
+   {s:'half',bg:'tone',b:[['minami','c','<strong>系統的故障</strong>は、仕様や設計、コードの誤り。確率では表せないから、<em>開発プロセス</em>で作り込みを防ぐ。']],c:[['minami','normal','c']]},
+   {s:'full',bg:'sun',b:[['ken','l','ソフトウェアのバグは「系統的」なんですね。だから試験の時間じゃなくて、作り方で防ぐ……'],['haruto','r','それに、<strong>気づかれずに残る故障</strong>（潜在故障）も怖いですね。安全メカニズムそのものが壊れていたら……']],c:[['ken','surprised','l'],['haruto','think','r']]}
+  ],
+  lab:'sortfault',
+  lesson:`<h4>2種類の故障</h4>
+   <div class="tablewrap"><table><tr><th></th><th>ランダムハードウェア故障</th><th>系統的故障</th></tr>
+   <tr><td><b>例</b></td><td>部品の劣化、ビット化け、はんだクラック</td><td>仕様の誤り・漏れ、設計ミス、ソフトウェアのバグ</td></tr>
+   <tr><td><b>性質</b></td><td>確率的に起きる。故障率で表せる</td><td>条件がそろえば必ず起きる。確率では表せない</td></tr>
+   <tr><td><b>対処</b></td><td>安全メカニズムと<b>ハードウェアメトリクス</b>（応用編第2話）</td><td>ASILに応じた<b>開発手法・検証・レビュー</b></td></tr></table></div>
+   <h4>ハードウェア故障の分類（抜粋）</h4>
+   <ul><li><b>シングルポイント故障</b>：それ一つで安全目標に違反する。安全メカニズムで覆われていない故障</li>
+   <li><b>残余故障</b>：安全メカニズムがあっても、覆いきれずに違反につながる部分</li>
+   <li><b>潜在故障</b>：検出も知覚もされないまま残る多点故障（例：安全メカニズム自体の故障）</li>
+   <li><b>安全故障</b>：安全目標の違反につながらない故障</li></ul>`},
+ {id:'b5',menu:'第5話',no:'5',part:'基礎編',title:'ASILで何が変わる？',sub:'手法の厳しさ、独立した確認、そして組織',
+  panels:[
+   {s:'full',bg:'warm',b:[['haruto','l','ASILがDだと、Bと比べて何が大変になるんですか？'],['minami','r','<em>3つ</em>変わるよ。ハードウェアの目標値、開発手法の厳しさ、それと確認の独立性。']],c:[['haruto','think','l'],['minami','normal','r']]},
+   {s:'half',bg:'tone',b:[['minami','c','規格の表では、手法ごとにASIL別に「<strong>++（強く推奨）</strong>」「<strong>＋（推奨）</strong>」が示されているの。']],c:[['minami','confident','c']]},
+   {s:'half',bg:'sun',b:[['ken','c','ASILが高いほど、試験やレビューも厳しくなるんですね。']],c:[['ken','surprised','c']]},
+   {s:'full',bg:'warm',b:[['kuroda','r','そして大事なのは、<em>作った本人以外が確かめる</em>ことだ。確認レビュー、機能安全監査、機能安全アセスメント。'],['minami','l','ASILが高いほど、確かめる人の<strong>独立性</strong>も高く求められます。']],c:[['minami','normal','l'],['kuroda','confident','r']]},
+   {s:'full',bg:'flash',b:[['haruto','c','見積もって、要求に落として、故障に備えて、独立に確かめる。機能安全って、<strong>チーム全体の仕事</strong>なんだ！','shout']],c:[['haruto','confident','c']],sfx:['ドン！','pos-tr','red']},
+   {s:'full',bg:'tone',n:'――基礎編 おわり。応用編では、ASIL分解、FMEDA、ソフトウェア、サプライヤ連携、安全ケースへと進みます。'}
+  ],
+  lesson:`<h4>ASILで変わる3つのこと</h4>
+   <ol><li><b>ハードウェアの目標値</b>：SPFM・LFM・PMHFの目標がASILに応じて厳しくなる（応用編第2話）</li>
+   <li><b>開発手法</b>：要求の記述、設計原則、検証方法などの表で、ASIL別に推奨度（++／＋）が示される。採用しない場合は理由が必要</li>
+   <li><b class="k">確認の独立性</b>：作業成果物を確かめる人・組織に求められる独立性が高くなる</li></ol>
+   <h4>確認方策（ISO 26262-2）</h4>
+   <div class="tablewrap"><table><tr><th>確認方策</th><th>何を確かめるか</th></tr>
+   <tr><td>確認レビュー</td><td>HARAや安全コンセプトなどの作業成果物が、規格の要求を満たしているか</td></tr>
+   <tr><td>機能安全監査</td><td>必要なプロセスが計画どおりに実施されたか</td></tr>
+   <tr><td>機能安全アセスメント</td><td>アイテムが達成した機能安全を評価する</td></tr></table></div>
+   <h4>組織として</h4>
+   <ul><li><b>安全計画</b>で活動・担当・成果物を決め、<b>安全文化</b>（安全を優先して声を上げられる風土）を育てる</li>
+   <li>機能安全は特定の担当者だけの仕事ではなく、設計・評価・品質・管理の全員が関わる</li></ul>`},
+ {id:'epilogue',menu:'エピローグ',no:'終',title:'最初の一歩',sub:'明日からできること',
+  panels:[
+   {s:'full',bg:'sun',n:'1か月後。',b:[['haruto','l','HARAのレビュー、無事に通りました！ S・E・Cの判断理由をちゃんと書いておいたのがよかったみたいです。'],['minami','r','すごい！ 理由が残っていると、レビューする側も判断しやすいんだよ。']],c:[['haruto','smile','l'],['minami','smile','r']]},
+   {s:'full',bg:'flash',b:[['kuroda','c','次は量産に向けた設計だ。ASIL分解やFMEDA、サプライヤとの連携も待っているぞ。','shout']],c:[['kuroda','confident','c']]},
+   {s:'full',bg:'tone',n:'（応用編へつづく）',b:[['haruto','c','よーし、応用編もがんばるぞ！']],c:[['haruto','confident','c']]}
+  ]}
+];
+const FSB_QUIZ=[
+ {q:'ISO 26262における機能安全の説明として、最も適切なのは？',o:['製品が仕様どおりに作られていること','E/Eシステムの機能不全による危険が原因となる、不合理なリスクがないこと','サイバー攻撃を防ぐこと','リスクを完全にゼロにすること'],a:1,e:'機能安全は<b>「不合理なリスクがないこと」</b>。リスクゼロではなく、E/Eシステムの機能不全による危険を対象にします。'},
+ {q:'HARAでASILを決めるために評価する3つの要素は？',o:['コスト・納期・品質','重大度（S）・遭遇頻度（E）・制御可能性（C）','故障率・診断率・修理時間','性能・信頼性・保守性'],a:1,e:'危険事象ごとに<b>S・E・C</b>を評価し、ASIL A〜DまたはQMを決めます。'},
+ {q:'故障検出時間（FDTI）と故障反応時間（FRTI）の関係として、正しいのは？',o:['FDTI＋FRTIはFTTIを超えてはいけない','FDTIだけがFTTIより短ければよい','FRTIはFTTIより長くてもよい','FTTIとは関係がない'],a:0,e:'検出してから安全状態に移るまで（FDTI＋FRTI＝FHTI）が、<b>FTTIの中に収まる</b>必要があります。'},
+ {q:'次のうち「系統的故障」にあたるものはどれ？',o:['コンデンサの経年劣化','宇宙線によるメモリのビット化け','仕様書の閾値の誤記','はんだクラック'],a:2,e:'仕様・設計・コードの誤りは<b>系統的故障</b>。確率では表せないため、開発プロセスとレビュー・検証で防ぎます。'},
+ {q:'「潜在故障」の説明として正しいのは？',o:['それ一つで安全目標に違反する故障','安全目標の違反につながらない故障','検出も知覚もされないまま残る多点故障（例：安全メカニズム自体の故障）','ソフトウェアのバグのこと'],a:2,e:'安全メカニズムが壊れたまま気づかれないと、次の故障で守れなくなります。だから<b>潜在故障の検出</b>も評価します（LFM）。'},
+ {q:'ASILが高くなると変わることとして、適切でないのはどれ？',o:['ハードウェアメトリクスの目標値が厳しくなる','開発手法の推奨度が厳しくなる','確認方策に求められる独立性が高くなる','設計者本人のレビューだけで十分になる'],a:3,e:'ASILが高いほど、<b>作成者から独立した</b>人・組織による確認が求められます。'}
+];
+
+const FSA_CHAPTERS=[
+ {id:'a1',menu:'第1話',no:'1',part:'応用編',title:'ASIL分解と従属故障',sub:'冗長にしたら、「独立」まで示す',
+  panels:[
+   {s:'full',bg:'warm',n:'量産設計の会議。',b:[['lin','r','ASIL Cの要求を、レーダ1つで満たすのは正直きついです……'],['haruto','l','カメラとレーダの2系統にして、<em>ASILを分解</em>すれば……！']],c:[['haruto','smile','l'],['lin','troubled','r']]},
+   {s:'half',bg:'tone',b:[['minami','c','いい案。でも分解には条件がある。2つの要素が<strong>十分に独立</strong>していること。']],c:[['minami','think','c']]},
+   {s:'half',bg:'dark',b:[['haruto','c','同じ電源から給電してたら……両方いっぺんに止まる！']],c:[['haruto','shock','c']],sfx:['ギクッ','pos-tr','teal']},
+   {s:'full',bg:'flash',b:[['minami','c','それが<em>従属故障</em>。共通の原因で複数の要素が同時に壊れること。分解するなら<strong>従属故障解析（DFA）</strong>で独立性を示さないとね。','shout']],c:[['minami','smile','c']]}
+  ],
+  lab:'decomp2',
+  lesson:`<h4>ASIL分解（ISO 26262-9）</h4>
+   <ul><li>安全要求を、<b>十分に独立した冗長な要素</b>に分けて割り当て、各要素のASILを下げる考え方</li>
+   <li>表記は<b>「ASIL B(C)」</b>のように元のASILを括弧で残す</li>
+   <li>代表的な分解：<b>D → C(D)+A(D)／B(D)+B(D)／D(D)+QM(D)</b>、<b>C → B(C)+A(C)／C(C)+QM(C)</b>、<b>B → A(B)+A(B)／B(B)+QM(B)</b></li>
+   <li>分解しても、<b class="k">ハードウェアメトリクスとランダムハードウェア故障の評価は元のASILのまま</b></li></ul>
+   <h4>従属故障</h4>
+   <ul><li><b>共通原因故障</b>：一つの原因で複数の要素が壊れる（共通の電源、クロック、温度、同じソフトウェア部品など）</li>
+   <li><b>カスケード故障</b>：ある要素の故障が、別の要素の故障を引き起こす</li>
+   <li><b>従属故障解析（DFA）</b>で原因を洗い出し、分離・多様化・監視などで独立性を確保する</li></ul>`},
+ {id:'a2',menu:'第2話',no:'2',part:'応用編',title:'FMEDAとハードウェアメトリクス',sub:'ランダム故障を、数字で示す',
+  panels:[
+   {s:'full',bg:'warm',b:[['ken','l','ランダムハードウェア故障は「数字で示す」って、基礎編で聞きました。具体的にはどうするんですか？'],['minami','r','<em>FMEDA</em>を使うの。部品ごとの故障率と故障モード、それを安全メカニズムがどれだけ検出できるか（診断カバレッジ）を表にまとめる。']],c:[['ken','think','l'],['minami','normal','r']]},
+   {s:'half',bg:'tone',b:[['minami','c','そこから3つの指標を計算する。<strong>SPFM・LFM・PMHF</strong>。']],c:[['minami','confident','c']]},
+   {s:'half',bg:'sun',b:[['haruto','c','目標値はASILで決まってるんですよね。今回はASIL C（仮）だから……']],c:[['haruto','think','c']]},
+   {s:'full',bg:'flash',b:[['minami','c','実際に計算してみよう！ 診断カバレッジを変えると、指標がどう変わるかを体感してね。','shout']],c:[['minami','smile','c']]}
+  ],
+  lab:'fmeda',
+  lesson:`<h4>3つのハードウェアメトリクス（ISO 26262-5）</h4>
+   <div class="tablewrap"><table><tr><th>指標</th><th>意味</th><th>ASIL B</th><th>ASIL C</th><th>ASIL D</th></tr>
+   <tr><td><b>SPFM</b></td><td>シングルポイント故障・残余故障に対する、安全メカニズムの覆い具合</td><td>≥ 90%</td><td>≥ 97%</td><td>≥ 99%</td></tr>
+   <tr><td><b>LFM</b></td><td>潜在故障（気づかれずに残る故障）に対する覆い具合</td><td>≥ 60%</td><td>≥ 80%</td><td>≥ 90%</td></tr>
+   <tr><td><b>PMHF</b></td><td>ランダムHW故障で安全目標に違反する確率（1時間あたり）</td><td>&lt; 10<sup>-7</sup>/h</td><td>&lt; 10<sup>-7</sup>/h</td><td>&lt; 10<sup>-8</sup>/h</td></tr></table></div>
+   <p style="font-size:13.5px">1 FIT＝10<sup>9</sup>時間に1回の故障。10<sup>-7</sup>/h＝100 FIT、10<sup>-8</sup>/h＝10 FIT。目標値の扱いの詳細は規格の原文で確認してください。</p>
+   <h4>実務のポイント</h4>
+   <ul><li>FMEDAの精度は<b>故障率データと故障モードの割り当て</b>で決まる。楽観的な値を使うと、指標がよく見えすぎる</li>
+   <li>目標は<b>安全目標ごと・アイテム全体</b>で評価する。部品単体の値だけでは判断できない</li>
+   <li>安全メカニズム自体の故障（潜在故障）を見落とさない</li></ul>`},
+ {id:'a3',menu:'第3話',no:'3',part:'応用編',title:'ソフトウェアの機能安全',sub:'干渉からの自由を示す',
+  panels:[
+   {s:'full',bg:'warm',b:[['haruto','l','AEB ECUに、<strong>走行ログの記録</strong>機能も載せたいと言われました。ログ記録はQMでいいですよね？'],['minami','r','ログ記録自体はQMでいい。でも、同じマイコンの<em>ASIL Cの制動判断</em>を邪魔しないって言える？']],c:[['haruto','think','l'],['minami','normal','r']]},
+   {s:'half',bg:'dark',b:[['haruto','c','ログ記録がメモリを壊したり、CPUを独占したりしたら……！']],c:[['haruto','shock','c']],sfx:['ギクッ','pos-tr','teal']},
+   {s:'half',bg:'tone',b:[['minami','c','それを防いで、<em>干渉からの自由</em>を示せれば、ASILの違うソフトウェアが共存できる。示せなければ、全部をASIL Cで作ることになるの。']],c:[['minami','confident','c']]},
+   {s:'full',bg:'',html:PARTITION,cap:'▲ ASILの異なるソフトウェアの共存。メモリ・時間・通信の3つの面で干渉を防ぐ'},
+   {s:'full',bg:'flash',b:[['ken','l','評価部としては、<strong>干渉させる試験</strong>（メモリ破壊や過負荷を起こす）も計画しないといけないですね。'],['minami','r','その通り！ 作り込みと確かめの両方が要るよ。']],c:[['ken','surprised','l'],['minami','smile','r']]}
+  ],
+  lab:'sortffi',
+  lesson:`<h4>干渉からの自由（ISO 26262-6）</h4>
+   <p>ASILの異なるソフトウェア要素が同じ環境で動くとき、低いASIL（またはQM）の要素が、高いASILの要素を<b>邪魔しない</b>ことを示します。示せない場合は、共存するすべての要素を<b class="k">最も高いASIL</b>で開発する必要があります。</p>
+   <div class="tablewrap"><table><tr><th>干渉の種類</th><th>例</th><th>対策の例</th></tr>
+   <tr><td><b>メモリ</b></td><td>他の要素のデータを書き換える</td><td>メモリ保護（MPU）、パーティション</td></tr>
+   <tr><td><b>時間と実行</b></td><td>CPUの独占、デッドロック、実行順の乱れ</td><td>時間監視、ウォッチドッグ、スケジューリング</td></tr>
+   <tr><td><b>情報のやり取り</b></td><td>データの化け・欠落・遅延・順序の誤り</td><td>CRC、カウンタ、タイムアウトによる通信の保護</td></tr></table></div>
+   <h4>ソフトウェア開発の流れ（概要）</h4>
+   <p>ソフトウェア安全要求 → アーキテクチャ設計 → ユニット設計・実装 → ユニット検証 → 統合・検証 → 組み込みソフトウェアの試験。各段階でASILに応じた手法（例：構造カバレッジの指標、静的解析、コーディング規約）を選びます。</p>`},
+ {id:'a4',menu:'第4話',no:'4',part:'応用編',title:'サプライヤとの連携',sub:'DIAと安全マニュアル',
+  panels:[
+   {s:'full',bg:'tone',n:'Tier1サプライヤとの打ち合わせ。',b:[['lin','r','当社のレーダは<em>SEooC</em>として、特定の車両を想定せずにASIL Bで開発しています。'],['haruto','l','じゃあ、そのまま使えますね！']],c:[['haruto','smile','l'],['lin','confident','r']]},
+   {s:'half',bg:'warm',b:[['minami','c','待って。SEooCは<strong>想定した前提</strong>の上で開発されてる。その前提が、うちの車で成り立つか確かめた？']],c:[['minami','think','c']]},
+   {s:'half',bg:'warm',b:[['lin','c','<strong>安全マニュアル</strong>に、前提と使い方の条件を書いてあります。たとえば「車両側で電源電圧を監視すること」。']],c:[['lin','normal','c']]},
+   {s:'full',bg:'',html:DIA,cap:'▲ OEMとサプライヤの役割分担を、DIA（開発インタフェース合意書）で取り決める'},
+   {s:'full',bg:'flash',b:[['haruto','l','誰が何をやって、何を渡すのか。最初に<em>DIA</em>で決めておけば、抜けも重なりも防げるんだ！'],['lin','r','前提の確認も、DIAの中に入れておきましょう！']],c:[['haruto','confident','l'],['lin','smile','r']]}
+  ],
+  lesson:`<h4>DIA（開発インタフェース合意書、ISO 26262-8）</h4>
+   <ul><li>OEMとサプライヤの間で、<b>機能安全の活動の責任分担</b>、<b>交換する作業成果物</b>、窓口、スケジュールなどを取り決める</li>
+   <li>誰が何を確認するのか（確認方策の担当）も含める</li></ul>
+   <h4>SEooC（Safety Element out of Context）</h4>
+   <ul><li>特定の車両を想定せずに、<b>前提（想定した使われ方・要求）</b>を置いて開発された要素</li>
+   <li>統合する側（OEM）は、<b class="k">その前提が自分の車両で成り立つか</b>を確認する必要がある</li>
+   <li>前提や使用条件は<b>安全マニュアル</b>にまとめて提供される</li></ul>
+   <h4>そのほかの支援プロセス（ISO 26262-8）</h4>
+   <ul><li><b>ソフトウェアツールの信頼性</b>：コンパイラやテストツールの誤りが安全に影響しないか評価する</li>
+   <li><b>構成管理・変更管理</b>：何を変えたか、その影響をどう確認したかを残す</li></ul>`},
+ {id:'a5',menu:'第5話',no:'5',part:'応用編',title:'確認方策と安全ケース、そして量産後',sub:'「作った」と「確かめた」を示し、出荷後も守る',
+  panels:[
+   {s:'full',bg:'tone',n:'量産判断の前。',b:[['kuroda','r','機能安全アセスメントの準備はできているかね？ アセッサーはミナミ君だ。設計チームから独立しているからな。'],['haruto','l','はい！ 安全ケースにまとめてあります。']],c:[['haruto','confident','l'],['kuroda','normal','r']]},
+   {s:'half',bg:'warm',b:[['minami','c','アセッサーとして聞くね。<em>製品</em>が安全なだけじゃなく、<em>プロセス</em>どおりに作られ、<em>独立に確認</em>された証拠はある？']],c:[['minami','think','c']]},
+   {s:'half',bg:'sun',b:[['haruto','c','3つの面で論じてあります！ GSNで図にしました。']],c:[['haruto','smile','c']],sfx:['ドン！','pos-tr','red']},
+   {s:'full',bg:'',d:'fsCase',cap:'▲ 安全ケースのトップ構造の例（GSNで表したもの）。プロダクト・プロセス・確認の3面で論じる'},
+   {s:'full',bg:'warm',b:[['kuroda','r','出荷したら終わり、ではないぞ。生産での安全の維持、市場での不具合の監視、ソフトウェア更新の影響確認も必要だ。'],['haruto','l','<em>ライフサイクル全体</em>で守り続けるんですね。']],c:[['haruto','think','l'],['kuroda','confident','r']]},
+   {s:'full',bg:'flash',b:[['haruto','c','見積もる、分ける、数える、守る、示す。機能安全は、<strong>みんなで安全をつないでいくこと</strong>なんだ！','shout']],c:[['haruto','confident','c']],sfx:['ドン！','pos-tr','red']},
+   {s:'full',bg:'tone',n:'――応用編 おわり。'}
+  ],
+  lesson:`<h4>安全ケース</h4>
+   <ul><li>ISO 26262は、作業成果物から集めた根拠にもとづいて機能安全の達成を論じる<b>安全ケース</b>の作成を求めています</li>
+   <li>根拠を並べるだけでなく、<b class="k">なぜそれで十分かという論証</b>まで示すことが大切。GSN（Goal Structuring Notation）は、その論証を図にする代表的な記法です</li></ul>
+   <h4>生産・運用・サービス・廃棄（ISO 26262-7）</h4>
+   <ul><li><b>生産</b>：設計した安全が、量産でも維持されるようにする（工程での検査、特別な特性の管理）</li>
+   <li><b>運用・サービス</b>：市場での不具合情報の監視、整備手順、ソフトウェア更新時の影響確認</li>
+   <li><b>廃棄</b>：安全に関わる機能を適切に停止させる</li></ul>
+   <h4>規格の動向</h4>
+   <p style="font-size:14px">本講座は現行の第2版（ISO 26262:2018）にもとづいています。第3版の準備が進んでおり、2026年10月には一部のパートのDIS（国際規格案）投票が始まっています。改訂の内容は、発行後に原文で確認してください。</p>`}
+];
+const FSA_QUIZ=[
+ {q:'ASIL Cの要求をB(C)+A(C)に分解した。分解の前提として必ず示すべきことは？',o:['2つの要素のコストが同じである','2つの要素が十分に独立している（従属故障がない）','2つの要素が同じサプライヤ製である','ASIL Cの要求を削除した'],a:1,e:'ASIL分解は<b>要素の十分な独立性</b>が前提です。共通の電源などによる従属故障がないことを、従属故障解析（DFA）で示します。'},
+ {q:'ASIL分解をした場合のハードウェアメトリクスの扱いとして正しいのは？',o:['分解後の低いASILの目標値で評価してよい','元のASILの目標値のまま評価する','メトリクスの評価は不要になる','要素ごとに自由に決めてよい'],a:1,e:'分解しても、<b>ハードウェアメトリクスとランダムハードウェア故障の評価は元のASILのまま</b>です。'},
+ {q:'FMEDAで、安全メカニズムの診断カバレッジを上げると、主にどうなる？',o:['SPFMが上がり、残余故障が減る','故障率そのものが下がる','ASILが下がる','LFMだけが下がる'],a:0,e:'診断カバレッジが上がると、覆いきれない<b>残余故障</b>が減り、<b>SPFMが上がり</b>、PMHFも下がります。'},
+ {q:'ASIL CのソフトウェアとQMのソフトウェアを同じマイコンで動かす。適切なのは？',o:['QMなので特に何もしない','干渉からの自由（メモリ・時間・通信）を示す。示せなければ全体をASIL Cで開発する','ASIL Cのソフトウェアを QM に下げる','別々のマイコンでなければ絶対に不可'],a:1,e:'<b>干渉からの自由</b>を示せれば、ASILの異なるソフトウェアが共存できます。示せない場合は最も高いASILで開発します。'},
+ {q:'SEooCとして開発されたサプライヤのレーダを使うとき、OEMが行うべきことは？',o:['サプライヤの責任なので確認しない','安全マニュアルの前提や使用条件が、自社の車両で成り立つか確認する','ASILを自由に上げ下げする','安全マニュアルは読まずに、試験だけを行う'],a:1,e:'SEooCは<b>前提を置いて</b>開発されています。その前提が車両で成り立つことを、統合する側が確認します。'},
+ {q:'機能安全の活動として、出荷後にも必要なものはどれ？',o:['特にない','市場での不具合の監視や、ソフトウェア更新時の影響確認','HARAの削除','安全ケースの破棄'],a:1,e:'ISO 26262-7は<b>生産・運用・サービス・廃棄</b>も扱います。ライフサイクル全体で安全を守り続けます。'}
+];
+
+/* ---------- 演習（機能安全シリーズ） ---------- */
+function labFtti(el){
+  const st={ftti:200,fdti:60,frti:100};
+  el.innerHTML=`<span class="tag">やってみよう｜FTTIに収める</span>
+   <p class="q">故障の検出と反応にかかる時間を変えて、FTTIに収まるか確かめよう（数値は練習用の例です）。</p>
+   <div class="sl"><label>FTTI（故障から危険事象までの許容時間）<b id="v1"></b><input type="range" id="r1" min="100" max="400" step="10"></label>
+   <label>FDTI（検出までの時間）<b id="v2"></b><input type="range" id="r2" min="10" max="300" step="10"></label>
+   <label>FRTI（安全状態へ移るまでの時間）<b id="v3"></b><input type="range" id="r3" min="10" max="300" step="10"></label></div>
+   <div class="tl" id="tl"></div>
+   <div class="coach"><div class="face" id="tf"></div><div class="bub" id="ts"></div></div>`;
+  const r=['ftti','fdti','frti'];
+  r.forEach((k,i)=>{const e=el.querySelector('#r'+(i+1));e.value=st[k];e.oninput=()=>{st[k]=+e.value;show();};});
+  const show=()=>{
+    r.forEach((k,i)=>el.querySelector('#v'+(i+1)).textContent=st[k]+' ms');
+    const tot=st.fdti+st.frti, max=Math.max(st.ftti,tot)*1.1, ok=tot<=st.ftti;
+    const pc=v=>v/max*100;
+    el.querySelector('#tl').innerHTML=`<div class="tlrow"><span>時間</span><div class="tlbar"><div style="width:${pc(st.fdti)}%;background:#fff1c9">FDTI</div><div style="width:${pc(st.frti)}%;background:#e8f2fb">FRTI</div><i style="left:${pc(st.ftti)}%"><em>FTTI</em></i></div></div>
+      <div class="tlres ${ok?'ok':'ng'}">FDTI＋FRTI＝${tot} ms ${ok?'≦':'＞'} FTTI ${st.ftti} ms　${ok?'✅ 収まっている':'❌ 間に合わない'}</div>`;
+    el.querySelector('#tf').innerHTML=face('minami',ok?'smile':'troubled');
+    el.querySelector('#ts').innerHTML=ok?'FTTIの中に収まった！ 実際には、ばらつきや最悪のケースも考えて<strong>余裕</strong>を持たせるよ。':'このままだと、安全状態に移る前に<strong>危険事象になりうる</strong>。検出を速くする（監視周期を短くする）か、反応を速くする設計が必要だね。';
+  };
+  show();
+}
+const SORTS={
+  sortfault:{title:'やってみよう｜故障を分類する',q:'次の例は「ランダムハードウェア故障」と「系統的故障」のどちら？ ボタンを押して分類してみよう。',
+    cats:['ランダムハードウェア故障','系統的故障'],
+    items:[['コンデンサの経年劣化によるオープン',0],['仕様書に書かれた制動判断の閾値の誤記',1],['宇宙線によるメモリのビット化け',0],['ソフトウェアの配列の範囲外アクセス',1],['はんだクラックによる接触不良',0],['低温時の挙動を要求に書き漏らした',1],['コンパイラの誤りによる誤ったコード生成',1]],
+    done:'ランダム故障は<strong>確率と安全メカニズム</strong>で、系統的故障は<strong>プロセス・レビュー・検証</strong>で。ツールの誤りも系統的故障の原因になるから、ISO 26262-8でツールの信頼性を評価するんだよ。'},
+  sortffi:{title:'やってみよう｜干渉の種類を見分ける',q:'QMのログ記録が、ASIL Cの制動判断を邪魔する例です。干渉の種類はどれ？',
+    cats:['メモリ','時間と実行','情報のやり取り'],
+    items:[['ログ記録のバグで、制動判断の変数を上書きする',0],['ログ記録が無限ループに入り、CPUを独占する',1],['共有バッファのデータが途中で書き換わり、制動判断が古い値を読む',2],['ログ記録がスタックを使い果たし、隣の領域を壊す',0],['ログ記録が割り込みを長時間禁止し、制動判断の周期が遅れる',1],['ログ記録から送るメッセージの順序が入れ替わる',2]],
+    done:'メモリは<strong>メモリ保護</strong>、時間は<strong>時間監視・ウォッチドッグ</strong>、情報のやり取りは<strong>CRC・カウンタ・タイムアウト</strong>で守る。3つの面をそろえて示すのが「干渉からの自由」だよ。'}
+};
+function labSort(el,key){
+  const S=SORTS[key];let ans={};
+  el.innerHTML=`<span class="tag">${S.title}</span><p class="q">${S.q}</p><div class="sorts" id="so"></div><div class="tip" id="sc"></div>
+   <div class="coach" id="sd" style="display:none"><div class="face">${face('minami','smile')}</div><div class="bub">${S.done}</div></div>`;
+  const show=()=>{
+    el.querySelector('#so').innerHTML=S.items.map((it,i)=>{const a=ans[i];const st=a===undefined?'':(a===it[1]?'ok':'ng');
+      return `<div class="srow ${st}"><span>${it[0]}</span><div class="chips">${S.cats.map((c,j)=>`<button class="chip ${a===j?'on':''}" data-i="${i}" data-j="${j}">${c}</button>`).join('')}</div>${st?`<em>${st==='ok'?'⭕':'❌ 正解：'+S.cats[it[1]]}</em>`:''}</div>`;}).join('');
+    const n=Object.keys(ans).length,c=Object.entries(ans).filter(([i,a])=>S.items[i][1]===a).length;
+    el.querySelector('#sc').innerHTML=`${n} / ${S.items.length} 問　正解 ${c}`;
+    el.querySelector('#sd').style.display=n===S.items.length?'flex':'none';
+  };
+  el.addEventListener('click',e=>{const b=e.target.closest('[data-j]');if(!b)return;const i=+b.dataset.i;if(ans[i]!==undefined)return;ans[i]=+b.dataset.j;show();});
+  show();
+}
+function labDecomp2(el){
+  const P={C:[['B','A'],['C','QM']],D:[['B','B'],['C','A'],['D','QM']]};
+  let base='C',pi=0,shared=true;
+  el.innerHTML=`<span class="tag">やってみよう｜ASIL分解と独立性</span>
+   <p class="q">元のASILと分解パターンを選び、電源の構成を切り替えてみよう。</p>
+   <div class="chips" id="db"></div><div class="chips" id="dp"></div><div class="chips" id="dw"></div>
+   <div class="arch" id="da"></div>
+   <div class="coach"><div class="face" id="df"></div><div class="bub" id="ds"></div></div>`;
+  const lab=a=>a==='QM'?`QM(${base})`:`ASIL ${a}(${base})`;
+  const show=()=>{
+    el.querySelector('#db').innerHTML=['C','D'].map(a=>`<button class="chip ${a===base?'on':''}" data-b="${a}">元のASIL ${a}</button>`).join('');
+    el.querySelector('#dp').innerHTML=P[base].map((p,i)=>`<button class="chip ${i===pi?'on':''}" data-p="${i}">${lab(p[0])} ＋ ${lab(p[1])}</button>`).join('');
+    el.querySelector('#dw').innerHTML=`<button class="chip ${shared?'on':''}" data-w="1">電源：共通</button><button class="chip ${!shared?'on':''}" data-w="0">電源：別系統＋監視</button>`;
+    const p=P[base][pi];
+    el.querySelector('#da').innerHTML=`<div class="ar-req">安全要求：物標情報の妥当性を確認する（ASIL ${base}）</div>
+      <div class="ar-ch"><div class="ch"><b>カメラ系</b>${lab(p[0])}</div><div class="ch"><b>レーダ系</b>${lab(p[1])}</div></div>
+      <div class="ar-pw ${shared?'bad':'good'}">${shared?'⚡ 共通の電源 → 両系統が同時に止まるおそれ（従属故障）':'⚡ 別系統の電源＋電圧監視 → 共通原因を分離'}</div>`;
+    el.querySelector('#df').innerHTML=face('minami',shared?'troubled':'smile');
+    el.querySelector('#ds').innerHTML=shared?'このままでは<strong>独立性が示せない</strong>。DFAで共通原因（電源・クロック・同じソフトウェア部品など）を洗い出して、分離や監視で対策しよう。':`独立性の見通しが立ったね。ただし<em>ハードウェアメトリクスとランダムハードウェア故障の評価は、元のASIL ${base}のまま</em>だよ。`;
+  };
+  el.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;if(b.dataset.b){base=b.dataset.b;pi=0;}if(b.dataset.p!==undefined)pi=+b.dataset.p;if(b.dataset.w!==undefined)shared=b.dataset.w==='1';show();});
+  show();
+}
+function labFmeda(el){
+  const parts=[{n:'マイコン',l:100,dc:0.9},{n:'電源IC',l:40,dc:0.9},{n:'センサインタフェース',l:30,dc:0.6},{n:'CANトランシーバ',l:20,dc:0.99}];
+  const sm={n:'監視IC（安全メカニズム）',l:10,ldc:0.6};
+  const T={B:[90,60,100],C:[97,80,100],D:[99,90,10]};let asil='C';
+  el.innerHTML=`<span class="tag">やってみよう｜ミニFMEDA</span>
+   <p class="q">部品ごとの診断カバレッジ（DC）を変えて、SPFM・LFM・PMHFが目標を満たすか確かめよう。<small>（学習用に大きく簡略化したモデルです。安全故障の割合は0とし、PMHFは残余故障と潜在故障の故障率の和で近似しています）</small></p>
+   <div class="chips" id="fa"></div>
+   <div class="tablewrap"><table class="fm" id="ft"></table></div>
+   <div class="fmres" id="fr"></div>
+   <div class="coach"><div class="face" id="ff"></div><div class="bub" id="fs"></div></div>`;
+  const opt=(v,arr)=>arr.map(x=>`<option value="${x}" ${x===v?'selected':''}>${Math.round(x*100)}%</option>`).join('');
+  const show=()=>{
+    el.querySelector('#fa').innerHTML=['B','C','D'].map(a=>`<button class="chip ${a===asil?'on':''}" data-a="${a}">目標：ASIL ${a}</button>`).join('');
+    let tot=sm.l,res=0;parts.forEach(p=>{tot+=p.l;res+=p.l*(1-p.dc);});
+    const lat=sm.l*(1-sm.ldc);
+    const spfm=(1-res/tot)*100, lfm=(1-lat/(tot-res))*100, pmhf=res+lat;
+    el.querySelector('#ft').innerHTML=`<tr><th>部品</th><th>故障率 (FIT)</th><th>診断カバレッジ</th><th>残余故障 (FIT)</th></tr>`+
+      parts.map((p,i)=>`<tr><td>${p.n}</td><td>${p.l}</td><td><select data-i="${i}">${opt(p.dc,[0.6,0.9,0.97,0.99])}</select></td><td>${(p.l*(1-p.dc)).toFixed(1)}</td></tr>`).join('')+
+      `<tr><td>${sm.n}</td><td>${sm.l}</td><td>潜在故障の検出 <select data-s="1">${opt(sm.ldc,[0,0.6,0.9,0.99])}</select></td><td>潜在 ${lat.toFixed(1)}</td></tr>`;
+    const t=T[asil];const ok=[spfm>=t[0],lfm>=t[1],pmhf<t[2]];
+    el.querySelector('#fr').innerHTML=[['SPFM',spfm.toFixed(1)+'%','≥ '+t[0]+'%',ok[0]],['LFM',lfm.toFixed(1)+'%','≥ '+t[1]+'%',ok[1]],['PMHF（近似）',pmhf.toFixed(1)+' FIT','< '+t[2]+' FIT',ok[2]]]
+      .map(m=>`<div class="${m[3]?'ok':'ng'}"><small>${m[0]}</small><b>${m[1]}</b><span>目標 ${m[2]} ${m[3]?'✅':'❌'}</span></div>`).join('');
+    const all=ok.every(x=>x);
+    el.querySelector('#ff').innerHTML=face('minami',all?'smile':'think');
+    el.querySelector('#fs').innerHTML=all?`ASIL ${asil}の目標をすべて満たした！ 実際のFMEDAでは、故障モードごとの割り当てや故障率データの根拠も厳しく確認されるよ。`:
+      `まだ足りない指標がある。<strong>故障率の大きい部品</strong>の診断カバレッジを上げるのが効くよ。LFMが足りなければ、<strong>安全メカニズム自体の故障</strong>を見つける仕組み（起動時の自己診断など）を考えよう。`;
+  };
+  el.addEventListener('change',e=>{const s=e.target;if(s.dataset.i!==undefined)parts[+s.dataset.i].dc=+s.value;if(s.dataset.s)sm.ldc=+s.value;show();});
+  el.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b){asil=b.dataset.a;show();}});
+  show();
+}
+
+const FS_RECAP_B={title:'GSN & D-Caseシリーズとの関係',cards:[['同じ会社の別講座','ハルトたちが登場する「マンガで学ぶ GSN & D-Case」とは別の講座です。どちらからでも読めます'],['安全ケースの道具','GSNは、機能安全の安全ケースを図にする道具の一つ。応用編第5話で登場します'],['SOTIFとの違い','故障がなくても起きる危険（性能限界など）は、ISO 21448（SOTIF）が扱います']],story:''};
+Object.assign(EDS,{
+  fsb:{chapters:FSB_CHAPTERS,roles:{haruto:'ADAS制御開発・入社4年目。AEBの新しいECUの担当になり、機能安全に初めて取り組む。',minami:'安全アーキテクト。機能安全マネージャーとして社内の機能安全を推進する先輩。',kuroda:'開発部長。量産判断の責任者。「故障したら、どうなる？」が口ぐせ。',ken:'車両評価部。実車試験のプロ。試験で何を確かめるべきかを問い続ける。',lin:'Tier1サプライヤのレーダ担当。SEooCとして開発したレーダを提案する。'},quiz:FSB_QUIZ,brand:'機能安全',h1:'マンガで学ぶ<br><span class="r">機能安全</span>',kicker:'R&amp;Dエンジニアのための e-Learning　ISO 26262 入門',
+    sub:'基礎編 〜壊れても、危なくしない〜',trio:[['kuroda','think'],['haruto','confident'],['minami','smile']],cast:['haruto','minami','kuroda','ken'],
+    recap:null,
+    goalsTitle:'基礎編で身につくこと（約30分）',
+    goals:[['わかる','機能安全とは何か、品質との違い、規格の全体像（第1話）'],['見積もる','HARAでS・E・Cを評価し、ASILと安全目標を決める（第2話）'],['落とし込む','安全目標を要求に詳しくし、安全状態とFTTIで守る（第3話）'],['見分ける','ランダム故障と系統的故障、ASILで変わること（第4・5話）']],
+    goalsNote:'プロローグ → 第1〜5話 → エピローグ → 確認テスト（QN問）。各話にまとめノート、3つの演習があります。現行のISO 26262:2018（第2版）にもとづく入門です。',
+    cheatTitle:'基礎編の4つのキーワード',
+    cheat:[['不合理なリスク','ゼロではなく「不合理なリスクがない」こと。故障を前提に設計する'],['ASIL','S・E・Cで見積もる。判断理由を記録に残す'],['安全状態とFTTI','検出＋反応の時間をFTTIの中に収める'],['2種類の故障','ランダム故障は数値と安全メカニズム、系統的故障はプロセスで防ぐ']],
+    footer:'',next:'明日からの一歩：担当している機能について、「壊れたら何が起きるか」を3つ書き出し、S・E・Cを仮に付けてみましょう。',
+    hint:'特に第2話の“S・E・C”と第4話の“故障の種類”がカギだよ。」',
+    src:`ISO 26262:2018（第2版） ／ ISO/DIS 26262-3（第3版の国際規格案、2026年10月にDIS投票開始） <a href="https://genorma.com/en/standards/iso-dis-26262-3/amp">genorma.com</a><br>`,
+    links:[['応用編','ASIL分解とDFA、FMEDAとハードウェアメトリクス、ソフトウェアの干渉からの自由、DIAとSEooC、安全ケースと量産後','FSA','lin'],['GSN & D-Case 基礎編','安全の論証を「観点」で組み立てる。安全ケースを図にする方法を学ぶ','BASIC','minami']]},
+  fsa:{chapters:FSA_CHAPTERS,roles:{haruto:'ADAS制御開発・入社4年目。AEBの新しいECUの担当になり、機能安全に初めて取り組む。',minami:'安全アーキテクト。機能安全マネージャーとして社内の機能安全を推進する先輩。',kuroda:'開発部長。量産判断の責任者。「故障したら、どうなる？」が口ぐせ。',ken:'車両評価部。実車試験のプロ。試験で何を確かめるべきかを問い続ける。',lin:'Tier1サプライヤのレーダ担当。SEooCとして開発したレーダを提案する。'},quiz:FSA_QUIZ,brand:'機能安全',h1:'マンガで学ぶ<br><span class="r">機能安全</span>',kicker:'R&amp;Dエンジニアのための e-Learning　ISO 26262 実践',
+    sub:'応用編 〜量産設計で使う手法〜',trio:[['lin','smile'],['haruto','confident'],['minami','smile']],cast:['haruto','minami','kuroda','ken','lin'],
+    recap:{title:'基礎編のおさらい',cards:[['不合理なリスク','故障を前提に設計し、不合理なリスクがないことを示す'],['ASILと安全目標','S・E・Cで見積もり、安全目標から要求へ詳しくする'],['安全状態とFTTI／2種類の故障','検出＋反応をFTTIに収める。ランダム故障は数値、系統的故障はプロセス']],
+      story:'前回までのあらすじ：機能安全の基本を学び、HARAのレビューを乗り越えたハルト。いよいよ量産に向けた設計が始まる――。'},
+    goalsTitle:'応用編で身につくこと（約30分）',
+    goals:[['分ける','ASIL分解と従属故障解析（第1話）'],['数える','FMEDAとSPFM・LFM・PMHF（第2話）'],['守る','ソフトウェアの干渉からの自由（第3話）'],['つなぐ・示す','DIAとSEooC、安全ケースと量産後の活動（第4・5話）']],
+    goalsNote:'各話にまとめノート、3つの演習、最後に確認テスト（QN問）があります。基礎編を先に読むと、ぐっとわかりやすくなります。',
+    cheatTitle:'応用編の4つの動詞',
+    cheat:[['分ける','ASIL分解したら、独立性（従属故障がないこと）をDFAで示す。メトリクスは元のASILのまま'],['数える','FMEDAで故障率と診断カバレッジから、SPFM・LFM・PMHFを計算する'],['守る','ASILの異なるソフトウェアは、メモリ・時間・通信の干渉からの自由を示す'],['つなぐ・示す','DIAで役割を決め、SEooCの前提を確認する。安全ケースで論じ、出荷後も守る']],
+    footer:'',next:'明日からの一歩：担当ECUの中で「ASILの異なるソフトウェアが同居しているか」「共通の電源やクロックを使っている冗長要素がないか」を確認してみましょう。',
+    hint:'特に第1話の“独立性”と第3話の“干渉からの自由”がカギだよ。」',
+    src:`ISO 26262:2018（第2版） ／ ISO/DIS 26262-3（第3版の国際規格案、2026年10月にDIS投票開始） <a href="https://genorma.com/en/standards/iso-dis-26262-3/amp">genorma.com</a><br>※ハードウェアメトリクスの目標値は、ISO 26262-5:2018の表にもとづく一般的な値です。演習のFMEDAは学習用の簡略モデルです。<br>`,
+    links:[['機能安全 基礎編','機能安全とは、HARAとASIL、安全目標から要求へ、故障の種類','FSB','haruto'],['GSN & D-Case 機能安全編','安全目標・安全メカニズム・ASIL分解・確認方策を、GSNで論証する','FUSA','kuroda']]}
+});
+
+const ED=EDS[EDITION]||null;
+if(ED){CHAPTERS.splice(0,CHAPTERS.length,{id:'cover',menu:'表紙'},...ED.chapters,{id:'quiz',menu:'確認テスト'});}
+CHAPTERS.splice(CHAPTERS.findIndex(c=>c.id==='quiz'),0,{id:'glossary',menu:'用語集'});
+
+/* =========================================================
+   レンダリング
+   ========================================================= */
+const $book=document.getElementById('book');
+let visited=new Set();
+try{visited=new Set(JSON.parse(localStorage.getItem('gsnManga.visited.'+EDITION)||'[]'));}catch(e){}
+function saveVisited(){try{localStorage.setItem('gsnManga.visited.'+EDITION,JSON.stringify([...visited]));}catch(e){}}
+
+function renderPanel(p){
+  let h=`<div class="panel ${p.s||'full'} ${p.bg?'bg-'+p.bg:''}">`;
+  if(p.n) h+=`<div class="narr">${p.n}</div>`;
+  if(p.d){
+    const tree = p.d==='final'?FINAL:TREES[p.d];
+    h+=`<div class="gsnwrap">${gsn(tree,{label:p.cap})}</div>`;
+    if(p.cap) h+=`<div class="cap">${p.cap}</div>`;
+  }
+  if(p.html){h+=`<div class="gsnwrap htmlwrap">${p.html}</div>`;if(p.cap) h+=`<div class="cap">${p.cap}</div>`;}
+  if(p.b&&p.b.length){
+    h+='<div class="bubbles">';
+    p.b.forEach(([who,side,text,type])=>{h+=`<div class="bub ${side} ${type||''}"><span class="who">${CH[who].name}</span>${text}</div>`;});
+    h+='</div>';
+  }
+  if(p.c&&p.c.length){
+    h+='<div class="cast">';
+    const L=p.c.filter(x=>x[2]==='l'),R=p.c.filter(x=>x[2]==='r'),C=p.c.filter(x=>x[2]==='c');
+    if(C.length && !L.length && !R.length){
+      h+=`<div class="slot c">${face(C[0][0],C[0][1])}</div>`;
+    }else{
+      h+=L.length?`<div class="slot">${face(L[0][0],L[0][1],{flip:false})}</div>`:'<div class="slot"></div>';
+      h+=`<div class="mid">${p.prop==='papers'?PAPERS:''}</div>`;
+      h+=R.length?`<div class="slot">${face(R[0][0],R[0][1],{flip:true})}</div>`:'<div class="slot"></div>';
+    }
+    h+='</div>';
+  } else if(p.d) { h+='<div style="height:12px"></div>'; }
+  if(p.sfx) h+=`<div class="sfx ${p.sfx[1]} ${p.sfx[2]}">${p.sfx[0]}</div>`;
+  return h+'</div>';
+}
+
+function nodeLegend(){
+  const one=(n)=>{const k='stroke="#161616" stroke-width="2"',T=`<text x="70" y="33" text-anchor="middle" font-size="14" font-family="Noto Sans JP" font-weight="700">${n.x}</text>`;
+    const sh={G:`<rect x="6" y="6" width="128" height="44" fill="#fff" ${k}/>`,S:`<polygon points="20,6 134,6 120,50 6,50" fill="#eef7f7" ${k}/>`,
+      Sn:`<circle cx="70" cy="28" r="24" fill="#fff" ${k}/>`,C:`<rect x="6" y="10" width="128" height="36" rx="18" fill="#f6f9fb" ${k}/>`,
+      A:`<ellipse cx="66" cy="28" rx="58" ry="20" fill="#f6f9fb" ${k}/><text x="124" y="54" font-family="Dela Gothic One" font-size="14">A</text>`,
+      J:`<ellipse cx="66" cy="28" rx="58" ry="20" fill="#f6f9fb" ${k}/><text x="124" y="54" font-family="Dela Gothic One" font-size="14">J</text>`}[n.t];
+    return `<svg viewBox="0 0 140 58" style="width:130px;height:auto">${sh}${T.replace('x="70"',(n.t==='A'||n.t==='J')?'x="66"':'x="70"')}</svg>`;};
+  const rows=[
+    [{t:'G',id:'G',x:'主張'},'ゴール（Goal）','示したい<b>主張</b>。真偽を判定できる文で書く','主張'],
+    [{t:'S',id:'S',x:'分け方'},'戦略（Strategy）','ゴールを<b>どの観点で分解するか</b>','分け方'],
+    [{t:'Sn',id:'Sn',x:'根拠'},'ソリューション（Solution）','主張を直接支える<b>根拠</b>（試験報告・解析結果など）','根拠'],
+    [{t:'C',id:'C',x:'前提情報'},'コンテキスト（Context）','主張の<b>範囲や定義</b>（ODD、用語集、ハザードリスト）','前提情報'],
+    [{t:'A',id:'A',x:'仮定'},'仮定（Assumption）','証明せずに<b>置く仮定</b>','仮定'],
+    [{t:'J',id:'J',x:'理由'},'正当化（Justification）','その分け方・主張が<b>妥当である理由</b>','理由']
+  ];
+  let t='<div class="tablewrap"><table><tr><th style="width:150px">記号</th><th>名前</th><th>役割</th></tr>';
+  rows.forEach(r=>{t+=`<tr><td>${one(r[0])}</td><td><b>${r[1]}</b></td><td>${r[2]}</td></tr>`;});
+  t+=`<tr><td><svg viewBox="0 0 60 30" style="width:46px"><polygon points="30,3 44,15 30,27 16,15" fill="#fff" stroke="#161616" stroke-width="2"/></svg></td><td><b>未展開（Undeveloped）</b></td><td>まだ根拠が示されていないことを<b>明示</b>する印</td></tr></table></div>`;
+  return `<h4>GSNの基本要素</h4><p>GSNは英国発祥の記法で、現在は英国SCSC（Safety-Critical Systems Club）のワーキンググループがコミュニティ標準（2021年5月に第3版）として維持しています。</p>${t}
+   <p style="font-size:13.5px">矢印は2種類：<b>塗りつぶしの矢印</b>＝「支えられる（SupportedBy）」、<b>白抜きの矢印</b>＝「〜の文脈で（InContextOf）」。</p>
+   <h4>D-Caseとは</h4>
+   <p>D-Case（Dependability Case）は、JST CREST「DEOS」プロジェクトを起点に日本で研究開発された、<b class="k">ステークホルダー間の合意形成のための手法・ツール</b>です。GSNをベースに、</p>
+   <ul><li>誰と誰が合意するのか（<b>ステークホルダー</b>）を明確にする</li>
+   <li>開発時だけでなく<b>運用中の変化や障害対応</b>まで見据えて、説明責任を果たす</li>
+   <li>議論を「反論 → 修正」のサイクルで育てていく</li></ul>
+   <p>という考え方を大切にしています。本講座では、<b>「観点を与えることで議論と合意形成をしやすくする」</b>という私たちの実務のやり方を、GSN／D-Caseの共通の土台として学びます。</p>
+   <h4>GSNは「論証のモデル」</h4>
+   <p>GSNの図は、説明用の絵ではなく<b class="k">論証構造そのものをモデルとして持つ</b>ためのものです。モデルを中心に置き、試験報告や解析結果などの根拠（エビデンス）を、それぞれのゴールに<b>ID・版でトレース</b>していきます。</p>
+   <ul><li>根拠の版が変わったら、<b>どの主張に影響するか</b>をすぐにたどれる（応用編第2話）</li>
+   <li>用語や前提はモデルの<b>一か所で定義</b>し、各ゴールから参照する（二重定義にしない）</li></ul>`;
+}
+
+function chapterNav(i){
+  const prev=CHAPTERS[i-1],next=CHAPTERS[i+1];
+  return `<div class="nav">${prev?`<button class="btn alt" data-go="${prev.id}">← ${prev.menu}</button>`:'<span></span>'}${next?`<button class="btn" data-go="${next.id}">${next.menu} へ →</button>`:''}</div>`;
+}
+
+function xlinkBox(){
+  if(ED&&ED.links) return `<div class="xlink" style="display:block"><h4 style="margin-bottom:10px">あわせて読みたい</h4><div class="nexts">${ED.links.map(t=>`<div class="nx"><div class="face">${face(t[3],'smile')}</div><div><b>${t[0]}</b><p>${t[1]}</p><a class="btn" href="${URLS[t[2]]}" target="_blank" rel="noopener">読む →</a></div></div>`).join('')}</div></div>`;
+  if(ED) return `<div class="xlink"><div class="face">${face('minami','smile')}</div><div><h4>まだ基礎編を読んでいない人へ</h4><p>この編は、基礎編（ゴール分解・観点・用語・雛型）を前提に進みます。先に基礎編を読むと、ぐっとわかりやすくなります。</p><a class="btn alt" href="${BASIC_URL}" target="_blank" rel="noopener">基礎編を読む →</a></div></div>`;
+  const items=[['応用編','サプライヤ連携、変更の影響分析、運用とD-Case（Dependability Case）、規格・法規、組織への定着',ADV_URL,'lin'],
+               ['機能安全編（ISO 26262）','HARAとASIL、要求の詳細化とFTTI、ASIL分解と独立性、HWメトリクス、確認方策と安全ケース',FUSA_URL,'kuroda'],
+               ['SOTIF編（ISO 21448）','4つの領域、トリガー条件、受け入れ基準と妥当性確認目標、既知・未知シナリオ',SOTIF_URL,'ken']];
+  return `<div class="xlink" style="display:block"><h4 style="margin-bottom:10px">続編（各 約25分）</h4><div class="nexts">${items.map(t=>`<div class="nx"><div class="face">${face(t[3],'smile')}</div><div><b>${t[0]}</b><p>${t[1]}</p><a class="btn" href="${t[2]}" target="_blank" rel="noopener">読む →</a></div></div>`).join('')}</div></div>`;
+}
+function renderCover(){
+  const cast=ED?ED.cast:['haruto','minami','kuroda','ken'];
+  const trio=ED?ED.trio:[['kuroda','think'],['haruto','confident'],['minami','smile']];
+  const goals=ED?`<h3>${ED.goalsTitle}</h3>
+   <div class="three four">${ED.goals.map(g=>`<div><b>${g[0]}</b>${g[1]}</div>`).join('')}</div>
+   <p style="margin:12px 0 0;font-size:13.5px">${ED.goalsNote.replace('QN',QUIZ.length)}</p>`
+   :`<h3>この講座で身につくこと（約25分）</h3>
+   <div class="three">
+    <div><b>① ゴール分解</b>大きな主張を、根拠で確かめられる大きさの子ゴールに分ける</div>
+    <div><b>② 観点</b>分け方に名前をつけ、子ゴールを導出する。中身より先に観点で合意する</div>
+    <div><b>③ 言葉と雛型</b>異音同義語・同音異義語をなくし、雛型から考え始める</div>
+   </div>
+   <p style="margin:12px 0 0;font-size:13.5px">構成：プロローグ → 第1〜5話（各話にまとめノート、第3〜5話に演習）→ エピローグ → 確認テスト（${QUIZ.length}問）</p>`;
+  return `<div class="cover">
+    <span class="kicker">${ED&&ED.kicker?ED.kicker:'R&amp;Dエンジニアのための e-Learning'}</span>
+    <h1>${ED&&ED.h1?ED.h1:'マンガで学ぶ<br><span class="r">GSN</span> &amp; <span class="g">D-Case</span>'}</h1>
+    <div class="sub">${ED?ED.sub:'基礎編 〜「観点」で、安全の“納得”をつくる〜'}</div>
+    <div class="trio">${trio.map((t,n)=>`<div class="slot${n===1?' big':''}">${face(t[0],t[1],{flip:n===2})}</div>`).join('')}</div>
+  </div>
+  <div class="intro">${cast.map(k=>`<div class="card"><div class="face">${face(k,k==='kuroda'?'normal':'smile')}</div><div><h5>${CH[k].name}</h5><p>${ED&&ED.roles?ED.roles[k]:(k==='lin'?'Tier1サプライヤのレーダ担当。技術は確かだが、前提の伝え方に悩む。':CH[k].role)}</p></div></div>`).join('')}</div>
+  ${ED&&ED.recap?`<div class="goalsbox"><h3>${ED.recap.title}</h3><div class="three">${ED.recap.cards.map(c=>`<div><b>${c[0]}</b>${c[1]}</div>`).join('')}</div>${ED.recap.story?`<p style="margin:10px 0 0;font-size:13.5px">${ED.recap.story}</p>`:''}</div>`:''}
+  ${ED&&ED.recap===undefined?`<div class="goalsbox"><h3>基礎編のおさらい：3つの合言葉</h3><div class="three">
+    <div><b>分けるなら、観点から</b>戦略ノードに「〈観点〉ごとに議論する」。中身より先に観点で合意</div>
+    <div><b>1つの概念に、1つの言葉</b>異音同義語・同音異義語をなくし、用語集をCで参照</div>
+    <div><b>まず雛型、そして見直し</b>雛型で骨格をつくり、十分性・独立性・粒度をチェック</div></div>
+    <p style="margin:10px 0 0;font-size:13.5px">${ED.story}</p></div>`:''}
+  <div class="goalsbox">${goals}</div>
+  <p class="hintline">💡 わからない略語や用語は、<span class="demo">点線の下線</span>をタップすると説明が出ます。はじめて出てくる略語には、正式名称と意味を（　）で添えています。巻末には「用語集」もあります。</p>
+  <div class="start"><button class="btn" style="font-size:20px;padding:12px 30px" data-go="${CHAPTERS[1].id}">読みはじめる →</button></div>
+  ${ED?xlinkBox():''}`;
+}
+
+function renderChapter(ch,i){
+  let h=`<div class="chead"><div class="no">${/^\d+$/.test(ch.no)?'第<big>'+ch.no+'</big>話':'<big>'+ch.no+'</big>'}</div><div class="tt">${ch.part?`<div class="part">${ch.part}</div>`:''}<h2>${ch.title}</h2><p><span>${ch.sub}</span></p></div></div>`;
+  h+='<div class="page">'+ch.panels.map(renderPanel).join('')+'</div>';
+  if(ch.lab) h+=`<div class="lab" id="lab"></div>`;
+  if(ch.panels2) h+='<div class="page" style="margin-top:26px">'+ch.panels2.map(renderPanel).join('')+'</div>';
+  if(ch.lesson) h+=`<div class="lesson"><span class="tag">ミナミのまとめノート</span>${ch.lesson==='LESSON_NODES'?nodeLegend():ch.lesson}</div>`;
+  return h+chapterNav(i);
+}
+
+/* ---------- 演習1：観点セレクター ---------- */
+function labViewpoint(el){
+  el.innerHTML=`<span class="tag">やってみよう｜観点を選ぶ</span><p class="q">トップゴール「${TOP}」を分解します。観点を切り替えて、子ゴールがどう変わるか見てみよう。</p>
+   <div class="chips" id="vchips">${Object.entries(VIEWS).map(([k,v])=>`<button class="chip" data-v="${k}">${v.label}</button>`).join('')}</div>
+   <div class="labout"><div class="gsnwrap" id="vtree"></div><div class="coach"><div class="face" id="vface"></div><div class="bub" id="vsay"></div></div></div>`;
+  const show=k=>{const v=VIEWS[k];
+    el.querySelectorAll('.chip').forEach(c=>c.classList.toggle('on',c.dataset.v===k));
+    el.querySelector('#vtree').innerHTML=gsn(v.tree);
+    el.querySelector('#vface').innerHTML=face('minami',v.face);
+    el.querySelector('#vsay').innerHTML=v.say;centerDiagrams();};
+  el.querySelector('#vchips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(b)show(b.dataset.v);});
+  show('none');
+}
+
+/* ---------- 演習2：用語ゆれチェッカー ---------- */
+function labTerms(el){
+  const before=[
+    ['G2','前方の<span class="term t1" data-t="1">物標</span>を<span class="term t2" data-t="2">検知</span>できる'],
+    ['G3','前方の<span class="term t1" data-t="1">障害物</span>を<span class="term t2" data-t="2">検出</span>できる'],
+    ['G4','<span class="term t1" data-t="1">ターゲット</span>の種別を<span class="term t3" data-t="3">認識</span>できる'],
+    ['G5','<span class="term t4" data-t="4">システム</span>は減速指令を出力できる']
+  ];
+  const after=[
+    ['G2','前方の<span class="term fixed">物標</span>を<span class="term fixed">検知</span>できる','G3を統合'],
+    ['G3','前方の物標を検知できる','G2と同じ主張だった',1],
+    ['G4','前方の<span class="term fixed">物標</span>の種別を<span class="term fixed">認識</span>できる','「認識」は別概念として定義'],
+    ['G5','<span class="term fixed">AEB ECU</span>は減速指令を出力できる','「システム」を具体化']
+  ];
+  const tips={1:'<b style="color:#e8473f">異音同義語</b>：「物標」「障害物」「ターゲット」はすべて同じもの。どれか一つに統一しよう。',
+              2:'<b style="color:#1b8a8f">異音同義語</b>：「検知」と「検出」は同じ意味で使われている。一つに統一しよう。',
+              3:'<b style="color:#c08a00">要注意</b>：「認識」は検知と似ているけど、種別まで判定するなら<b>別の概念</b>。統一せず、定義して区別しよう。',
+              4:'<b style="color:#6b5b95">同音異義語</b>：「システム」は人によって車両・AEBシステム・ECUのどれにもなる。具体的な言葉にしよう。'};
+  const draw=(rows)=>rows.map(r=>`<div class="gcard ${r[3]?'merged':''}"><span class="gid">${r[0]}</span><span>${r[1]}</span>${r[2]?`<span class="note">${r[2]}</span>`:''}</div>`).join('');
+  el.innerHTML=`<span class="tag">やってみよう｜言葉をそろえる</span>
+   <p class="q">ハルトのゴール案です。下線の言葉をタップして「ゆれ」の種類を確かめてから、用語集を当てはめてみよう。</p>
+   <div class="goals" id="tg">${draw(before)}</div>
+   <div class="tip" id="ttip">👆 下線の言葉をタップ</div>
+   <div style="display:flex;gap:10px;flex-wrap:wrap;margin:8px 0 4px"><button class="btn" id="tfix">用語集を当てはめる</button><button class="btn alt" id="treset">元に戻す</button></div>
+   <div class="gloss" id="tgl"><div class="lesson" style="margin-top:22px"><span class="tag">用語集 AEB-GL（抜粋）</span>
+    <div class="tablewrap"><table><tr><th>用語</th><th>定義</th><th>使わない言葉</th></tr>
+    <tr><td><b>物標</b></td><td>前方センサが捉える対象（車両・歩行者・自転車など）</td><td>障害物、ターゲット、対象物</td></tr>
+    <tr><td><b>検知</b></td><td>物標の存在と位置を捉えること</td><td>検出</td></tr>
+    <tr><td><b>認識</b></td><td>検知した物標の種別まで判定すること（検知とは区別）</td><td>—</td></tr>
+    <tr><td><b>AEBシステム</b></td><td>前方センサ／AEB ECU／ブレーキアクチュエータの総体</td><td>システム（単独では使わない）</td></tr>
+    <tr><td><b>AEB ECU</b></td><td>制動判断と減速指令を担う制御ユニット</td><td>システム、コントローラ</td></tr></table></div>
+    <div class="coach" style="margin-top:12px"><div class="face">${face('minami','smile')}</div><div class="bub">4つあったゴールは、実は<strong>3つ</strong>だった！ 言葉をそろえると重複が消えて、「認識」のように<em>本当に別の主張</em>がはっきりするの。</div></div>
+   </div></div>`;
+  const tg=el.querySelector('#tg'),tip=el.querySelector('#ttip'),gl=el.querySelector('#tgl');
+  tg.addEventListener('click',e=>{const t=e.target.closest('.term');if(t&&t.dataset.t)tip.innerHTML=tips[t.dataset.t];});
+  el.querySelector('#tfix').onclick=()=>{tg.innerHTML=draw(after);tip.innerHTML='✅ 用語集どおりにそろえました。';gl.classList.add('show');};
+  el.querySelector('#treset').onclick=()=>{tg.innerHTML=draw(before);tip.innerHTML='👆 下線の言葉をタップ';gl.classList.remove('show');};
+}
+
+/* ---------- 演習3：雛型ギャラリー ---------- */
+function labTemplates(el){
+  el.innerHTML=`<span class="tag">やってみよう｜雛型を当てはめる</span>
+   <p class="q">雛型を選び、「AEBに当てはめる」を押してみよう。{ }が用語集の言葉で埋まります。</p>
+   <div class="chips" id="tchips">${TEMPLATES.map((t,i)=>`<button class="chip" data-i="${i}">${t.name}</button>`).join('')}</div>
+   <div class="tip" id="twhen"></div>
+   <div style="display:flex;gap:8px;margin:8px 0 12px;flex-wrap:wrap"><button class="chip on" data-m="tpl">雛型</button><button class="chip" data-m="inst">AEBに当てはめる</button></div>
+   <div class="gsnwrap" id="ttree"></div>
+   <div class="coach"><div class="face" id="tface"></div><div class="bub" id="tsay"></div></div>`;
+  let cur=0,mode='tpl';
+  const show=()=>{const t=TEMPLATES[cur];
+    el.querySelectorAll('[data-i]').forEach(c=>c.classList.toggle('on',+c.dataset.i===cur));
+    el.querySelectorAll('[data-m]').forEach(c=>c.classList.toggle('on',c.dataset.m===mode));
+    el.querySelector('#twhen').innerHTML='<b>使いどころ：</b>'+t.when;
+    el.querySelector('#ttree').innerHTML=gsn(mode==='tpl'?t.tpl:t.inst);
+    el.querySelector('#tface').innerHTML=face('minami',mode==='tpl'?'normal':'confident');
+    el.querySelector('#tsay').innerHTML=mode==='tpl'?'{ }の部分が<em>埋める場所</em>。戦略ノードの観点はそのまま使えるよ。':'埋めたら終わりじゃない！ <strong>漏れはない？ 言葉は用語集どおり？</strong> 根拠がまだない所は◇で残課題にしておこう。';centerDiagrams();};
+  el.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;if(b.dataset.i!==undefined)cur=+b.dataset.i;if(b.dataset.m)mode=b.dataset.m;show();});
+  show();
+}
+
+/* ---------- 演習4：変更の影響分析 ---------- */
+function labChange(el){
+  el.innerHTML=`<span class="tag">やってみよう｜変更の影響をたどる</span>
+   <p class="q">新型SUVへの展開で起こりうる変更を選んでみよう。<span style="background:#ffd9d6;padding:0 4px">赤＝根拠の再確認が必要</span>　<span style="background:#fff1c9;padding:0 4px">黄＝下の変更を受けて見直す</span>　<span style="background:#e3f4e9;padding:0 4px">緑＝そのまま再利用</span></p>
+   <div class="chips" id="cchips">${Object.entries(CHANGES).map(([k,v])=>`<button class="chip" data-c="${k}">${v.label}</button>`).join('')}</div>
+   <div class="meter" id="cmeter"></div>
+   <div class="gsnwrap" id="ctree"></div>
+   <div class="evt"><b>根拠ごとの「適用条件」と「合否基準」</b>（変わった所が赤。どちらかが変われば再確認、どちらも変わらなければ再利用）
+   <div class="tablewrap"><table id="cev"></table></div></div>
+   <div class="coach"><div class="face" id="cface"></div><div class="bub" id="csay"></div></div>`;
+  const show=k=>{const ch=CHANGES[k],r=applyChange(CHG_TREE,ch);
+    el.querySelectorAll('.chip').forEach(c=>c.classList.toggle('on',c.dataset.c===k));
+    el.querySelector('#ctree').innerHTML=gsn(r.tree,{label:'影響分析'});
+    el.querySelector('#cmeter').innerHTML=`<b>再利用できる根拠</b><span class="bar"><i style="width:${r.reuse/r.total*100}%"></i></span><b>${r.reuse} / ${r.total}</b>${ch.add?'<span class="plus">＋ 新しい子ゴールが1つ必要</span>':''}`;
+    el.querySelector('#cev').innerHTML=`<tr><th>根拠</th><th>適用条件（この根拠が成り立つ前提）</th><th>合否基準（合格と言える基準）</th><th>判定</th></tr>`+
+      Object.entries(EVID).map(([id,e])=>{const c=ch.ev[id];
+        const cell=(f,v)=>c&&c[0]===f?`<td class="chg"><s>${v}</s><br>→ <b>${c[1]}</b></td>`:`<td>${v}</td>`;
+        return `<tr class="${c?'hit':'ok'}"><td><b>${id}</b> ${e.n}<br><small>支えるゴール：${e.goal}</small></td>${cell('ap',e.ap)}${cell('cr',e.cr)}<td class="jd">${c?(c[0]==='ap'?'要再確認<br><small>適用条件が変化</small>':'要再判定<br><small>合否基準が変化</small>'):'再利用'}</td></tr>`;}).join('');
+    el.querySelector('#cface').innerHTML=face('minami',ch.face);
+    el.querySelector('#csay').innerHTML=ch.say;centerDiagrams();};
+  el.querySelector('#cchips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(b)show(b.dataset.c);});
+  show('cam');
+}
+/* ---------- 演習5：立場別メリット ---------- */
+function labRoles(el){
+  el.innerHTML=`<span class="tag">やってみよう｜立場ごとのメリット</span>
+   <p class="q">あなたの立場を選んでみよう。GSN／D-Caseが役立つ場面が変わります。</p>
+   <div class="chips" id="rchips">${ROLES.map((r,i)=>`<button class="chip" data-r="${i}">${r.label}</button>`).join('')}</div>
+   <div class="rolecard" id="rcard"></div>`;
+  const show=i=>{const r=ROLES[i];
+    el.querySelectorAll('.chip').forEach(c=>c.classList.toggle('on',+c.dataset.r===i));
+    el.querySelector('#rcard').innerHTML=`<div class="face">${face(r.who,r.face)}</div><div><h5>${r.label}にとってのメリット</h5><ul>${r.pts.map(p=>`<li>${p}</li>`).join('')}</ul></div>`;};
+  el.querySelector('#rchips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(b)show(+b.dataset.r);});
+  show(0);
+}
+
+/* ---------- 確認テスト ---------- */
+const QUIZ=[
+ {q:'GSNの「戦略（Strategy）」ノードに書く内容として、最も適切なのはどれ？',o:['試験結果や解析結果','ゴールをどの観点で分解するか','用語の定義','未解決の課題の一覧'],a:1,e:'戦略ノードには「〈観点〉ごとに議論する」と<b>分け方（観点）</b>を書きます。試験結果はソリューション、用語の定義はコンテキストに書きます。'},
+ {q:'子ゴールの書き方として、最も適切なのはどれ？',o:['前方センサの試験をする','前方センサについて','前方センサは雨天で物標を検知できる','前方センサを改善する'],a:2,e:'ゴールは<b>真偽を判定できる命題</b>で書きます。作業（〜する）や話題（〜について）では、根拠で確かめられません。'},
+ {q:'1枚のGSNの中で「物標」「障害物」「ターゲット」が同じ意味で混在している。これは何？',o:['同音異義語','異音同義語','未展開','正当化'],a:1,e:'<b>違う言葉で同じもの</b>を指しているので異音同義語です。同じゴールが重複する原因になります。どれか一つに統一しましょう。'},
+ {q:'評価部は「システム＝車両」、設計者は「システム＝ECU」の意味で使っていた。最もよい対策は？',o:['文脈で判断してもらう','会議のたびに口頭で確認する','用語集で定義し、コンテキストノードから参照する','「システム」をカッコ書きで強調する'],a:2,e:'同音異義語は<b>用語集で定義してGSNから参照</b>するのが基本です。「AEBシステム」「AEB ECU」のように具体的な言葉にするのも効果的です。'},
+ {q:'レビューで合意形成を進める順序として、この講座が勧めるのはどれ？',o:['根拠の細部から順に確認する','まず分解の観点に合意し、そのあと各枝の根拠を確認する','結論だけを示して承認をもらう','すべての資料を事前に配って読んでもらう'],a:1,e:'中身より先に<b>観点（と、その網羅性）</b>に合意すると、異論が出ても「どの枝の話か」を特定でき、議論が迷子になりません。'},
+ {q:'雛型の使い方として、適切でないのはどれ？',o:['分解の骨格づくりの出発点にする','{ }を用語集の言葉で埋める','埋めたらそのまま完成とする','当てはめた後に十分性・独立性を見直す'],a:2,e:'雛型は<b>考える出発点</b>です。当てはめたあと、漏れや重複がないか、対象に合わせた調整（例：インタフェースの追加）が必要かを必ず見直します。'},
+ {q:'D-Caseの特徴として、最も適切なのはどれ？',o:['GSNをベースに、ステークホルダー間の合意形成と説明責任を重視する手法','回路設計のためのシミュレーションツール','ISO 26262で必須と定められた図の書式','テストケースを自動生成する手法'],a:0,e:'D-CaseはJST CREST DEOSプロジェクトを起点に日本で研究開発された、<b>合意形成のための手法・ツール</b>です。'}
+];
+if(ED){QUIZ.splice(0,QUIZ.length,...ED.quiz);}
+function renderQuiz(i){
+  let h=`<div class="chead"><div class="no"><big>✎</big></div><div class="tt"><h2>確認テスト</h2><p><span>全${QUIZ.length}問。選ぶとすぐに解説が出ます</span></p></div></div><div id="qs">`;
+  QUIZ.forEach((q,n)=>{h+=`<div class="qcard" data-n="${n}"><h4><span>Q${n+1}</span>${q.q}</h4><div class="opts">${q.o.map((o,j)=>`<button class="opt" data-j="${j}">${'ABCD'[j]}. ${o}</button>`).join('')}</div><div class="fb"></div></div>`;});
+  h+=`</div><div class="score" id="score" style="display:none"></div>
+  ${ED?`<div class="cheat"><h3>${ED.cheatTitle}</h3><div class="three four">${ED.cheat.map(c=>`<div><b>${c[0]}</b>${c[1]}</div>`).join('')}</div>
+   <p>${ED.footer===''?'':'土台はいつも基礎編の3つの合言葉：<b style="color:#f2b632">分けるなら観点から／1つの概念に1つの言葉／まず雛型、そして見直し</b>。<br>'}${ED.next}</p></div>
+  ${xlinkBox()}
+  <div class="src">参考：GSN Community Standard Version 3（SCSC Assurance Case Working Group, 2021）<a href="https://scsc.uk/gsn">scsc.uk/gsn</a> ／ D-Case（Dependability Case）：JST CREST「実用化を目指した組込みシステム用ディペンダブル・オペレーティングシステム（DEOS）」研究領域の成果。<br>
+  ${ED.src}※登場する会社・人物・ID番号はすべて架空です。GSNの例は学習用に簡略化しています。規格・法規の要求の詳細は各原文で確認してください。</div>`
+  :`<div class="cheat"><h3>今日の3つの合言葉</h3><div class="three">
+   <div><b>分けるなら、観点から</b>戦略ノードに「〈観点〉ごとに議論する」。中身より先に観点で合意。</div>
+   <div><b>1つの概念に、1つの言葉</b>異音同義語・同音異義語を、まず自分の中からなくす。用語集はCで参照。</div>
+   <div><b>まず雛型、そして見直し</b>雛型で骨格をつくり、十分性・独立性・粒度をチェック。</div></div>
+   <p>明日からの一歩：担当機能のトップゴールを1つ書き、雛型を1つ当てはめて、使っている言葉を書き出してみましょう。</p></div>
+  ${xlinkBox()}
+  <div class="src">参考：GSN Community Standard Version 3（SCSC Assurance Case Working Group, 2021）<a href="https://scsc.uk/gsn">scsc.uk/gsn</a> ／ D-Case：JST CREST「実用化を目指した組込みシステム用ディペンダブル・オペレーティングシステム（DEOS）」研究領域の成果。<br>※登場する会社・人物・ID番号はすべて架空です。GSNの例は学習用に簡略化しています。</div>`}`;
+  return h+chapterNav(i);
+}
+function bindQuiz(){
+  let answered=0,correct=0;
+  document.querySelectorAll('.qcard').forEach(card=>{
+    card.addEventListener('click',e=>{
+      const b=e.target.closest('.opt');if(!b||b.disabled)return;
+      const q=QUIZ[+card.dataset.n],j=+b.dataset.j;
+      card.querySelectorAll('.opt').forEach((x,k)=>{x.disabled=true;if(k===q.a)x.classList.add('ok');});
+      if(j!==q.a)b.classList.add('ng');else correct++;
+      const fb=card.querySelector('.fb');fb.innerHTML=(j===q.a?'⭕ 正解！ ':'❌ 惜しい！ ')+q.e;fb.classList.add('show');
+      answered++;
+      if(answered===QUIZ.length){
+        const sc=document.getElementById('score');sc.style.display='flex';
+        const perfect=correct===QUIZ.length, good=correct>=QUIZ.length-2;
+        sc.innerHTML=`<div class="face">${face(perfect?'kuroda':'minami',perfect?'smile':(good?'smile':'think'))}</div><div><h3>${correct} / ${QUIZ.length} 問 正解</h3><p style="margin:6px 0 0;font-family:'Noto Sans JP'">${perfect?'クロダ部長「見事だ。次のレビューが楽しみだな。」':good?'ミナミ「いいね！ 間違えた問題の解説だけ、もう一度読んでおこう。」':'ミナミ「大丈夫、もう一度マンガを読み返してみよう。'+(ED?ED.hint:'特に第3話の“観点”がカギだよ。」')}</p></div>`;
+        visited.add('quiz-done');saveVisited();renderToc(currentId);
+      }
+    });
+  });
+}
+
+/* =========================================================
+   略語・用語の説明（初出で正式名称を添え、タップで説明を表示）
+   [表記, 読み, 正式名称, 説明, 種類(ab=略語/jg=用語)]
+   ========================================================= */
+const TERMS=[
+ ['ISO 26262','アイエスオー にまろくにろくに','','自動車の電気・電子システムの「機能安全」に関する国際規格','ab'],
+ ['ISO 21448','アイエスオー にいちよんよんはち','','SOTIF（意図した機能の安全性）に関する国際規格','ab'],
+ ['ISO/SAE 21434','','','自動車のサイバーセキュリティに関する国際規格。ISOとSAE（米国の自動車技術者協会）が共同で作成','ab'],
+ ['ISO/PAS 8800','','','AI（人工知能）を使う車両システムの安全に関するISOの公開仕様書（PAS：Publicly Available Specification）','ab'],
+ ['UL 4600','','','米国の規格団体ULが定めた、自律走行する製品の安全に関する規格。セーフティケースを中心に置く','ab'],
+ ['UN R155','','UN Regulation No.155','国連規則第155号。自動車のサイバーセキュリティとその管理システムに関する規則','ab'],
+ ['UN R156','','UN Regulation No.156','国連規則第156号。ソフトウェアアップデートとその管理システムに関する規則','ab'],
+ ['UN R185','','UN Regulation No.185','国連規則第185号。自動運転システム（ADS）に関する規則（2026年6月採択）','ab'],
+ ['EU 2022/1426','','','EUの規則。完全自動運転車の自動運転システムの型式認可に関するもの','ab'],
+ ['WP.29','ダブリューピーにじゅうきゅう','World Forum for Harmonization of Vehicle Regulations','自動車基準調和世界フォーラム。国連で自動車の安全・環境の基準を話し合う会議','ab'],
+ ['GTR','ジーティーアール','Global Technical Regulation','世界統一技術規則。国連で決める、各国共通の自動車の技術基準','ab'],
+ ['ADS','エーディーエス','Automated Driving System','自動運転システム','ab'],
+ ['SMS','エスエムエス','Safety Management System','安全管理システム。組織として安全を管理する仕組み','ab'],
+ ['SPI','エスピーアイ','Safety Performance Indicator','安全性能指標。市場のデータなどで、安全の主張が成り立ち続けているかを見張るための指標','ab'],
+ ['GSN','ジーエスエヌ','Goal Structuring Notation','ゴール構造表記法。「主張」と「根拠」のつながりを図で表す記法','ab'],
+ ['D-Case','ディーケース','Dependability Case','ディペンダビリティ・ケース。GSNをもとに、関係者の合意形成と説明責任を重視した、日本で生まれた論証の手法','ab'],
+ ['DEOS','ディオス','','JST（科学技術振興機構）のCREST研究領域「実用化を目指した組込みシステム用ディペンダブル・オペレーティングシステム」のプロジェクト。D-Caseはここから生まれた','ab'],
+ ['JST','ジェイエスティー','Japan Science and Technology Agency','科学技術振興機構','ab'],
+ ['CREST','クレスト','','JST（科学技術振興機構）の戦略的創造研究推進事業','ab'],
+ ['SCSC','エスシーエスシー','Safety-Critical Systems Club','英国の安全関連システムの専門家団体。GSNの標準を維持している','ab'],
+ ['SOTIF','ソーティフ','Safety Of The Intended Functionality','意図した機能の安全性。故障していなくても、性能の限界や想定外の状況で危険になる場合を扱う','ab'],
+ ['AEB','エーイービー','Autonomous Emergency Braking','自動緊急ブレーキ。前方の車や歩行者との衝突を避ける・軽くするために自動でブレーキをかける機能','ab'],
+ ['ADAS','エーダス','Advanced Driver-Assistance Systems','先進運転支援システム。AEBや車線維持支援など、運転を助ける機能の総称','ab'],
+ ['ECU','イーシーユー','Electronic Control Unit','電子制御ユニット。車の機能を制御する小さなコンピュータ','ab'],
+ ['ODD','オーディーディー','Operational Design Domain','運行設計領域。システムが使われる前提の条件（道路の種類、天候、時間帯など）','ab'],
+ ['FMEA','エフエムイーエー','Failure Mode and Effects Analysis','故障モード影響解析。部品の壊れ方（故障モード）ごとに、その影響を調べる手法','ab'],
+ ['FMEDA','エフメダ','Failure Modes, Effects and Diagnostic Analysis','故障モード影響診断解析。FMEAに、故障率と「安全メカニズムでどれだけ検出できるか」を加えて数値で評価する手法','ab'],
+ ['FTA','エフティーエー','Fault Tree Analysis','故障の木解析。望ましくない事象から原因を木の形でたどる手法','ab'],
+ ['HILS','ヒルズ','Hardware-In-the-Loop Simulation','実物のECUをシミュレータにつないで行う試験','ab'],
+ ['HARA','ハラ','Hazard Analysis and Risk Assessment','ハザード分析とリスクアセスメント。故障による危険を洗い出し、その大きさを見積もる活動','ab'],
+ ['ASIL','エーシル','Automotive Safety Integrity Level','自動車用安全度水準。危険の大きさに応じたA〜Dの4段階（Dが最も厳しい）','ab'],
+ ['QM','キューエム','Quality Management','品質管理。ASILが不要で、通常の品質管理の範囲で扱えるレベル','ab'],
+ ['E/E','イーイー','Electrical/Electronic','電気・電子。電気・電子部品とソフトウェアで構成されるシステムのこと','ab'],
+ ['HW/SW','','Hardware/Software','ハードウェア／ソフトウェア','ab'],
+ ['HW','','Hardware','ハードウェア','ab'],
+ ['SW','','Software','ソフトウェア','ab'],
+ ['FTTI','エフティーティーアイ','Fault Tolerant Time Interval','故障許容時間。故障が起きてから、安全機構が働かないと危険事象になりうるまでの最小の時間','ab'],
+ ['FDTI','','Fault Detection Time Interval','故障検出時間。故障が起きてから検出されるまでの時間','ab'],
+ ['FRTI','','Fault Reaction Time Interval','故障反応時間。検出してから安全状態などに移るまでの時間','ab'],
+ ['FHTI','','Fault Handling Time Interval','故障処理時間。FDTI＋FRTIのこと。FTTIを超えてはいけない','ab'],
+ ['SPFM','','Single-Point Fault Metric','シングルポイント故障メトリクス。一つで安全目標に違反する故障を、安全メカニズムがどれだけ覆っているかの割合','ab'],
+ ['LFM','','Latent Fault Metric','潜在故障メトリクス。気づかれずに残る故障を、どれだけ検出できるかの割合','ab'],
+ ['PMHF','','Probabilistic Metric for random Hardware Failures','ランダムハードウェア故障によって安全目標に違反する確率（1時間あたり）','ab'],
+ ['FIT','フィット','Failures In Time','故障率の単位。10億時間あたりの故障回数（1 FIT＝10億時間に1回）','ab'],
+ ['DC','ディーシー','Diagnostic Coverage','診断カバレッジ。故障のうち、安全メカニズムで検出・制御できる割合','ab'],
+ ['DFA','ディーエフエー','Dependent Failure Analysis','従属故障解析。共通の原因などで複数の要素が同時に壊れないかを調べる手法','ab'],
+ ['DIA','ディーアイエー','Development Interface Agreement','開発インタフェース合意書。OEMとサプライヤの間で、機能安全の役割分担を取り決める文書','ab'],
+ ['SEooC','セック','Safety Element out of Context','特定の車両を想定せず、前提を置いて開発された安全関連の部品やソフトウェア','ab'],
+ ['DIS','ディーアイエス','Draft International Standard','国際規格案。正式発行の前に投票にかけられる段階の原案','ab'],
+ ['MPU','エムピーユー','Memory Protection Unit','メモリ保護ユニット。ソフトウェアが決められた領域以外のメモリに書き込むのを防ぐ仕組み','ab'],
+ ['CPU','シーピーユー','Central Processing Unit','中央演算処理装置。計算を行うコンピュータの中心部','ab'],
+ ['CRC','シーアールシー','Cyclic Redundancy Check','巡回冗長検査。データが途中で化けていないかを確かめる仕組み','ab'],
+ ['CAN','キャン','Controller Area Network','車の中でECU同士が通信するためのネットワークの一種','ab'],
+ ['IC','アイシー','Integrated Circuit','集積回路。電子部品のチップ','ab'],
+ ['OEM','オーイーエム','Original Equipment Manufacturer','ここでは自動車メーカー（完成車メーカー）のこと','ab'],
+ ['Tier1','ティアワン','','1次サプライヤ。自動車メーカーに直接部品やシステムを納める会社','ab'],
+ ['R&D','アールアンドディー','Research and Development','研究開発','ab'],
+ ['AI','エーアイ','Artificial Intelligence','人工知能','ab'],
+ ['TC','ティーシー','Triggering Condition','トリガー条件（本講座での略記）。TC1、TC2…と番号をつけて使う','ab'],
+ ['SUV','エスユーブイ','Sport Utility Vehicle','スポーツ用多目的車','ab'],
+ ['EU','イーユー','European Union','欧州連合','ab'],
+ ['UN','','United Nations','国際連合（国連）','ab'],
+ ['ID','アイディー','Identifier','識別番号','ab'],
+ ['MBSE','エムビーエスイー','Model-Based Systems Engineering','モデルベースシステムズエンジニアリング。文書ではなくモデルを中心にシステムを開発する進め方','ab'],
+ ['SACM','サックム','Structured Assurance Case Metamodel','構造化保証ケースメタモデル。OMGが定めた、保証ケース（論証）をモデルとして表すための標準','ab'],
+ ['OMG','オーエムジー','Object Management Group','SysMLやUMLなどのモデリング標準を定めている国際的な標準化団体','ab'],
+ ['HMI','エイチエムアイ','Human Machine Interface','人と機械の接点（表示・操作など）','ab'],
+ ['ISO','アイエスオー','International Organization for Standardization','国際標準化機構。国際規格を定める組織','ab'],
+ ['危険事象','','','危険な状態と、それに遭遇する運転状況の組み合わせ。たとえば「高速道路での意図しない急制動」','jg'],
+ ['安全目標','','','危険事象を防ぐ・軽くするための、いちばん上位の安全の要求','jg'],
+ ['安全状態','','','不合理なリスクがない動作の状態。たとえば「AEBを止めて、ドライバに知らせる」','jg'],
+ ['安全メカニズム','','','故障を見つけたり抑えたりして、安全状態に移すための仕組み（ウォッチドッグ、冗長化など）','jg'],
+ ['アイテム定義','','','機能安全の対象（アイテム）について、機能・範囲・前提をはっきりさせること','jg'],
+ ['系統的故障','','','仕様や設計、コードの誤りによる故障。条件がそろうと必ず起きる','jg'],
+ ['ランダムハードウェア故障','','','部品が確率的に壊れることによる故障','jg'],
+ ['潜在故障','','','検出も気づかれもしないまま残っている故障','jg'],
+ ['従属故障','','','共通の原因などで、複数の要素が同時に（または連鎖して）壊れること','jg'],
+ ['診断カバレッジ','','','故障のうち、安全メカニズムで検出・制御できる割合','jg'],
+ ['トリガー条件','','','機能の不十分さを引き起こして、危険な振る舞いにつながる状況','jg'],
+ ['残存リスク','','','対策をしたあとにも残るリスク','jg'],
+ ['受け入れ基準','','','残存リスクを受け入れてよいかどうかを判断する基準','jg'],
+ ['妥当性確認','','','つくったものが、本来の目的（安全など）を満たしているかを確かめること','jg'],
+ ['確認方策','','','確認レビュー・機能安全監査・機能安全アセスメントなど、作成者から独立した立場で確かめる活動','jg'],
+ ['安全ケース','','','「安全である」という主張を、根拠と論証で示したもの（セーフティケースとも）','jg'],
+ ['セーフティケース','','','「安全である」という主張を、根拠と論証で示したもの（安全ケースとも）','jg'],
+ ['コンテキスト','','','GSNで、主張の前提となる情報（範囲、定義、用語集など）','jg'],
+ ['アウェイゴール','','','GSNで、別の論証モジュールにあるゴールを参照するための記号','jg']
+];
+const LAB_TERMS={hara:['ASIL','QM','HARA'],ftti:['FTTI','FDTI','FRTI'],fmeda:['FMEDA','FIT','IC','CAN','SPFM','LFM','PMHF','DC','ASIL'],decomp2:['ASIL','DFA'],sortffi:['QM','ASIL','CPU','CRC'],sortfault:[],vt:['ODD'],areas:[],change:['ODD','FMEA','FTA','HW/SW'],decomp:['ASIL'],roles:['GSN','D-Case'],viewpoint:['AEB','ODD','HARA','E/E','ECU'],terms:['AEB','ECU'],templates:['AEB','ODD','ECU','HILS','FTA','ASIL']};
+const T_MAP={};TERMS.forEach(t=>T_MAP[t[0]]=t);
+const T_RE=new RegExp('('+TERMS.map(t=>t[0]).sort((a,b)=>b.length-a.length).map(k=>{
+  const e=k.replace(/[.*+?^${}()|[\]\\\/&]/g,'\\$&');
+  if(/^[A-Za-z]/.test(k)) return '(?<![A-Za-z0-9])'+e+'(?![A-Za-z])';
+  return e;}).join('|')+')','g');
+let T_SEEN=new Set();
+const T_SKIP='svg,button,select,option,script,style,.who,.sfx,.chead,.abbrs,.ab,.abx,a,h1,.kicker,.sub,.gid,.tag,#tipbox,.glossary,.fl small';
+function tExpl(t){return `${t[2]?t[2]+'：':''}${t[3]}`;}
+function processTerms(root){
+  if(!root) return;
+  const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>{
+    if(!n.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
+    const p=n.parentElement;if(!p||p.closest(T_SKIP)) return NodeFilter.FILTER_REJECT;
+    T_RE.lastIndex=0;return T_RE.test(n.nodeValue)?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT;}});
+  const nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);
+  nodes.forEach(n=>{
+    const s=n.nodeValue;const frag=document.createDocumentFragment();let last=0;T_RE.lastIndex=0;let m;
+    while((m=T_RE.exec(s))){
+      const k=m[1],t=T_MAP[k];frag.append(s.slice(last,m.index));
+      const a=document.createElement('span');a.className='ab'+(t[4]==='jg'?' jg':'');a.dataset.k=k;a.textContent=k;a.tabIndex=0;
+      const nxt=s.charAt(m.index+k.length);
+      const paren=(nxt==='（'||nxt==='(')||!!n.parentElement.closest('.htmlwrap,.cap,.fl,.lc,.rstack,.dia,.ecu');
+      if(!T_SEEN.has(k)&&!(paren&&t[4]==='ab')){
+        T_SEEN.add(k);
+        if(t[4]==='ab'){frag.append(a);const x=document.createElement('span');x.className='abx';
+          x.textContent=`（${t[1]?t[1]+'｜':''}${t[2]?t[2]+'：':''}${t[3].split('。')[0]}）`;frag.append(x);}
+        else frag.append(a);
+      } else if(t[4]==='jg'){frag.append(k);} else frag.append(a);
+      last=m.index+k.length;
+    }
+    frag.append(s.slice(last));n.replaceWith(frag);
+  });
+}
+function termsIn(str){const f=new Set();let m;T_RE.lastIndex=0;while((m=T_RE.exec(str)))f.add(m[1]);return f;}
+function annotateDiagrams(root){
+  (root||document).querySelectorAll('.gsnwrap').forEach(w=>{
+    const svg=w.querySelector('svg')||(w.classList.contains('htmlwrap')?w:null);let nx=w.nextElementSibling;
+    if(nx&&nx.classList.contains('cap'))nx=nx.nextElementSibling;
+    if(nx&&nx.classList.contains('abbrs'))nx.remove();
+    if(!svg) return;
+    const tw=document.createTreeWalker(svg,NodeFilter.SHOW_TEXT);let tx='',tn;while((tn=tw.nextNode()))tx+=' '+tn.nodeValue;const f=[...termsIn(tx)].filter(k=>T_MAP[k][4]==='ab');if(!f.length) return;
+    const d=document.createElement('div');d.className='abbrs';
+    d.innerHTML='<b>図中の略語</b>'+f.map(k=>{const t=T_MAP[k];return `<span><em>${k}</em>${t[2]?t[2]+'／':''}${t[3].split('。')[0]}</span>`;}).join('');
+    const cap=w.nextElementSibling&&w.nextElementSibling.classList.contains('cap')?w.nextElementSibling:w;
+    cap.after(d);
+  });
+}
+function renderGlossary(i){
+  let src=JSON.stringify(CHAPTERS)+JSON.stringify(QUIZ);
+  CHAPTERS.forEach(c=>{(c.panels||[]).concat(c.panels2||[]).forEach(p=>{if(p.d)src+=JSON.stringify(p.d==='final'?FINAL:TREES[p.d]);});if(c.lab)(LAB_TERMS[c.lab]||[]).forEach(k=>src+=' '+k+' ');});
+  const found=termsIn(src);
+  const ab=TERMS.filter(t=>t[4]==='ab'&&found.has(t[0])).sort((a,b)=>a[0].localeCompare(b[0],'en'));
+  const jg=TERMS.filter(t=>t[4]==='jg'&&found.has(t[0]));
+  const row=t=>`<tr><td><b>${t[0]}</b>${t[1]?`<br><small>${t[1]}</small>`:''}</td><td>${t[2]||'—'}</td><td>${t[3]}</td></tr>`;
+  return `<div class="chead"><div class="no"><big>辞</big></div><div class="tt"><h2>用語集</h2><p><span>この講座に出てくる略語と専門用語</span></p></div></div>
+   <div class="lesson glossary" style="margin-top:6px"><span class="tag">略語（アルファベット順）</span>
+   <div class="tablewrap"><table><tr><th style="width:150px">略語・読み</th><th style="width:28%">正式名称</th><th>意味</th></tr>${ab.map(row).join('')}</table></div></div>
+   ${jg.length?`<div class="lesson glossary"><span class="tag">専門用語</span><div class="tablewrap"><table><tr><th style="width:180px">用語</th><th>意味</th></tr>${jg.map(t=>`<tr><td><b>${t[0]}</b></td><td>${t[3]}</td></tr>`).join('')}</table></div></div>`:''}`+chapterNav(i);
+}
+(function(){
+  const tip=document.createElement('div');tip.id='tipbox';document.body.appendChild(tip);
+  const hide=()=>tip.classList.remove('show');
+  document.addEventListener('click',e=>{
+    const a=e.target.closest('.ab');
+    if(!a){if(!e.target.closest('#tipbox'))hide();return;}
+    const t=T_MAP[a.dataset.k];if(!t)return;
+    tip.innerHTML=`<b>${t[0]}</b>${t[1]?`<small>${t[1]}</small>`:''}${t[2]?`<i>${t[2]}</i>`:''}<p>${t[3]}</p>`;
+    const r=a.getBoundingClientRect();tip.classList.add('show');
+    const w=Math.min(300,window.innerWidth-20);tip.style.width=w+'px';
+    let x=r.left+window.scrollX+r.width/2-w/2;x=Math.max(10+window.scrollX,Math.min(x,window.scrollX+window.innerWidth-w-10));
+    tip.style.left=x+'px';tip.style.top=(r.bottom+window.scrollY+8)+'px';
+  });
+  window.addEventListener('scroll',hide,{passive:true});
+})();
+
+/* ---------- ルーティング ---------- */
+let currentId='cover';
+function renderToc(id){
+  document.getElementById('toc').innerHTML=CHAPTERS.map(c=>`<button class="${c.id===id?'on':''} ${visited.has(c.id)?'done':''}" data-go="${c.id}">${c.menu}</button>`).join('');
+  const idx=CHAPTERS.findIndex(c=>c.id===id);
+  document.getElementById('prog').style.width=((idx)/(CHAPTERS.length-1)*100)+'%';
+  const on=document.querySelector('.toc .on');if(on)on.scrollIntoView({block:'nearest',inline:'center'});
+}
+function goInner(id,push=true){
+  const i=Math.max(0,CHAPTERS.findIndex(c=>c.id===id));
+  const ch=CHAPTERS[i];currentId=ch.id;
+  if(ch.id==='cover')$book.innerHTML=renderCover();
+  else if(ch.id==='quiz'){$book.innerHTML=renderQuiz(i);bindQuiz();}
+  else if(ch.id==='glossary'){$book.innerHTML=renderGlossary(i);}
+  else{$book.innerHTML=renderChapter(ch,i);
+    const lab=document.getElementById('lab');
+    if(lab){({viewpoint:labViewpoint,terms:labTerms,templates:labTemplates,change:labChange,roles:labRoles,hara:labHara,decomp:labDecomp,areas:labAreas,vt:labVt,ftti:labFtti,sortfault:e=>labSort(e,'sortfault'),sortffi:e=>labSort(e,'sortffi'),decomp2:labDecomp2,fmeda:labFmeda})[ch.lab](lab);}
+  }
+  visited.add(ch.id);saveVisited();renderToc(ch.id);
+  if(push&&location.hash!=='#'+ch.id){history.replaceState(null,'','#'+ch.id);}
+  window.scrollTo({top:0,behavior:'instant'});
+  centerDiagrams();
+}
+const OBS=new MutationObserver(recs=>{OBS.disconnect();recs.forEach(r=>r.addedNodes.forEach(n=>{if(!n.isConnected)return;if(n.nodeType===1)processTerms(n);else if(n.nodeType===3&&n.parentElement)processTerms(n.parentElement);}));OBS.takeRecords();OBS.observe($book,{childList:true,subtree:true});});
+function go(id,push=true){OBS.disconnect();T_SEEN=new Set();goInner(id,push);processTerms($book);OBS.takeRecords();OBS.observe($book,{childList:true,subtree:true});}
+function centerDiagrams(){annotateDiagrams($book);document.querySelectorAll('.gsnwrap').forEach(w=>{if(w.scrollWidth>w.clientWidth+4){w.scrollLeft=(w.scrollWidth-w.clientWidth)/2;w.classList.add('scroll');}else w.classList.remove('scroll');});}
+window.addEventListener('resize',centerDiagrams);
+document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b){go(b.dataset.go);}});
+window.addEventListener('hashchange',()=>{const id=location.hash.slice(1);if(id&&id!==currentId)go(id,false);});
+go((location.hash||'#cover').slice(1),false);
+</script>
+</body>
+</html>

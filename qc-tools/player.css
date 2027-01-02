@@ -1,0 +1,21 @@
+/* 音声プレーヤー（色は index.html の変数を使う） */
+body.hasv{padding-bottom:190px}
+.vplayer{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--paper);color:var(--ink);border-top:3px solid var(--ink);padding-bottom:env(safe-area-inset-bottom,0px)}
+.vin{max-width:980px;margin:0 auto;padding:8px 16px 10px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px 14px;align-items:center}
+.vbtns{display:flex;gap:6px}
+.vplayer button{min-width:44px;height:44px;border:2px solid var(--ink);background:var(--paper);color:var(--ink);font-weight:700;font-size:14px;padding:0 10px;cursor:pointer}
+.vplayer button svg{width:18px;height:18px;fill:currentColor;display:block;margin:auto}
+.vplayer #vplay{background:var(--ink);color:var(--paper);min-width:58px}
+.vcap{min-height:46px;font-size:14px;line-height:1.5;display:flex;flex-direction:column;justify-content:center}
+.vcap b{font-size:12px;color:var(--accent)}
+.vcap span{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.vseek{grid-column:1/-1;height:4px;background:var(--line)}.vseek i{display:block;height:100%;width:0;background:var(--accent)}
+.vstart{display:flex;gap:8px 14px;flex-wrap:wrap;align-items:center;font-size:13.5px;color:var(--muted)}
+.vstart span{flex:1 1 240px}
+.hasv [data-k].v{cursor:pointer}
+.speaking{outline:3px solid var(--accent);outline-offset:3px;background:var(--accent-soft)!important}
+.bubble.speaking::after{background:var(--accent-soft)}
+@media(max-width:640px){
+  .vin{grid-template-columns:minmax(0,1fr) auto;gap:6px 8px;padding:6px 12px 8px}
+  .vcap{grid-column:1/-1;grid-row:1;font-size:13px;min-height:60px}.vcap span{-webkit-line-clamp:2}
+}

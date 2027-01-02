@@ -1,0 +1,15 @@
+.DS_Store
+__pycache__/
+*.pt
+production/minicarbattle/tools/work/
+production/minicarbattle/tools/lines_new.json
+production/Irodori-TTS
+production/**/web/
+production/**/out/
+production/**/auditions/
+production/**/asr/
+production/**/asr_report.txt
+production/**/short_fix.txt
+production/**/build.log
+production/iso26262-gsn/t/*/done
+production/a-spice/manga-points/mp3/
