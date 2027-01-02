@@ -113,7 +113,7 @@ $('#nx').onclick=()=>{autoOff();const n=L.indexOf(now);if(tab<now.tabs.length-1)
 $('#bk').onclick=()=>{autoOff();const n=L.indexOf(now);if(tab)to(now.id,tab-1);else if(n)to(L[n-1].id,0)};
 let turning=false,first=true;const TITLE=document.title;
 const route=()=>{if(!turning)autoOff();turning=false;halt();const[id,k]=location.hash.slice(1).split('/'),a=A.find(x=>x.id===id),t=(+k||1)-1;if(a?.no&&a===now&&!first){tabTo(t,1);return}
- now=a||null;A.forEach(x=>x.hidden=x!==a);$('#home').hidden=!!a;$('#foot').hidden=!!a?.no;$('.dock').hidden=!a?.no;document.title=(a?a.dataset.t+' | ':'')+TITLE;
+ now=a||null;A.forEach(x=>x.hidden=x!==a);$('#home').hidden=!!a;$('#foot').hidden=!!a;$('.dock').hidden=!a?.no;document.title=(a?a.dataset.t+' | ':'')+TITLE;
  if(a?.no){S.last=id;save();tabTo(t);if(auto)after=setTimeout(()=>auto&&autoRun(a),700)}else if(!a)home();where();scrollTo(0,0);if(a&&!first)$('h1',a).focus({preventScroll:true});first=false};
 addEventListener('hashchange',route);route();
 }
