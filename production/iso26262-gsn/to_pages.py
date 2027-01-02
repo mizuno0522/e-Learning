@@ -8,6 +8,7 @@ A = [a for a in sys.argv[1:] if a[0] != "-"]; R = Path(A[0]); names = A[1:] or l
 GH = "https://github.com/mizuno0522/e-Learning/tree/main/"
 def ready(n):
     k = deck(n); need = [l["key"] for s in json.loads((k / "script.json").read_text()) for l in s["lines"]]
+    f = k / "web/mute.json"; need = set(need) - set(json.loads(f.read_text()) if f.exists() else [])
     return (k / "web/index.html").exists() and all((k / "web/audio" / f"{x}.mp3").exists() for x in need)
 quiet = lambda s: s.replace("マンガと音声で学ぶ", "マンガで学ぶ")
 voiced = lambda n: any((R / ED[n]["dir"] / "audio").glob("*.mp3"))  # 公開先に音声があるか
@@ -16,6 +17,7 @@ DESC = lambda n: ED[n]["desc"] if voiced(n) else quiet(ED[n]["desc"])
 wrote = []
 for n in names:
     mute = pending and not ready(n)
+    if mute and voiced(n): sys.exit(f"{n}: 公開中の音声が消えてしまうので止めました。production/remake.py を使ってください。")
     if not (draft or mute or ready(n)): print(n, "音声がそろっていないので飛ばします"); continue
     e, D = ED[n], R / ED[n]["dir"]; (D / "audio").mkdir(parents=True, exist_ok=True); U = SITE + e["dir"] + "/"; T = html.escape(e["title"]) + ("（音声は準備中）" if mute else "（音声付き）"); S = html.escape(quiet(e["desc"]) if mute else e["desc"])
     t = (deck(n) / "web/index.html").read_text(); top = e["dir"].split("/")[0]; ic = "../" if "/" in e["dir"] else ""
@@ -33,7 +35,8 @@ for n in names:
         once("音声：Irodori-TTS（MITライセンス）による合成音声です。実在の人物の声は使っていません。", "音声は準備中です。", 2)
         once(".bub{cursor:pointer}", "")
     (D / "index.html").write_text(t)
-    shutil.copy(H / "pages" / ("og.png" if n == "fsb" else f"og_{n}.png"), D / "og.png")
+    og = H / "pages" / ("og.png" if n == "fsb" else f"og_{n}.png")
+    if og.exists(): shutil.copy(og, D / "og.png")  # なければ公開中の画像をそのまま使う
     for f in (D / "audio").glob("*.mp3"): f.unlink()
     for f in [] if mute else (deck(n) / "web/audio").glob("*.mp3"): shutil.copy(f, D / "audio" / f.name)
     wrote.append(n); print(n, "→", e["dir"], "audio", len(list((D / "audio").glob("*.mp3"))))
@@ -78,4 +81,4 @@ p = R / "README.md"; s = re.sub(r"## \[マンガで学ぶ (?:機能安全|GSN).*
 def sec(title, d, img, desc): return f'## [{title}]({SITE}{d}/)\n\n<a href="{SITE}{d}/"><img src="{img}/og.png" alt="{html.escape(title)}を開く" width="480"></a>\n\n{desc}\n\n'
 F = f"自動車の機能安全（ISO 26262）を、{'マンガと音声' if any(map(voiced, fs)) else 'マンガ'}で学ぶシリーズ。" + "と".join(f"[{ED[n]['name']}]({SITE}{ED[n]['dir']}/)" for n in fs) + "があります。演習と確認テスト付き。"
 new = (sec("マンガで学ぶ 機能安全" + SUF(fs), "iso26262", "iso26262", F) if fs else "") + (sec("マンガで学ぶ GSN & D-Case" + SUF(gs), "gsn", ED[gs[0]]["dir"], G) if gs else "")
-assert s.count("\n## 利用条件") == 1; p.write_text(s.replace("\n## 利用条件", "\n" + new + "## 利用条件")); print("公開対象", live)
+end = "\n## 制作に使ったもの" if "\n## 制作に使ったもの" in s else "\n## 利用条件"; assert s.count(end) == 1; p.write_text(s.replace(end, "\n" + new + end[1:])); print("公開対象", live)

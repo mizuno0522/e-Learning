@@ -1,6 +1,6 @@
 # 教材の制作に使ったもの
 
-**ミニカーバトルの教材を直す人は、[minicarbattle/README.md](minicarbattle/README.md) の手引きから始めてください。** 保存したリポジトリだけで、直す、確かめる、公開するまでできます。
+**教材を直す人は、先に [CONTRIBUTING.md](../CONTRIBUTING.md) を読んでください。** 教材ごとの手引きは、[ミニカーバトル](minicarbattle/README.md)、[低圧電気](low-voltage/README.md)、[機能安全と GSN](iso26262-gsn/README.md)、[Automotive SPICE](a-spice/README.md) にあります。
 
 公開している教材を作るための、スクリプト、台本、読みの表、もとの HTML、参照音声です。教材を見るだけなら要りません。
 
@@ -14,19 +14,21 @@
 | `a-spice/course/` | `a-spice/course/` の声（制作中） | `~/minicarbattle/aspice-voice` |
 | `shared-voice/` | ミニカーバトルと `a-spice/course/` の声で使う、合成の共通部品と読みの辞書 | `~/jambe/blueprint-voice`（抜き出した版） |
 
+`remake.py` は、低圧電気、機能安全、GSN のページを作り直す道具です。`asr_check.py` と `asr_worker.py` は、作った声を文字に起こして台本と比べる道具です（Apple シリコンの Mac だけ）。
+
 `mbse/` は、公開フォルダーの中のファイルがそのまま元のファイルです。台本の書き出し方は [mbse/README.md](../mbse/README.md) にあります。
 
 ## 使うとき
 
-- `minicarbattle/` のほかのスクリプトは、Mac での置き場所を前提にしています（`../Irodori-TTS`、`~/jambe` など）。この場所のままでは動かないものがあります。上の表の場所に置いて使います。
-- 声の合成には [Irodori-TTS](https://github.com/Aratako/Irodori-TTS) と ffmpeg が要ります。Irodori-TTS 本体は入れていません。
+- このリポジトリの中身を正とします。作者の Mac で直したときも、ここに戻します。
+- 手引きに書いた道具は、保存したリポジトリの中で動きます。`queue*.sh`、`run_all.sh`、`a-spice/course/` の道具は、作者の Mac での置き場所（上の表）を前提にしています。
+- 声の合成には [Irodori-TTS](https://github.com/Aratako/Irodori-TTS) と ffmpeg が要ります。Irodori-TTS 本体は入れていません。入れ方は [CONTRIBUTING.md の 6](../CONTRIBUTING.md#6-声を作る準備) にあります。
 - `minicarbattle/` の元のファイルは、公開している [minicarbattle/](../minicarbattle/) そのものです。`minicarbattle/old/` は前の作り方のファイルで、もう使いません。
 - `a-spice/course/` の参照音声 `refs/k.wav` は、`minicarbattle/tools/refs/k.wav` と同じものです。
 - 参照音声（`.wav`）は、文章の説明から作った架空の声です。実在の人の声ではありません。
 
 ## まだ入っていないもの
 
-- **聞き取り検査** `~/jambe/asr_check.py`
 - **低圧電気のスライド**（PPTX、約 40 MB）と、原本と照らし合わせたレビューの記録
 - **元のファイルの場所が分からないもの**：`a-spice/course/daihon.json` を書き出すスクリプト、用語マンガのページの元、`low-voltage`・`a-spice`・`mbse` の `og.png` の元
 
@@ -37,7 +39,7 @@
 
 ## 元のファイルから変えた所
 
-`iso26262-gsn/src/*.html` の、編どうしのリンク先を、非公開の下書きから公開ページに変えました。ほかは元のままです。
+`iso26262-gsn/src/*.html` の、編どうしのリンク先を、非公開の下書きから公開ページに変えました。ほかは元のままです。`low-voltage/` の `to_pages.py` は、トップページと README を変えない形に直しました。
 
 次の 3 つは、別の仕事の言葉や処理を除いた版です。元のファイルは作者の Mac にあります。
 

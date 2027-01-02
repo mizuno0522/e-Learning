@@ -1,15 +1,17 @@
 """src/original.html に音声プレーヤーと進み具合を組み込み、web/index.html を作る。音声は out/lines の wav から web/audio/*.mp3 へ。
   uv run --project ../Irodori-TTS --no-sync python build_web.py [編]   # 音声の変換とページ作成（編は editions.py、省略すると fsb）
-  python3 build_web.py [編] --page                                       # ページだけ（長さは文字数からの仮の値）"""
+  python3 build_web.py [編] --page                                       # ページだけ（音声がない行の長さは、文字数からの仮の値）"""
 import json, sys, subprocess
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from editions import ED, deck
 H = Path(__file__).resolve().parent; NAME = ([a for a in sys.argv[1:] if a[0] != "-"] or ["fsb"])[0]; E = ED[NAME]; K = deck(NAME); W = K / "web"; (W / "audio").mkdir(parents=True, exist_ok=True); page_only = "--page" in sys.argv
 script = json.loads((K / "script.json").read_text())
+mute = json.loads((W / "mute.json").read_text()) if (W / "mute.json").exists() else []  # 声なしで出す行（remake.py --mute）
 jobs, voice = [], {}
 for s in script:
     for i, l in enumerate(s["lines"], 1):
+        if l["key"] in mute: continue
         wav = K / "out/lines" / f"s{s['n']:03d}_{i:02d}_{l['who']}.wav"; mp3 = W / "audio" / f"{l['key']}.mp3"
         jobs.append((wav, mp3)); voice.setdefault(s["id"], []).append({"k": l["key"], "w": l["who"], "t": l["text"], "d": round(len(l["tts"]) / 7, 1)})
 if not page_only:
@@ -23,9 +25,11 @@ if not page_only:
         a, sr = _load_audio(wav); tmp = mp3.with_suffix(".tmp.wav"); save_wav(tmp, tidy(a.reshape(-1), sr).unsqueeze(0), sr)
         subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(tmp), "-af", "loudnorm=I=-16:TP=-1.5:LRA=11", "-ar", "44100", "-ac", "1", "-b:a", "80k", str(mp3)], check=True); tmp.unlink()
     with ThreadPoolExecutor(4) as ex: list(ex.map(conv, jobs))
-    durs = {m.stem: float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(m)], capture_output=True, text=True).stdout) for _, m in jobs}
-    for L in voice.values():
-        for x in L: x["d"] = round(durs[x["k"]], 1)
+dur = lambda m: float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(m)], capture_output=True, text=True, check=True).stdout)
+mp3s = [m for _, m in jobs if m.exists()]
+with ThreadPoolExecutor(4) as ex: durs = dict(zip([m.stem for m in mp3s], ex.map(dur, mp3s)))
+for L in voice.values():
+    for x in L: x["d"] = round(durs.get(x["k"], x["d"]), 1)
 t = (H / "src" / f"{E['src']}.html").read_text()
 def rep(a, b):
     global t

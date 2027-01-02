@@ -1,9 +1,9 @@
 #!/bin/zsh
-# ほかの Irodori-TTS の合成が5分続けて止まっているときだけ、章ごとに合成する。最後に聞き取り検査
+# ほかの Irodori-TTS の合成が10秒ほど止まっているときだけ、章ごとに合成する。最後に聞き取り検査
 cd "${0:A:h}"; export HF_HUB_OFFLINE=1
 busy() { pgrep -f 'elearning/tools/run_(all|hw)\.sh|make_voice\.py|Irodori-TTS/\.venv/bin/python' >/dev/null }
-idle() { local n=0; while (( n < $1 )); do if busy; then n=0; else (( n++ )); fi; sleep 20; done }
-idle 15; echo "=== 開始 $(date +%H:%M:%S)"
+idle() { local n=0; while (( n < $1 )); do if busy; then n=0; else (( n++ )); fi; sleep 5; done }
+idle 2; echo "=== 開始 $(date +%H:%M:%S)"
 for n in {1..8}; do
   m=out/slides/s00$n.m4a
   for try in 1 2 3; do
