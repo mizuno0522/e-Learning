@@ -124,7 +124,7 @@
 <div class="ask" id="w4-a" data-q="上司か同僚に1分で話すつもりで、「なぜ取り組むのか」を書いてください。「Automotive SPICE」という言葉を使わずに書くのがコツです。"><div class="ex"><h3>考え方の例(管理職が経営層に話す場合)</h3><p>「先月の手戻り3件は、どれも部門の間で変更が伝わらなかったことが原因でした。担当者は全員、自分の仕事を終えていました。次の機能では、変更を出すときに響く相手を先に確かめる進め方を試します。使うのは週30分です。2か月後に、手戻りの件数と調査にかかった時間を比べて報告します。」</p><ul><li>相手が知っている困りごとから始めている</li><li>人を責めず、つながりに原因を置いている</li><li>試す範囲と、効果の確かめ方が具体的である</li></ul></div></div>
 </article>
 
-<article data-tab="2つの軸" id="o1" data-b="2 全体像をつかむ" data-p="基礎編" data-s="What" data-n="何か" data-t="Automotive SPICEとは何か" data-m="10" data-g="Automotive SPICEを2文で説明し、よくある誤解と区別できる。">
+<article data-tab="2つの軸" id="o1" data-b="2 全体像をつかむ" data-p="基礎編" data-s="What" data-n="何か" data-t="Automotive SPICEとは何か" data-m="13" data-g="Automotive SPICEを2文で説明し、よくある誤解と区別できる。">
 <h2>開発の進め方を、2つの軸で見る「ものさし」</h2>
 <p class="big">自動車の組込みシステムの開発で、「必要な仕事の狙いが果たされているか」と「それを安定して続けられるか」を、プロセスごとに確かめるための共通のモデルです。</p>
 <p>正式にはプロセスアセスメントモデル(PAM)と呼びます。ドイツ自動車工業会の品質管理センター(VDA QMC)が発行し、現在の版は2026年8月24日の4.1です<a href="#sources">[1]</a>。版の履歴に残る最初の正式リリースは2005年8月です<a href="#sources">[8]</a>。</p>
@@ -144,6 +144,20 @@
 <tr><td>ソフトウェア部門の仕事だ</td><td>システム、電気・電子のハードウェア、機械学習、サプライヤー、品質保証、プロジェクト管理も対象に含む。機械の部品も、システムの要素として関わる。</td></tr>
 <tr><td>レベルは高いほど良い</td><td>必要な高さは、製品と目的で決める。VDAの解釈ガイドライン第2版は、対象をレベル1から3にしている<a href="#sources">[9]</a>。</td></tr>
 <tr><td>取得すれば安全と言える</td><td>製品の安全は、ISO 26262などの活動で別に示す。</td></tr></tbody></table>
+<hr data-tab="SEとの違い"><h2>システムズエンジニアリングと、何が違うのか</h2>
+<p>似ていると感じたら、その感覚は合っています。どちらも、要求を決め、設計し、組み合わせて確かめ、そのつながりを保つことを大切にします。違うのは、目的です。</p>
+<p class="big">システムズエンジニアリングは、「目的を果たすシステムを、どう実現するか」。Automotive SPICEは、「そのための仕事が狙いを果たし、続けられているか」。</p>
+<table class="stack"><thead><tr><th>比べる点</th><th>システムズエンジニアリング</th><th>Automotive SPICE</th></tr></thead><tbody>
+<tr><td>何か</td><td>多くの分野をつなぎ、システム全体を実現する進め方<a href="#sources">[21]</a></td><td>開発の進め方を評価する、ものさし<a href="#sources">[1]</a></td></tr>
+<tr><td>対象</td><td>クルマに限らない。構想から、使われ、役目を終えるまで<a href="#sources">[22]</a></td><td>自動車の組込みシステムの開発。品質保証、変更の管理、取引先との関係も見る</td></tr>
+<tr><td>得られるもの</td><td>目的に合ったシステムと、そう決めた理由</td><td>プロセスごとの能力レベルと、強みと弱み</td></tr>
+<tr><td>使いどころ</td><td>製品をどう考え、どう作るかを決めるとき</td><td>進め方の弱い所を見つけて、直すとき</td></tr></tbody></table>
+<h3>いちばん重なるのは、SYSのプロセス</h3>
+<p>Automotive SPICEには、システムエンジニアリングのプロセス群(SYS)があります。要求、構造の設計、組み合わせ、検証という仕事は、システムズエンジニアリングの中心とよく重なります。ただし、運用や廃棄までは、主な対象にしていません。必要なら、ほかの規格からプロセスを足して評価してもよいとされています<a href="#sources">[1]</a>。</p>
+<h3>バックドアで考えると</h3>
+<dl><dt>システムズエンジニアリングの問い</dt><dd>寒い日も暑い日も安全に閉まるには、ダンパー、モーター、基板、ソフトをどう組み合わせるか。「気温に応じて判定を変える」という答えは、分野を越えて全体を見て、初めて選べた。</dd><dt>Automotive SPICEの問い</dt><dd>ダンパーの変更は、影響を受ける人まで届く仕組みになっていたか。どの版を試したか言えるか。次の車種でも、同じようにできるか。</dd></dl>
+<p>どちらか一方を選ぶものではありません。<strong>全体を考える力が弱ければ、手順が整っていても良い製品にはなりません。仕事として続かなければ、良い考え方も、詳しい人がいる間だけのものになります。</strong></p>
+<p>全体の考え方をもっと知りたい方は、同じe-Learningの教材へ進んでください。<a href="https://mizuno0522.github.io/e-Learning/mbse/#o2">「マンガで学ぶ クルマ開発のシステムズ・エンジニアリング」を開く</a></p>
 <hr data-tab="確かめる"><div data-quiz="o1"></div>
 <div class="ask" id="o1-a" data-q="Automotive SPICEを知らない同僚に、2文で説明してください。"><div class="ex"><h3>考え方の例</h3><p>「開発に必要な仕事が狙いどおりにできているか、それを続けられる仕組みがあるかを、仕事の種類ごとに確かめるものさし。点数を競うものではなく、どこでつながりが切れやすいかを見つけて直すために使う。」</p></div></div>
 </article>
@@ -389,7 +403,7 @@
 <hr data-tab="言い回し"><h2>動詞と、決まった言い回し</h2><div data-w="gloss" data-k="3"></div>
 <hr data-tab="記号"><h2>プロセスの記号</h2><p>11のプロセス群に、32のプロセスがあります。番号が飛んでいるのは誤植ではありません。</p><div data-w="gid"></div><p>よく出る略語は、BPが基本プラクティス、GPが共通プラクティス、PAがプロセス属性、CLが能力レベル、WPが作業成果物、IIが情報項目、IICが情報項目特性、ODDが運行設計領域です。</p>
 <hr data-tab="英日"><h2>英語と日本語の対照</h2><p>「ほかの資料での呼び方」は、解説書などで見かける言い換えの例です。規格の正式な訳語ではありません。</p><div data-w="gix"></div></article>
-<article id="sources" data-p="資料" data-n="出典" data-t="出典" data-g="2027年1月1日に確認しました。規格の本文は転載せず、要点を独自に説明しています。"><ol>
+<article id="sources" data-p="資料" data-n="出典" data-t="出典" data-g="2027年1月1日から2日に確認しました。規格の本文は転載せず、要点を独自に説明しています。"><ol>
 <li>VDA QMC <a href="https://vda-qmc.de/wp-content/uploads/2026/09/Automotive-SPICE-PAM-v41.pdf">Automotive SPICE PRM / PAM Version 4.1</a>(2026年8月24日、英語の正式版)</li>
 <li>VDA QMC <a href="https://vda-qmc.de/wp-content/uploads/2026/10/Automotive_SPICE_PAM_41_Japanese.pdf">Automotive SPICE PAM 4.1 日本語版</a>(解釈に差があるときは英語版が優先)</li>
 <li>McKinsey <a href="https://www.mckinsey.com/industries/automotive-and-assembly/our-insights/rethinking-car-software-and-electronics-architecture">Rethinking car software and electronics architecture</a>(2018年2月。一部の車の行数)</li>
@@ -409,7 +423,9 @@
 <li>NHTSA <a href="https://static.nhtsa.gov/odi/rcl/2025/RCLRPT-25V744-2593.pdf">リコール報告 25V-744</a></li>
 <li>PAM 4.0から4.1への変更点の参考: EuroSPI 2026 <a href="https://conference.eurospi.net/images/eurospi/2026/8_TechDay_News_About_ASPICE_4.1_v3.pdf">News and changes within Automotive SPICE 4.1</a>(公開前の版に基づく資料)</li>
 <li>intacs <a href="https://intacs.info/index.php/spice-center">SPICE Center</a>(Mechanical SPICE 2.1版の公開ページ。本文は確認していません)</li>
-<li>Process Fellows <a href="https://processfellows.de/uploads/1/1/8/8/118812826/process_fellows_spice_for_mechanical_engineering_2.0_en.pdf">SPICE for Mechanical Engineering 2.0</a>(MEE.1からMEE.5の一覧。2.1版より前の資料)</li></ol></article>
+<li>Process Fellows <a href="https://processfellows.de/uploads/1/1/8/8/118812826/process_fellows_spice_for_mechanical_engineering_2.0_en.pdf">SPICE for Mechanical Engineering 2.0</a>(MEE.1からMEE.5の一覧。2.1版より前の資料)</li>
+<li>INCOSE <a href="https://incose.org/about-systems-engineering/system-and-se-definitions/systems-engineering-definition">Systems Engineering Definition</a>(システムズエンジニアリングの定義)</li>
+<li>ISO <a href="https://www.iso.org/standard/81702.html">ISO/IEC/IEEE 15288:2023</a>(システムのライフサイクルのプロセス。公開ページで適用範囲を確認)</li></ol></article>
 </main>
 <div class="dock" id="dock" hidden></div>
 <footer><p><a href="../">Automotive SPICEシリーズの一覧へ</a></p><p id="vcredit">用語マンガの声は合成音声です(Irodori-TTSで作成)。実在の人の声ではありません。</p><p>記入した内容と進み具合は、この端末のブラウザの中だけに残り、外へは送りません。社外秘の情報は書き込まないでください。</p><p>この教材は非公式の学習用で、VDA QMCの監修や認定を受けたものではありません。Automotive SPICEは、ドイツ自動車工業会(VDA)の登録商標です。評価や契約では、必ず規格の原文と、合意した版を確かめてください。</p></footer>
