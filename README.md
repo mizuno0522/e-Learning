@@ -10,7 +10,7 @@
 
 <a href="https://mizuno0522.github.io/e-Learning/minicarbattle/"><img src="minicarbattle/og.png" alt="ミニカーバトル e-Learningを開く" width="480"></a>
 
-自動運転ミニカーバトルを、マンガと実験で学ぶ。基本編、実機編、ROS 2 編、実践編の 73 単元。
+自動運転ミニカーバトルを、マンガと実験で学ぶ。基礎編、実機編、ROS2編、実践編の 73 単元。
 
 ## [マンガで学ぶ低圧電気取扱業務特別教育（音声付き）](https://mizuno0522.github.io/e-Learning/low-voltage/)
 
@@ -29,6 +29,18 @@ Automotive SPICE（PAM 4.1）を学ぶシリーズです。なぜ必要かから
 <a href="https://mizuno0522.github.io/e-Learning/mbse/"><img src="mbse/og.png" alt="マンガで学ぶ クルマ開発のシステムズ・エンジニアリングを開く" width="480"></a>
 
 止まれなかった自動ブレーキを作り直す物語で、ニーズから検証までを学びます。基礎編、応用編、実践編の全27章、手を動かすワーク付き。
+
+## [マンガで学ぶ 機能安全（音声は準備中）](https://mizuno0522.github.io/e-Learning/iso26262/)
+
+<a href="https://mizuno0522.github.io/e-Learning/iso26262/"><img src="iso26262/og.png" alt="マンガで学ぶ 機能安全（音声は準備中）を開く" width="480"></a>
+
+自動車の機能安全（ISO 26262）を、マンガで学ぶシリーズ。[基礎編](https://mizuno0522.github.io/e-Learning/iso26262/)と[応用編](https://mizuno0522.github.io/e-Learning/iso26262/advanced/)があります。演習と確認テスト付き。
+
+## [マンガで学ぶ GSN & D-Case（音声は準備中）](https://mizuno0522.github.io/e-Learning/gsn/)
+
+<a href="https://mizuno0522.github.io/e-Learning/gsn/"><img src="gsn/basic/og.png" alt="マンガで学ぶ GSN &amp; D-Case（音声は準備中）を開く" width="480"></a>
+
+GSN（ゴール構造表記法）と D-Case で、安全の論証を図にする方法を、マンガで学ぶシリーズ。基礎編、応用編、機能安全編、SOTIF編。
 
 ## 利用条件
 
