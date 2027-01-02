@@ -1,15 +1,16 @@
 """教材の声を作る・外す。くわしい手順は ../README.md の「声を直す」
   python3 make_voice.py check [id ...]   # どう読むかを表示する。合成しない
   python3 make_voice.py off id ...       # 声を外す（画面は、文字の長さに合わせて進む）
-  uv run --project <Irodori-TTS の場所> --no-sync python make_voice.py build id ...   # 声を作る
+  python3 make_voice.py build id ...     # 声を作る。ほかの合成が動いていれば、終わるまで待つ
 id: 9-4 = 動く解説、m9-4 = マンガ、t9-4 = 試す、l- r- p- = ラボ。文は check.html で書き出した lines_new.json を使う（なければ lines.json）。
 Irodori-TTS の場所は環境変数 IRODORI_TTS で変えられる。
 """
-import json, os, re, subprocess, sys
+import json, os, re, subprocess, sys, time
 from pathlib import Path
 HERE = Path(__file__).resolve().parent; SITE = HERE.parents[2] / "minicarbattle"; OUT = SITE / "voice"; W = HERE / "work"
 sys.dont_write_bytecode = True
-sys.path[:0] = [os.environ.get("IRODORI_TTS", str(Path.home() / "jambe/Irodori-TTS")), str(HERE.parents[1] / "shared-voice")]
+IRO = os.environ.get("IRODORI_TTS", str(Path.home() / "jambe/Irodori-TTS"))
+sys.path[:0] = [IRO, str(HERE.parents[1] / "shared-voice")]
 from readings import leftovers, to_reading
 CAPTIONS = {  # 声の説明。すべて文章から作った架空の声
     "k": "20代後半の日本人女性。明るく温かい、ふんわりと柔らかい声。親しみやすい話し方で、聞き取りやすく解説している。",
@@ -40,6 +41,20 @@ def off(keys):
     T = load("times.json")
     for k in keys: (OUT / f"{k}.mp3").unlink(missing_ok=True); T.pop(k, None); OLD.pop(k, None); print("外した", k)
     save("times.json", T); save("lines.json", OLD); voice_js(T)
+def others():   # 同じ Irodori-TTS を使って動いている、ほかの合成
+    ps = subprocess.run(["ps", "-axo", "pid=,command="], capture_output=True, text=True).stdout
+    return [l for l in ps.splitlines() if f"{IRO}/.venv/" in l.split(" -", 1)[0] and int(l.split()[0]) != os.getpid()]
+def wait_turn():   # メモリが足りなくなるので、2 つ同時には動かさない。だれも動いていない状態が 10 秒続いたら始める
+    quiet = 0; told = False
+    while quiet < 10:
+        if others():
+            quiet = 0
+            if not told: print("ほかの合成が終わるのを待っています", flush=True); told = True
+        else: quiet += 2
+        time.sleep(2)
+def start(keys):   # 待つ間は Irodori-TTS の環境に入らない（ほかの作業から、合成中に見えてしまうため）
+    wait_turn()
+    sys.exit(subprocess.run(["uv", "run", "--project", IRO, "--no-sync", "python", str(HERE / "make_voice.py"), "build-now", *keys]).returncode)
 def build(keys):
     import numpy as np, torch, tts
     from irodori_tts.inference_runtime import _load_audio, save_wav
@@ -72,5 +87,5 @@ def build(keys):
 if __name__ == "__main__":
     cmd, keys = (sys.argv + ["", ""])[1], sys.argv[2:]
     bad = [k for k in keys if k not in LINES and cmd != "off"]
-    if cmd not in ("check", "off", "build") or bad or (cmd != "check" and not keys): sys.exit(__doc__ + (f"\n台本にない id: {bad}" if bad else ""))
-    {"check": check, "off": off, "build": build}[cmd](keys)
+    if cmd not in ("check", "off", "build", "build-now") or bad or (cmd != "check" and not keys): sys.exit(__doc__ + (f"\n台本にない id: {bad}" if bad else ""))
+    {"check": check, "off": off, "build": start, "build-now": build}[cmd](keys)
