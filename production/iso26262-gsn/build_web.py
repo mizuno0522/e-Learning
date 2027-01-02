@@ -15,8 +15,8 @@ for s in script:
         wav = K / "out/lines" / f"s{s['n']:03d}_{i:02d}_{l['who']}.wav"; mp3 = W / "audio" / f"{l['key']}.mp3"
         jobs.append((wav, mp3)); voice.setdefault(s["id"], []).append({"k": l["key"], "w": l["who"], "t": l["text"], "d": round(len(l["tts"]) / 7, 1)})
 if not page_only:
+    from tts import tidy  # 先に読む（Irodori-TTS の場所を教える）
     from irodori_tts.inference_runtime import _load_audio, save_wav
-    from tts import tidy
     miss = [w.name for w, _ in jobs if not w.exists()]
     if miss: sys.exit(f"音声がまだありません: {miss}")
     def conv(j):
