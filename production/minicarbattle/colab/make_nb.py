@@ -1,6 +1,8 @@
 """Colab 用ノートブックを作る。python make_nb.py → minicar_ai.ipynb / --run で中身をそのまま実行して確かめる"""
 import json, re, sys
-src = open('../course.js', encoding='utf-8').read()
+from pathlib import Path
+SITE = Path(__file__).resolve().parents[3] / 'minicarbattle'
+src = (SITE / 'course.js').read_text(encoding='utf-8')
 arr = lambda n: re.search(rf'const {n}=(.*?);', src).group(1)
 C = []
 md = lambda s: C.append(('markdown', s.strip()))
@@ -206,7 +208,7 @@ md("""
 """)
 nb = dict(nbformat=4, nbformat_minor=5, metadata=dict(colab=dict(provenance=[]), kernelspec=dict(name='python3', display_name='Python 3'), language_info=dict(name='python')),
           cells=[dict(cell_type=t, id=f'c{i}', metadata={}, source=s.splitlines(True), **(dict(outputs=[], execution_count=None) if t == 'code' else {})) for i, (t, s) in enumerate(C)])
-json.dump(nb, open('minicar_ai.ipynb', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+json.dump(nb, open(SITE / 'colab/minicar_ai.ipynb', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 if '--run' in sys.argv:
     import matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt, time; k = [0]
     def save(*a, **b): plt.savefig(f'{sys.argv[-1]}/nb{k[0]}.png', dpi=60); plt.close('all'); k[0] += 1

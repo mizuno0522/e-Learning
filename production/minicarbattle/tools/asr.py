@@ -5,7 +5,7 @@
 """
 import difflib, json, re, sys
 from pathlib import Path
-H = Path(__file__).resolve().parent
+H = Path(__file__).resolve().parent; SITE = H.parents[2] / "minicarbattle"
 def diff(path):
     n = lambda s: re.sub(r"[\s、。？！?!…「」『』（）()・/,.：:]", "", s).lower(); R = []
     for m in re.finditer(r"^(\S+) \n  台本 (.*)\n  声　 ?(.*)$", Path(path).read_text(), re.M):
@@ -16,6 +16,6 @@ def listen(keys):
     import mlx_whisper
     L = json.loads((H / "lines.json").read_text())
     for k in keys:
-        r = mlx_whisper.transcribe(str(H.parent / "voice" / f"{k}.mp3"), path_or_hf_repo="mlx-community/whisper-large-v3-turbo", language="ja", condition_on_previous_text=False)
+        r = mlx_whisper.transcribe(str(SITE / "voice" / f"{k}.mp3"), path_or_hf_repo="mlx-community/whisper-large-v3-turbo", language="ja", condition_on_previous_text=False)
         print(k, "\n  台本", " / ".join(t for p in L[k] for _, t, _ in p), "\n  声　", r["text"], flush=True)
 diff(sys.argv[2]) if sys.argv[1] == "diff" else listen(sys.argv[1:])

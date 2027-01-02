@@ -1,4 +1,4 @@
-// AI の 7 単元と、実機編の 2 単元の「試す」を答えどおりに動かす（ブラウザーのコンソール用）
+// AI の 7 単元と、実機編の 2 単元の「試す」を答えどおりに動かす（check.html が使う）
 (async()=>{window.PL={};const W=t=>new Promise(r=>setTimeout(r,t)),Q=s=>document.querySelector('#p2 '+s),B=t=>[...document.querySelectorAll('#p2 button')].find(b=>b.textContent.includes(t)),cl=()=>!Q('.clear').hidden,set=(id,v)=>{const e=document.getElementById(id);e.value=v;e.oninput();e.onchange&&e.onchange()},O=()=>Q('.out').textContent,un=async(f,n=160)=>{for(let i=0;i<n&&!f();i++)await W(250)};
 const R={'16-1':async()=>{B('3 周のタイム').click();B('コーチに聞く').click();B('助言のとおり').click();await W(300);await un(()=>/助言のあと/.test(O()));PL.bad=cl()+O().slice(-70);B('触れた場所').click();B('いまの設定').click();B('コーチに聞く').click();B('助言のとおり').click();await W(300);await un(()=>/助言のあと/.test(O()))},
 '16-2':async()=>{B('自動で回す').click();await un(()=>/もう 1 つ/.test(O()));B('触れないこと').click();B('自動で回す').click();await un(cl);PL.loop=O().slice(0,170)},
