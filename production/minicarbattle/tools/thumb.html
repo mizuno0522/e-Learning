@@ -1,0 +1,24 @@
+<!DOCTYPE html><html lang="ja"><meta charset="utf-8"><title>サムネイル</title>
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+1:wght@700;800&family=RocknRoll+One&display=swap" rel="stylesheet">
+<style>body{margin:0;background:#fff;overflow:hidden}svg{display:block;width:1280px;height:720px}.l{stroke:#14171a;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}path.l:not([fill]){fill:none}.r{font-family:"RocknRoll One"}.m{font-family:"M PLUS 1";font-weight:800}.o{paint-order:stroke;stroke-linejoin:round}</style>
+<body><script>const TAU=Math.PI*2</script><script src="../manga.js"></script><script>
+const put=(c,e,x,y,s,f=1)=>`<g transform="translate(${x} ${y}) scale(${s*f} ${s})">${CAST[c](e)}</g>`;
+// 集中線（車のうしろから）
+let rays='';const cx=905,cy=330;for(let i=0;i<64;i++){const a=i/64*TAU+(i%3)*.02,r=330+(i*37%90),w=.008+(i%4)*.004;rays+=`<path d="M${cx+Math.cos(a)*r} ${cy+Math.sin(a)*r*.8}L${cx+Math.cos(a-w)*1400} ${cy+Math.sin(a-w)*1400}L${cx+Math.cos(a+w)*1400} ${cy+Math.sin(a+w)*1400}z" fill="${K}"/>`}
+// 赤と白の壁（奥へ向かって小さくなる）
+const wl=(x0,yt0,yb0,x1,yt1,yb1,n,k=0)=>{let s='';for(let i=0;i<n;i++){const f=t=>t,a=f(i/n),b=f((i+1)/n),X=t=>x0+(x1-x0)*t,T=t=>yt0+(yt1-yt0)*t,B=t=>yb0+(yb1-yb0)*t;s+=`<path d="M${X(a)} ${T(a)}L${X(b)} ${T(b)}L${X(b)} ${B(b)}L${X(a)} ${B(a)}z" fill="${(i+k)%2?W:RD}" class="l" stroke-width="5"/>`}return s};
+// LiDAR の光と点
+const sx=905,sy=338;let li='';for(const x of [452,500,548,596,644,1172,1220,1268]){const y=506-x*.0635;li+=`<path d="M${sx} ${sy}L${x} ${y}" stroke="${RD}" stroke-width="4" stroke-dasharray="14 11"/>`}
+let dots='';for(const x of [452,500,548,596,644,1172,1220,1268]){const y=506-x*.0635;dots+=`<circle cx="${x}" cy="${y}" r="8" fill="${YL}" stroke="${K}" stroke-width="3"/>`}
+const title=(t,x,y,s,f)=>`<text x="${x}" y="${y}" font-size="${s}" class="r o" fill="${f}" stroke="${K}" stroke-width="22">${t}</text>`;
+document.body.insertAdjacentHTML('beforeend',`<svg viewBox="0 0 1280 720"><rect width="1280" height="720" fill="${W}"/>${rays}
+<path d="M0 560L1280 470V720H0z" fill="#3a4045"/><path d="M0 560L1280 470" stroke="${K}" stroke-width="5"/>
+${wl(0,500,568,1280,420,478,9)}
+${put('n','fire',742,232,1.75)}${put('g','joy',1092,226,1.75,-1)}
+${li}${dots}
+<ellipse cx="930" cy="652" rx="330" ry="26" fill="#14171a" opacity=".55"/>
+${put('r','fire',925,412,2.7)}
+<g><path d="M0 0H660L620 96H0z" fill="${RD}"/><text x="40" y="66" font-size="46" class="r" fill="#fff">マンガで学ぶ e-Learning</text></g>
+${title('自動運転',34,232,128,W)}${title('ミニカー',34,366,128,YL)}${title('バトル',34,500,128,YL)}
+<g transform="translate(34 610)">${['基礎編','実機編','ROS2編','実践編'].map((t,i)=>{const w=[136,136,148,136][i],x=[0,146,292,450][i];return `<rect x="${x}" width="${w}" height="66" rx="8" fill="${W}" stroke="${K}" stroke-width="5"/><text x="${x+w/2}" y="44" font-size="32" text-anchor="middle" class="m" fill="${K}">${t}</text>`}).join('')}</g></svg>`);document.querySelectorAll('.l').forEach(e=>{for(const k of['stroke','stroke-width'])if(e.hasAttribute(k))e.style.setProperty(k,e.getAttribute(k))});
+</script>
