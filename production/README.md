@@ -8,7 +8,7 @@
 | `low-voltage/` | `low-voltage/`（台本、声、音声付きページ、スライド） | `~/jambe/denki-voice` |
 | `iso26262-gsn/` | `iso26262/` と `gsn/` の 6 編 | `~/jambe/kinouanzen-voice` |
 | `a-spice/manga/` | `a-spice/manga/voices/` のセリフの声 | `~/jambe/Irodori-TTS`（自作のファイルだけ） |
-| `a-spice/manga-points/` | 用語マンガの「ここがポイント」の声（制作中） | `~/jambe/aspice-voice` |
+| `a-spice/manga-points/` | 用語マンガの「ここがポイント」の声 | `~/jambe/aspice-voice` |
 | `a-spice/course/` | `a-spice/course/` の声（制作中） | `~/minicarbattle/aspice-voice` |
 | `shared-voice/` | ミニカーバトルと `a-spice/course/` の声で使う、合成の共通部品と読みの辞書 | `~/jambe/blueprint-voice`（抜き出した版） |
 
