@@ -10,6 +10,8 @@ W = H / "web"; (W / "audio").mkdir(parents=True, exist_ok=True)
 V, bad = lines()
 if bad: sys.exit(f"台本とページの文面が食い違っています: {bad}")
 jobs = [(H / "out/lines" / x["wav"], W / "audio" / f"{x['k']}.mp3") for L in V.values() for x in L]
+f = W / "mute.json"; mute = json.loads(f.read_text()) if f.exists() else []  # 声なしで出す行（remake.py --mute）
+V = {c: [x for x in L if x["k"] not in mute] for c, L in V.items()}; jobs = [j for j in jobs if j[1].stem not in mute]
 assert len({m for _, m in jobs}) == len(jobs)
 if "--page" not in sys.argv:
     import tts
@@ -21,7 +23,8 @@ if "--page" not in sys.argv:
         subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(tmp), "-af", "loudnorm=I=-16:TP=-1.5:LRA=11", "-ar", "44100", "-ac", "1", "-b:a", "80k", "-map_metadata", "-1", str(mp3)], check=True); tmp.unlink()
     with ThreadPoolExecutor(3) as ex: list(ex.map(conv, jobs))
 dur = lambda m: float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(m)], capture_output=True, text=True, check=True).stdout)
-voice = {c: [{"k": x["k"], "w": x["w"], "t": x["t"], "d": round(dur(W / "audio" / f"{x['k']}.mp3"), 1)} for x in L] for c, L in V.items()}
+with ThreadPoolExecutor(4) as ex: durs = dict(zip([m for _, m in jobs], ex.map(dur, [m for _, m in jobs])))
+voice = {c: [{"k": x["k"], "w": x["w"], "t": x["t"], "d": round(durs[W / "audio" / f"{x['k']}.mp3"], 1)} for x in L] for c, L in V.items()}
 t = (H / "websrc/original.html").read_text()
 def rep(a, b):
     global t
