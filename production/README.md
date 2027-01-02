@@ -14,11 +14,12 @@
 | `a-spice/course/` | `a-spice/course/` の声（制作中） | `~/minicarbattle/aspice-voice` |
 | `qc-tools/` | `qc-tools/` の声と画像 | `~/jambe/qc-voice` |
 | `triz/` | `triz/` の声と画像 | `~/jambe/triz-voice` |
+| `mbse/` | `mbse/og.png`（一覧と共有用の画像） | なし |
 | `shared-voice/` | ミニカーバトルと `a-spice/course/` の声で使う、合成の共通部品と読みの辞書 | `~/jambe/blueprint-voice`（抜き出した版） |
 
 `remake.py` は、低圧電気、機能安全、GSN のページを作り直す道具です。`asr_check.py` と `asr_worker.py` は、作った声を文字に起こして台本と比べる道具です（Apple シリコンの Mac だけ）。
 
-`mbse/` は、公開フォルダーの中のファイルがそのまま元のファイルです。台本の書き出し方は [mbse/README.md](../mbse/README.md) にあります。
+`mbse/` の教材は、公開フォルダーの中のファイルがそのまま元のファイルです。画像 `og.png` だけは `production/mbse/make_og.js` で作ります。台本の書き出し方は [mbse/README.md](../mbse/README.md) にあります。
 
 ## 使うとき
 
@@ -32,7 +33,7 @@
 ## まだ入っていないもの
 
 - **低圧電気のスライド**（PPTX、約 40 MB）と、原本と照らし合わせたレビューの記録
-- **元のファイルの場所が分からないもの**：`a-spice/course/daihon.json` を書き出すスクリプト、用語マンガのページの元、`low-voltage`・`a-spice`・`mbse` の `og.png` の元
+- **元のファイルの場所が分からないもの**：`a-spice/course/daihon.json` を書き出すスクリプト、用語マンガのページの元、`low-voltage`・`a-spice` の `og.png` の元
 
 ## 入れていないもの
 
