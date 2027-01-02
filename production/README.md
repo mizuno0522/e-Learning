@@ -10,6 +10,7 @@
 | `a-spice/manga/` | `a-spice/manga/voices/` のセリフの声 | `~/jambe/Irodori-TTS`（自作のファイルだけ） |
 | `a-spice/manga-points/` | 用語マンガの「ここがポイント」の声（制作中） | `~/jambe/aspice-voice` |
 | `a-spice/course/` | `a-spice/course/` の声（制作中） | `~/minicarbattle/aspice-voice` |
+| `shared-voice/` | ミニカーバトルと `a-spice/course/` の声で使う、合成の共通部品と読みの辞書 | `~/jambe/blueprint-voice`（抜き出した版） |
 
 `mbse/` は、公開フォルダーの中のファイルがそのまま元のファイルです。台本の書き出し方は [mbse/README.md](../mbse/README.md) にあります。
 
@@ -23,7 +24,6 @@
 
 ## まだ入っていないもの
 
-- **読みの辞書と合成の共通部品**：`iso26262-gsn/readings.py`、`~/jambe/blueprint-voice` の `tts.py` と `readings.py`（ミニカーバトルと ASPICE の声が使う）。別の仕事の言葉が混ざっているため、公開してよいか確認中です。
 - **聞き取り検査** `~/jambe/asr_check.py`
 - **低圧電気のスライド**（PPTX、約 40 MB）と、原本と照らし合わせたレビューの記録
 - **元のファイルの場所が分からないもの**：`a-spice/course/daihon.json` を書き出すスクリプト、用語マンガのページの元、`low-voltage`・`a-spice`・`mbse` の `og.png` の元
@@ -35,7 +35,12 @@
 
 ## 元のファイルから変えた所
 
-`iso26262-gsn/src/*.html` の、編どうしのリンク先だけを、非公開の下書きから公開ページに変えました。ほかは元のままです。
+`iso26262-gsn/src/*.html` の、編どうしのリンク先を、非公開の下書きから公開ページに変えました。ほかは元のままです。
+
+次の 3 つは、別の仕事の言葉や処理を除いた版です。元のファイルは作者の Mac にあります。
+
+- `shared-voice/readings.py`、`iso26262-gsn/readings.py`：教材の台本で使う語だけを残しました。今の台本の読みは、元の辞書と同じです。台本を足すときは、読みの追加が要ることがあります。
+- `shared-voice/tts.py`：2 つの `make_voice.py` が使う関数だけを抜き出しました。関数の中身は元のままです。
 
 ## 利用条件
 
