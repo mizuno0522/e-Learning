@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>マンガで学ぶ 機能安全 応用編（音声は準備中）</title>
-<meta name="description" content="機能安全（ISO 26262）の量産設計で使う手法を、マンガで学ぶ教材。ASIL 分解、FMEDA、ソフトウェア、サプライヤ連携、安全ケース。全 5 話、3 つの演習、確認テストつき。">
+<title>マンガで学ぶ 機能安全 応用編（音声付き）</title>
+<meta name="description" content="機能安全（ISO 26262）の量産設計で使う手法を、マンガと音声で学ぶ教材。ASIL 分解、FMEDA、ソフトウェア、サプライヤ連携、安全ケース。全 5 話、3 つの演習、確認テストつき。">
 <link rel="icon" href="../icon.svg"><link rel="canonical" href="https://mizuno0522.github.io/e-Learning/iso26262/advanced/">
-<meta property="og:type" content="website"><meta property="og:title" content="マンガで学ぶ 機能安全 応用編（音声は準備中）"><meta property="og:description" content="機能安全（ISO 26262）の量産設計で使う手法を、マンガで学ぶ教材。ASIL 分解、FMEDA、ソフトウェア、サプライヤ連携、安全ケース。全 5 話、3 つの演習、確認テストつき。"><meta property="og:url" content="https://mizuno0522.github.io/e-Learning/iso26262/advanced/"><meta property="og:image" content="https://mizuno0522.github.io/e-Learning/iso26262/advanced/og.png"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="website"><meta property="og:title" content="マンガで学ぶ 機能安全 応用編（音声付き）"><meta property="og:description" content="機能安全（ISO 26262）の量産設計で使う手法を、マンガと音声で学ぶ教材。ASIL 分解、FMEDA、ソフトウェア、サプライヤ連携、安全ケース。全 5 話、3 つの演習、確認テストつき。"><meta property="og:url" content="https://mizuno0522.github.io/e-Learning/iso26262/advanced/"><meta property="og:image" content="https://mizuno0522.github.io/e-Learning/iso26262/advanced/og.png"><meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Maru+Gothic:wght@500;700;900&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
@@ -302,7 +302,7 @@ main{padding-bottom:150px}
 .vseek{grid-column:1/-1;height:5px;background:#444}.vseek i{display:block;height:100%;width:0;background:var(--gold)}
 .speaking{outline:5px solid var(--gold);outline-offset:3px;position:relative;z-index:5}
 .bub.speaking{background:#fffbe0}
-
+.bub{cursor:pointer}
 .vstart{margin:0 0 16px;display:flex;gap:10px 14px;flex-wrap:wrap;align-items:center;background:#fffbe6;border:3px solid var(--ink);padding:10px 14px;font-family:'Noto Sans JP';font-size:14px}
 .vstart span{flex:1 1 240px}
 .plist{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:6px}
@@ -323,7 +323,7 @@ main{padding-bottom:150px}
 <body>
 <div class="top">
   <div class="top-in">
-    <div class="logo">機能安全<b>｜</b>ISO 26262 <span class="ed">応用編</span></div>
+    <div class="logo">機能安全<b>｜</b>ISO 26262 <span class="ed">応用編 音声付き</span></div>
     <nav class="toc" id="toc"></nav>
   </div>
   <div class="prog"><i id="prog"></i></div>
@@ -1828,7 +1828,7 @@ function renderCover(){
   <p class="hintline">💡 わからない略語や用語は、<span class="demo">点線の下線</span>をタップすると説明が出ます。はじめて出てくる略語には、正式名称と意味を（　）で添えています。巻末には「用語集」もあります。</p>
   <div class="start"><button class="btn" style="font-size:20px;padding:12px 30px" data-go="${CHAPTERS[1].id}">読みはじめる →</button></div>
   ${ED?xlinkBox():''}
-  <div class="src">音声は準備中です。<br>利用条件：プログラムは MIT ライセンス、文章と絵は CC BY 4.0。詳しくは <a href="https://github.com/mizuno0522/e-Learning/tree/main/iso26262">GitHub のページ</a>へ。</div>`;
+  <div class="src">音声：Irodori-TTS（MITライセンス）による合成音声です。実在の人物の声は使っていません。<br>利用条件：プログラムは MIT ライセンス、文章と絵は CC BY 4.0。詳しくは <a href="https://github.com/mizuno0522/e-Learning/tree/main/iso26262">GitHub のページ</a>へ。</div>`;
 }
 
 function renderChapter(ch,i){
@@ -2187,7 +2187,7 @@ function centerDiagrams(){annotateDiagrams($book);document.querySelectorAll('.gs
 window.addEventListener('resize',centerDiagrams);
 document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b){go(b.dataset.go);}});
 window.addEventListener('hashchange',()=>{const id=location.hash.slice(1);if(id&&id!==currentId)go(id,false);});
-const VOICE={};
+const VOICE={"cover":[{"k":"cover_t","w":"n","t":"マンガで学ぶ 機能安全 応用編。量産設計で使う手法を、ハルトたちといっしょに学びましょう。","d":8.7}],"a1":[{"k":"a1_t","w":"n","t":"第1話　ASIL分解と従属故障。冗長にしたら、「独立」まで示す。","d":7.4},{"k":"a1_p0_n","w":"n","t":"量産設計の会議。","d":1.9},{"k":"a1_p0_b0","w":"li","t":"ASIL Cの要求を、レーダ1つで満たすのは正直きついです……","d":5.0},{"k":"a1_p0_b1","w":"ha","t":"カメラとレーダの2系統にして、ASILを分解すれば……！","d":3.8},{"k":"a1_p1_b0","w":"mi","t":"いい案。でも分解には条件がある。2つの要素が十分に独立していること。","d":6.7},{"k":"a1_p2_b0","w":"ha","t":"同じ電源から給電してたら……両方いっぺんに止まる！","d":3.6},{"k":"a1_p3_b0","w":"mi","t":"それが従属故障。共通の原因で複数の要素が同時に壊れること。分解するなら従属故障解析（DFA）で独立性を示さないとね。","d":11.2},{"k":"a1_l0","w":"mi","t":"まとめだよ。ASIL分解は、安全要求を、十分に独立した冗長な要素に分けて、それぞれのASILを下げる考え方。","d":10.0},{"k":"a1_l1","w":"mi","t":"ただし、ハードウェアメトリクスと、ランダムハードウェア故障の評価は、元のASILのままだよ。","d":6.8},{"k":"a1_l2","w":"mi","t":"共通の電源やクロック、同じソフトウェア部品がないか。従属故障解析で洗い出して、独立性を確保しようね。","d":8.9}],"a2":[{"k":"a2_t","w":"n","t":"第2話　FMEDAとハードウェアメトリクス。ランダム故障を、数字で示す。","d":6.8},{"k":"a2_p0_b0","w":"ke","t":"ランダムハードウェア故障は「数字で示す」って、基礎編で聞きました。具体的にはどうするんですか？","d":7.5},{"k":"a2_p0_b1","w":"mi","t":"FMEDAを使うの。部品ごとの故障率と故障モード、それを安全メカニズムがどれだけ検出できるか（診断カバレッジ）を表にまとめる。","d":11.6},{"k":"a2_p1_b0","w":"mi","t":"そこから3つの指標を計算する。SPFM・LFM・PMHF。","d":8.4},{"k":"a2_p2_b0","w":"ha","t":"目標値はASILで決まってるんですよね。今回はASIL C（仮）だから……","d":5.0},{"k":"a2_p3_b0","w":"mi","t":"実際に計算してみよう！ 診断カバレッジを変えると、指標がどう変わるかを体感してね。","d":6.8},{"k":"a2_l0","w":"mi","t":"まとめだよ。SPFMは、一つで安全目標に違反する故障を、安全メカニズムがどれだけ覆っているか。LFMは、気づかれずに残る故障をどれだけ検出できるか。","d":15.7},{"k":"a2_l1","w":"mi","t":"PMHFは、ランダムハードウェア故障で安全目標に違反する確率だよ。","d":7.0},{"k":"a2_l2","w":"mi","t":"故障率に楽観的な値を使うと、指標がよく見えすぎる。データの根拠まで確かめてね。","d":7.1}],"a3":[{"k":"a3_t","w":"n","t":"第3話　ソフトウェアの機能安全。干渉からの自由を示す。","d":5.5},{"k":"a3_p0_b0","w":"ha","t":"AEB ECUに、走行ログの記録機能も載せたいと言われました。ログ記録はQMでいいですよね？","d":8.1},{"k":"a3_p0_b1","w":"mi","t":"ログ記録自体はQMでいい。でも、同じマイコンのASIL Cの制動判断を邪魔しないって言える？","d":7.9},{"k":"a3_p1_b0","w":"ha","t":"ログ記録がメモリを壊したり、CPUを独占したりしたら……！","d":4.2},{"k":"a3_p2_b0","w":"mi","t":"それを防いで、干渉からの自由を示せれば、ASILの違うソフトウェアが共存できる。示せなければ、全部をASIL Cで作ることになるの。","d":11.1},{"k":"a3_p3_c","w":"n","t":"一つのマイコンの中に、ASIL Cの制動判断と、QMの走行ログ記録が同居しています。その間を、メモリ保護、時間監視、通信の保護で仕切ります。","d":15.1},{"k":"a3_p4_b0","w":"ke","t":"評価部としては、干渉させる試験（メモリ破壊や過負荷を起こす）も計画しないといけないですね。","d":8.0},{"k":"a3_p4_b1","w":"mi","t":"その通り！ 作り込みと確かめの両方が要るよ。","d":4.1},{"k":"a3_l0","w":"mi","t":"まとめだよ。干渉からの自由とは、低いASILやQMのソフトウェアが、高いASILのソフトウェアを邪魔しないこと。","d":9.5},{"k":"a3_l1","w":"mi","t":"干渉は、メモリ、時間と実行、情報のやり取り、の3つの面で考えるの。","d":7.1},{"k":"a3_l2","w":"mi","t":"示せない場合は、共存するすべての要素を、最も高いASILで開発する必要があるよ。","d":7.0}],"a4":[{"k":"a4_t","w":"n","t":"第4話　サプライヤとの連携。DIAと安全マニュアル。","d":5.7},{"k":"a4_p0_n","w":"n","t":"Tier1サプライヤとの打ち合わせ。","d":2.8},{"k":"a4_p0_b0","w":"li","t":"当社のレーダはSEooCとして、特定の車両を想定せずにASIL Bで開発しています。","d":6.5},{"k":"a4_p0_b1","w":"ha","t":"じゃあ、そのまま使えますね！","d":2.3},{"k":"a4_p1_b0","w":"mi","t":"待って。SEooCは想定した前提の上で開発されてる。その前提が、うちの車で成り立つか確かめた？","d":8.3},{"k":"a4_p2_b0","w":"li","t":"安全マニュアルに、前提と使い方の条件を書いてあります。たとえば「車両側で電源電圧を監視すること」。","d":8.8},{"k":"a4_p3_c","w":"n","t":"OEMとサプライヤの役割分担の図です。責任分担、交換する成果物、窓口、スケジュールを、開発インタフェース合意書、DIAで取り決めます。","d":15.1},{"k":"a4_p4_b0","w":"ha","t":"誰が何をやって、何を渡すのか。最初にDIAで決めておけば、抜けも重なりも防げるんだ！","d":7.3},{"k":"a4_p4_b1","w":"li","t":"前提の確認も、DIAの中に入れておきましょう！","d":3.9},{"k":"a4_l0","w":"mi","t":"まとめだよ。DIAでは、活動の責任分担、交換する成果物、窓口、スケジュールを取り決める。誰が何を確認するかも含めてね。","d":12.2},{"k":"a4_l1","w":"mi","t":"SEooCは、特定の車両を想定せず、前提を置いて開発された要素。その前提が自分の車両で成り立つかは、OEMが確認するの。","d":10.8}],"a5":[{"k":"a5_t","w":"n","t":"第5話　確認方策と安全ケース、そして量産後。「作った」と「確かめた」を示し、出荷後も守る。","d":10.7},{"k":"a5_p0_n","w":"n","t":"量産判断の前。","d":1.7},{"k":"a5_p0_b0","w":"ku","t":"機能安全アセスメントの準備はできているかね？ アセッサーはミナミ君だ。設計チームから独立しているからな。","d":8.1},{"k":"a5_p0_b1","w":"ha","t":"はい！ 安全ケースにまとめてあります。","d":3.2},{"k":"a5_p1_b0","w":"mi","t":"アセッサーとして聞くね。製品が安全なだけじゃなく、プロセスどおりに作られ、独立に確認された証拠はある？","d":8.6},{"k":"a5_p2_b0","w":"ha","t":"3つの面で論じてあります！ GSNで図にしました。","d":3.9},{"k":"a5_p3_c","w":"n","t":"安全ケースのトップ構造の例です。機能安全を達成しているという主張を、プロダクト、プロセス、確認の3つの面で支えています。","d":11.2},{"k":"a5_p4_b0","w":"ku","t":"出荷したら終わり、ではないぞ。生産での安全の維持、市場での不具合の監視、ソフトウェア更新の影響確認も必要だ。","d":10.9},{"k":"a5_p4_b1","w":"ha","t":"ライフサイクル全体で守り続けるんですね。","d":2.8},{"k":"a5_p5_b0","w":"ha","t":"見積もる、分ける、数える、守る、示す。機能安全は、みんなで安全をつないでいくことなんだ！","d":8.0},{"k":"a5_p6_n","w":"n","t":"――応用編 おわり。","d":1.7},{"k":"a5_l0","w":"mi","t":"まとめだよ。安全ケースは、根拠を並べるだけでなく、なぜそれで十分か、という論証まで示すことが大切。","d":9.1},{"k":"a5_l1","w":"mi","t":"量産では、設計した安全が維持されるように、検査や管理を続ける。市場の不具合情報を監視して、ソフトウェア更新の影響も確かめるの。","d":10.7}]};
 /* =========================================================
    音声プレーヤーと進み具合（音声付き版で追加）
    VOICE[章id] = [{k:キー, w:話者, t:字幕, d:秒}]   音声は audio/<キー>.mp3
@@ -2274,7 +2274,7 @@ function progressBox(){
    <ul class="plist">${STUDY.map(id=>{const c=CHAPTERS.find(x=>x.id===id),d=PROG.done[id],L=VOICE[id],s=L?Math.round(L.reduce((a,x)=>a+x.d,0)/60*2)/2:0;
      const st=d?(id==='quiz'&&PROG.quiz?`完了　最高 ${PROG.quiz.best}/${PROG.quiz.of}`:'完了'):PROG.pos[id]?'途中':(id===next?'次はここ':'まだ');
      return `<li><button class="${d?'done':id===next?'now':''}" data-go="${id}"><span>${c.menu}${c.title?'　'+c.title:''}${s?`<br><small>音声 約${s}分</small>`:''}</span><span class="st">${st}</span></button></li>`;}).join('')}</ul>
-   <p style="margin:10px 0 0;font-size:12.5px;color:#555">各話は、ページの下まで読むと「完了」になります。記録は、お使いのブラウザの中だけに保存されます。</p>
+   <p style="margin:10px 0 0;font-size:12.5px;color:#555">各話は、音声を最後まで聞くか、ページの下まで読むと「完了」になります。記録は、お使いのブラウザの中だけに保存されます。</p>
    ${n?'<button class="btn alt" id="preset" style="margin-top:8px;font-size:13px">記録を消してはじめから</button>':''}</div>`;
 }
 function vEnter(id){

@@ -68,8 +68,8 @@ if gs:
     rows = "\n".join(f"| [{ED[n]['name']}]({ED[n]['dir'][4:]}/) | {DESC(n)} | {SITE}{ED[n]['dir']}/ |" for n in gs)
     (R / "gsn/README.md").write_text(readme((H / "pages/gsn/README.md").read_text(), gs).replace("@@ROWS@@", rows))
 p = R / "index.html"; s = p.read_text()
-s = re.sub(r'<a href="(?:iso26262|gsn)/[^"]*">.*?</a>', "", s, flags=re.S)  # この教材の案内だけを作り直す
 if "a+a{" not in s: s = s.replace("h2{margin:8px 0}", "h2{margin:8px 0}a+a{margin-top:28px}")
+at = re.search(r'<a href="(?:iso26262|gsn)/', s); at = at and at.start(); s = re.sub(r'<a href="(?:iso26262|gsn)/[^"]*">.*?</a>', "", s, flags=re.S)  # この教材の案内だけを作り直す
 G = "GSN（ゴール構造表記法）と D-Case で、安全の論証を図にする方法を、マンガと音声で学ぶシリーズ。" + "、".join(ED[n]["name"] for n in gs) + "。"
 if gs and not any(map(voiced, gs)): G = G.replace("マンガと音声で", "マンガで")
 if gs:  # gsn/ の一覧ページ（見た目はトップページと同じ）
@@ -77,10 +77,10 @@ if gs:  # gsn/ の一覧ページ（見た目はトップページと同じ）
     (R / "gsn/index.html").write_text(f'<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><title>マンガで学ぶ GSN &amp; D-Case{SUF(gs)}</title><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="{G}"><link rel="icon" href="icon.svg"><link rel="canonical" href="{SITE}gsn/"><meta property="og:title" content="マンガで学ぶ GSN &amp; D-Case{SUF(gs)}"><meta property="og:description" content="{G}"><meta property="og:image" content="{SITE}{ED[gs[0]]["dir"]}/og.png">\n{css}</head><body><main><h1>マンガで学ぶ GSN &amp; D-Case</h1>{gcards}</main></body></html>\n')
 FT = f"自動車の機能安全（ISO 26262）を、{'マンガと音声' if any(map(voiced, fs)) else 'マンガ'}で学ぶシリーズ。" + "と".join(ED[n]["name"] for n in fs) + "があります。演習と確認テスト付き。"
 new = (CARD("iso26262/", "iso26262/og.png", "マンガで学ぶ 機能安全" + SUF(fs), FT) if fs else "") + (CARD("gsn/", ED[gs[0]]["dir"] + "/og.png", "マンガで学ぶ GSN &amp; D-Case" + SUF(gs), G) if gs else "")
-assert s.count("</main>") == 1; s = s.replace("</main>", new + "</main>"); p.write_text(s)
+assert s.count("</main>") == 1; at = s.index("</main>") if at is None else at; p.write_text(s[:at] + new + s[at:])  # 並び順は変えない
 # README：ほかの教材と同じ「題名・画像・説明」の形で、この教材の節だけを作り直す
-p = R / "README.md"; s = re.sub(r"## \[マンガで学ぶ (?:機能安全|GSN).*?(?=\n## )\n", "", p.read_text(), flags=re.S)
+p = R / "README.md"; at = re.search(r"## \[マンガで学ぶ (?:機能安全|GSN)", p.read_text()); s = re.sub(r"## \[マンガで学ぶ (?:機能安全|GSN).*?(?=\n## )\n", "", p.read_text(), flags=re.S)
 def sec(title, d, img, desc): return f'## [{title}]({SITE}{d}/)\n\n<a href="{SITE}{d}/"><img src="{img}/og.png" alt="{html.escape(title)}を開く" width="480"></a>\n\n{desc}\n\n'
 F = f"自動車の機能安全（ISO 26262）を、{'マンガと音声' if any(map(voiced, fs)) else 'マンガ'}で学ぶシリーズ。" + "と".join(f"[{ED[n]['name']}]({SITE}{ED[n]['dir']}/)" for n in fs) + "があります。演習と確認テスト付き。"
 new = (sec("マンガで学ぶ 機能安全" + SUF(fs), "iso26262", "iso26262", F) if fs else "") + (sec("マンガで学ぶ GSN & D-Case" + SUF(gs), "gsn", ED[gs[0]]["dir"], G) if gs else "")
-end = "\n## 制作に使ったもの" if "\n## 制作に使ったもの" in s else "\n## 利用条件"; assert s.count(end) == 1; p.write_text(s.replace(end, "\n" + new + end[1:])); print("公開対象", live)
+end = "\n## 制作に使ったもの" if "\n## 制作に使ったもの" in s else "\n## 利用条件"; assert s.count(end) == 1; i = at.start() if at else s.index(end) + 1; p.write_text(s[:i] + new + s[i:]); print("公開対象", live)

@@ -115,7 +115,7 @@ uv run --project production/Irodori-TTS --no-sync python production/remake.py fs
 | `script.json`、`t/<編>/script.json` | 台本。**道具が作るので、直接直さない** |
 | `build_web.py`、`to_pages.py` | ページを作る、公開フォルダーに書き出す。`remake.py` が呼ぶ |
 | `tts.py`、`readings.py`、`voices/` | 声の合成、読みの変換、参照音声 |
-| `queue.sh`、`queue_ed.sh`、`run_all.sh` | 作者の Mac で、全部の行をまとめて合成するときの道具。置き場所が決まっているので、ここでは動かない |
+| `queue.sh`、`queue_ed.sh`、`redo.sh`、`run_all.sh` | 作者の Mac で、全部の行をまとめて合成したり、直した行だけを作り直したりするときの道具。置き場所が決まっているので、ここでは動かない |
 | `autopick.py`、`make_og.py`、`src/dump.py` | 参照音声を選んだとき、画像を作ったとき、章データを読むときの道具 |
 
 `web/` は作業用で、Git には入りません。消しても作り直せます。
