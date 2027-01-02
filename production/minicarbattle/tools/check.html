@@ -1,0 +1,36 @@
+<!DOCTYPE html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>教材の確認ページ</title>
+<style>body{font:16px/1.7 sans-serif;margin:0 auto;padding:16px;max-width:1100px;color:#14171a}h1{font-size:24px;margin:0}h2{font-size:18px;margin:20px 0 4px}button{font:inherit;padding:8px 14px;margin:4px 6px 4px 0;border:2px solid #14171a;border-radius:6px;background:#fff;cursor:pointer}button:disabled{opacity:.4}.w{display:flex;gap:24px;flex-wrap:wrap}.l{flex:1 1 420px;min-width:0}iframe{width:375px;height:700px;border:2px solid #14171a;flex:none}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#eceeee;padding:10px;margin:6px 0;font:14px/1.6 monospace}.ok{color:#1b7a3d}.ng{color:#b3132a}b{font-weight:700}</style>
+<h1>教材の確認ページ</h1><p>直したあとに、上から順に押します。結果が赤い所を直してください。やり方は <a href="../README.md">手引き</a> にあります。</p>
+<div class="w"><div class="l">
+<h2>1. 中身の検査（すぐ終わる）</h2><button data-k="body">検査する</button><div id="body"></div>
+<h2>2. 全部の画面を開く（約 1 分。この画面を前に出したまま待つ）</h2><button data-k="screens">全部開く</button><div id="screens"></div>
+<h2>3. 「試す」とラボを自動で動かす（数分。計算や「試す」を直したときだけ）</h2><button data-k="play">動かす</button><div id="play"></div>
+<h2>4. 書き出す</h2><p>押すとファイルが保存されます。置き場所は手引きを見てください。</p><button data-k="lines">読み上げの文 lines_new.json</button><button data-k="pdata">図の数字 pdata.js</button><button data-k="adata">AI の図の数字 adata.js（約 1 分、画面が止まる）</button><div id="out"></div>
+</div><iframe id="f" src="../../../minicarbattle/index.html#home" title="教材"></iframe></div>
+<script>
+const $=i=>document.getElementById(i),F=$('f'),W=()=>F.contentWindow,wait=t=>new Promise(r=>setTimeout(r,t)),get=async n=>{const r=await fetch(n,{cache:'no-store'});if(!r.ok)throw Error(n+' を読めません');return r.text()};
+// 教材の中で、tools/ のプログラムを動かす
+const run=(src,out)=>new(W().Function)('print',src)(out),val=src=>{let v;run('print('+src+')',x=>v=x);return v};
+const fresh=async()=>{F.src='../../../minicarbattle/index.html?'+Date.now()+'#home';await new Promise(r=>F.onload=r);await wait(500)};
+const show=(id,bad,good)=>{const d=document.createElement('pre');d.className=bad.length?'ng':'ok';d.textContent=bad.length?bad.join('\n'):good;$(id).append(d)};
+const save=(n,s)=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([s]));a.download=n;a.click();show('out',[],n+' を書き出しました')};
+const lines=async()=>{let o;run(await get('lines.js'),s=>o=s);return o};
+const J={
+async body(){
+  const B=[],U=val('UNITS'),M=val('MANGA');for(const u of U){const at=u.no+'「'+u.t+'」（id '+u.id+'）: ';for(const k of['t','lead','sc','draw','look','task','desc','make','quiz','more'])if(!u[k])B.push(at+k+' がない');if(!M[u.id])B.push(at+'マンガがない');
+    if(u.quiz?.length!==3)B.push(at+'問題が 3 問ではない');u.quiz?.forEach((q,i)=>{if(!q[1][q[2]])B.push(at+'問 '+(i+1)+' の正解の番号が、選択肢にない');if(!q[3])B.push(at+'問 '+(i+1)+' の説明がない')})}
+  show('body',B,'単元 '+U.length+' 個：マンガ、解説、試す、3 問がそろっています');
+  const N=JSON.parse(await lines()),O=JSON.parse(await get('lines.json')),V=W().VOICE,t=k=>JSON.stringify(N[k]?.map(p=>p.map(x=>x.slice(0,2)))),o=k=>JSON.stringify(O[k]?.map(p=>p.map(x=>x.slice(0,2))));
+  const old=Object.keys(N).filter(k=>V[k]&&t(k)!==o(k)),no=Object.keys(N).filter(k=>!V[k]),len=Object.keys(V).filter(k=>!N[k]||V[k].length!==N[k].length+1);
+  show('body',[...old.map(k=>'声と文が合わない: '+k),...len.filter(k=>!old.includes(k)).map(k=>'声の時刻の数が合わない: '+k)],'声 '+Object.keys(V).length+' 本：いまの文と合っています');if(no.length)show('body',[],'声がまだない（文字だけで進む）: '+no.join(' '));
+  const K=Object.keys(V),miss=[];for(let i=0;i<K.length;i+=12)await Promise.all(K.slice(i,i+12).map(async k=>{const r=await fetch('../../../minicarbattle/voice/'+k+'.mp3',{method:'HEAD'});if(!r.ok)miss.push('声のファイルがない: '+k)}));show('body',miss,'声のファイルは全部あります')},
+async screens(){run(await get('check_screens.js'));const d=$('screens').appendChild(document.createElement('p'));while(!W().END||W().DONE<W().END){d.textContent='開いています… '+(W().DONE||0);await wait(400)}d.textContent=W().DONE+' 画面を開きました';
+  show('screens',[...W().ER.map(e=>'エラー: '+e),...W().RS.map(r=>'表示がおかしい: #'+r[0]+(r[1]>375?'（横にはみ出し '+r[1]+'）':'（中身が短い、変な文字、または下の注意書き）'))],'エラー、はみ出し、変な文字はありません')},
+async play(){for(const[n,f]of[['実践編の「試す」','check_try1.js'],['AI と実機編の「試す」','check_try2.js']]){const d=$('play').appendChild(document.createElement('p'));run(await get(f));await wait(100);while(!W().PL.end){d.textContent=n+'… '+Object.keys(W().PL).filter(k=>/^\d/.test(k)).join(' ');await wait(1000)}d.textContent='';const P=Object.entries(W().PL).filter(([k])=>/^\d+-/.test(k));show('play',P.filter(([,v])=>v!==true).map(([k,v])=>'達成にならない: '+k+' '+v),n+'：'+P.length+' 個とも達成できます')}
+  const d=$('play').appendChild(document.createElement('p'));run(await get('check_lab.js'));await wait(100);for(let i=0;i<400&&!W().LB.end;i++){d.textContent='走行ラボ… '+i+' 秒';await wait(1000)}d.textContent='';show('play',W().LB.end?[]:['走行ラボが最後まで進まない'],'走行ラボ：計画から本番まで進みます。目標の欄：'+W().LB.at(-1))},
+async lines(){save('lines_new.json',await lines())},
+async pdata(){let o;run(await get('pdata.js'),s=>o=s);save('pdata.js',o+'\n')},
+async adata(){let o;run(await get('adata.js'),s=>o=s);save('adata.js',o+'\n')}};
+document.querySelectorAll('button').forEach(b=>b.onclick=async()=>{const k=b.dataset.k,L={...localStorage},A=document.querySelectorAll('button');if($(k))$(k).textContent='';A.forEach(x=>x.disabled=true);try{await fresh();await J[k]()}catch(e){show($(k)?k:'out',['動きませんでした: '+e.message],'')}
+  localStorage.clear();Object.assign(localStorage,L);A.forEach(x=>x.disabled=false)}); // 「できた」の印は、確認の前に戻す
+</script></html>

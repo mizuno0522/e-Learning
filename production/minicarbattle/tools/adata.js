@@ -1,4 +1,4 @@
-// AI の章の図の数字を作る (jsc tools/pdata_pre.js course.js lib.js sim.js <stat などを取り出した lab.js> ai.js tools/adata.js > adata.js)
+// AI の章の図の数字（adata.js）を、走行ラボと同じ計算から作る（check.html が使う）
 const SET={...LAB0,line:'near',vmax:2.6,turn:4},CND=[['いつもと同じ',{}],['床がすべる',{gripK:.82}],['答えが 0.06 秒遅れる',{env:{delay:60}}],['答えが 0.12 秒遅れる',{env:{delay:120}}],['位置の読みがずれる',{env:{noise:6}}]];
 const pk=n=>({L:n.L,W:n.W.map(w=>[...w].map(v=>+v.toFixed(4)))}),un=q=>{const n=aiNew(q.L.slice(1,-1));n.W=q.W.map(w=>new Float32Array(w));return n};
 const V=(n,S=SET,N=12)=>{const q=stat(Array.from({length:N},(_,k)=>runAll(full(S),11+k,n?aiProg(n):null)));return[q.avg&&+q.avg.toFixed(1),q.hitRuns,q.hits]};

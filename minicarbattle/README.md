@@ -45,6 +45,10 @@ python3 -m http.server 8000
 
 Issues で、単元の番号（例：9-5）と一緒に知らせてください。
 
+## 教材を直す
+
+はじめて直す人のための手順は、[教材の手引き](../production/minicarbattle/README.md) にあります。文章の直し方、確認ページの使い方、声の作り方、公開のしかたを書いています。
+
 ## 利用条件
 
 プログラムは [MIT ライセンス](../LICENSE)、文章・絵・音声は [LICENSE-CONTENT.md](LICENSE-CONTENT.md) をご覧ください。教材の構成は [RumiCar e-Learning](https://www.rumicar.com/learn/?lang=ja) を参考にし、絵・文・プログラムは新しく作りました。

@@ -1,3 +1,3 @@
-// 全画面をひと回り開いて、エラー、はみ出し、変な文字を探す（ブラウザーのコンソール用）
+// 全画面をひと回り開いて、エラー、はみ出し、変な文字を探す（check.html が使う）
 window.ER=[];window.RS=[];window.DONE=0;window.END=0;addEventListener('error',e=>ER.push(location.hash+' '+e.message));addEventListener('unhandledrejection',e=>ER.push(location.hash+' P '+e.reason));
 (async()=>{const H=window.HS||['home','car','ros','try','lab','rlab','pit',...UNITS.flatMap(u=>[1,2,3,4].map(k=>'u'+u.id+'/'+k))];for(const h of H){location.hash=h;await new Promise(r=>setTimeout(r,80));const a=document.getElementById('app'),w=document.documentElement.scrollWidth,f=getComputedStyle(document.querySelector('footer')).display;if(w>innerWidth||a.innerText.length<80||/undefined|NaN|\{\d+-\d/.test(a.innerText)||(f!=='none')!==(h==='home'))RS.push([h,w,a.innerText.length,f]);DONE++}END=H.length})();

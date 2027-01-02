@@ -1,4 +1,4 @@
-// 読み上げる文を取り出す（jsc で course.js lib.js sim.js units.js units2.js units3.js units4.js units5.js manga.js manga3.js manga4.js manga5.js pdata.js units6.js rlab.js pit.js のあとに実行）
+// 教材から、読み上げる文を取り出す（check.html が使う）。k = 語り手、n = ナギ、g = ハル先輩、r = ロク
 const out = {};
 for (const u of UNITS) {
   out[u.id] = u.sc.map(s => [['k', s[0], 'ok']]);

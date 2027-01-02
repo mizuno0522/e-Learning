@@ -1,4 +1,4 @@
-// 実践編の図の数字を、走行ラボの計算から作る (jsc tools/pdata_pre.js course.js lib.js sim.js <store を外した lab.js> tools/pdata.js > pdata.js)
+// 実践編の図の数字（pdata.js）を、走行ラボの計算から作る（check.html が使う）
 const SD=[11,12,13,14,15,16,17,18,19,20,21,22],r1=x=>x==null?null:+x.toFixed(1);
 const many=(o,x={},n=12)=>{const f=full({...LAB0,...o});if(x.grip)f.gripK=x.grip;f.noise+=x.noise||0;f.delay+=x.delay||0;return SD.slice(0,n).map(k=>runAll(f,k))};
 const sum=R=>{const s=stat(R);return[r1(s.avg),r1(s.best),r1(s.worst),s.hitRuns]};
