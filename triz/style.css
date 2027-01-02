@@ -110,3 +110,8 @@ table+p,.scroll+p{margin-top:16px}.cell:nth-child(odd):has(+.turn){grid-column:1
 @media(max-width:900px){.tracks{grid-template-columns:minmax(0,1fr)}.cast{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.ideas{grid-template-columns:repeat(2,minmax(0,1fr))}.plist{grid-template-columns:minmax(0,1fr)}.nine{grid-template-columns:2.6em repeat(3,minmax(0,1fr));gap:4px}.nine button{font-size:12px;padding:4px;min-height:96px}.nine span{font-size:12px}}
 .calc svg{display:block;width:100%;max-width:560px;height:auto;background:var(--bg);border-radius:8px;margin-top:12px}.calc svg text{fill:var(--ink);font-family:inherit;font-size:14px}.plist a{font-size:14px;white-space:nowrap}
+/* はじめに：読み始めの目安と、各編でできること */
+.from{list-style:none;padding:0;margin:0 0 40px}.from li{display:grid;grid-template-columns:minmax(0,20em) minmax(0,1fr);gap:4px 20px;margin:0;padding:12px 0;border-bottom:1px solid var(--line)}
+.tracks .can h3{font-size:15px;margin:0 0 4px}.tracks .can ul{list-style:disc;margin:0 0 18px;padding-left:1.3em}.tracks .can li{border:0;padding:3px 0;font-size:15px;line-height:1.65}
+@media(min-width:901px){.tracks>div{display:grid;grid-template-rows:subgrid;grid-row:span 5;align-content:start}.tracks{row-gap:0}}
+@media(max-width:600px){.from li{grid-template-columns:minmax(0,1fr)}}
